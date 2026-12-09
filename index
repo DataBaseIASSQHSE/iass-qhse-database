@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IAS Support - QHSE Database</title>
+
+  <meta http-equiv="refresh"
+    content="2;url=https://script.google.com/macros/s/AKfycbzVXc4gaL61Gac_yrw7oMY0vvAmO5McTttPCw5XS6KtZxoZ7nYSYPo0D5Syjk4TcXpxlA/exec">
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      background: #142e45;
+      color: #20364a;
+    }
+    .card {
+      background: white;
+      padding: 40px 30px;
+      border-radius: 18px;
+      text-align: center;
+      width: 85%;
+      max-width: 420px;
+      box-sizing: border-box;
+    }
+    h2 { margin-bottom: 10px; }
+    p { color: #78838c; font-size: 14px; }
+    a {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 13px 25px;
+      background: #087f79;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>IAS SUPPORT</h2>
+    <p>DATABASE SCREENING SECURITY</p>
+    <p>Menghubungkan ke sistem IAS Support...</p>
+    <a href="https://script.google.com/macros/s/AKfycbzVXc4gaL61Gac_yrw7oMY0vvAmO5McTttPCw5XS6KtZxoZ7nYSYPo0D5Syjk4TcXpxlA/exec">
+      Buka Aplikasi
+    </a>
+    <p>Prepared by <b>QHSE Licensed</b></p>
+  </div>
+
+  <script>
+    window.location.replace(
+      "https://script.google.com/macros/s/AKfycbzVXc4gaL61Gac_yrw7oMY0vvAmO5McTttPCw5XS6KtZxoZ7nYSYPo0D5Syjk4TcXpxlA/exec"
+    );
+  </script>
+</body>
+</html>
