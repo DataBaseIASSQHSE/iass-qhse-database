@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<base target="_top">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#142b45">
+<title>IAS Support | Database Screening Security</title>
+<style>
+:root{--navy:#142b45;--navy2:#1d3b5b;--green:#17866f;--green2:#0f6d61;--gold:#c69a45;--ink:#26384a;--muted:#8291a1;--line:#e5ebf1;--bg:#f4f7fb;--red:#c94c4c;--orange:#b8751c;--blue:#356da8;--shadow:0 12px 32px rgba(20,43,69,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.login-screen{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 80% 15%,rgba(198,154,69,.2),transparent 28%),linear-gradient(135deg,#10253d,#1c4560 65%,#176f67)}
+.login-card{width:min(100%,460px);padding:34px;background:#fff;border-radius:22px;box-shadow:0 24px 70px rgba(0,0,0,.23)}.login-logo{width:170px;height:116px;margin:0 auto 15px;display:grid;place-items:center}.login-logo img{width:100%;height:100%;object-fit:contain}
+.eyebrow{font-size:10px;font-weight:850;letter-spacing:.16em;color:var(--green);text-align:center}.program-credit{margin:7px 0 0;text-align:center;color:#8291a1;font-size:10px;font-weight:700;letter-spacing:.04em}.login-card h1{text-align:center;color:var(--navy);font-size:25px;margin:9px 0}.intro{text-align:center;color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 24px}
+.field{display:flex;flex-direction:column;gap:7px;margin:13px 0}.field label,.form-grid label{font-size:11px;font-weight:750;color:#42566d}.field input,.form-grid input,.form-grid textarea,.form-grid select,.toolbar input,.toolbar select{width:100%;border:1px solid #dce4ec;border-radius:9px;padding:11px 12px;background:#fff;color:var(--ink);outline:none}.field input:focus,.form-grid input:focus,.form-grid textarea:focus,.form-grid select:focus,.toolbar input:focus,.toolbar select:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(23,134,111,.1)}
+.btn{border:0;border-radius:9px;padding:10px 14px;font-size:12px;font-weight:750;transition:.18s}.btn:disabled{opacity:.55;cursor:not-allowed}.primary{background:var(--green);color:#fff}.primary:hover{background:var(--green2)}.light{background:#edf2f7;color:#34495e}.danger{background:#fff0f0;color:#b74646}.full{width:100%;padding:13px}.demo-note{margin-top:18px;padding:12px;border-radius:9px;background:#f5f8fb;color:#718096;font-size:10px;line-height:1.7}.error{min-height:16px;color:var(--red);font-size:11px;margin:0}
+.app{min-height:100vh;display:flex}.sidebar{width:245px;flex:0 0 245px;background:var(--navy);color:#dce7f0;padding:22px 15px;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:11px;padding:0 8px 21px;border-bottom:1px solid #ffffff19}.brand-logo{width:62px;height:48px;background:#fff;border-radius:7px;overflow:hidden;display:grid;place-items:center}.brand-logo img{width:100%;height:100%;object-fit:contain}.brand strong{display:block;color:#fff;font-size:12px;letter-spacing:.08em}.brand small{display:block;color:#9fb3c7;font-size:10px;margin-top:4px}
+.nav-caption{font-size:9px;letter-spacing:.16em;font-weight:850;color:#8299ae;padding:22px 11px 9px}.nav-btn{width:100%;display:flex;gap:12px;align-items:center;text-align:left;border:0;border-radius:9px;background:transparent;color:#c1d0dd;padding:11px 12px;margin:2px 0;font-size:12px;font-weight:650}.nav-btn span{width:18px;text-align:center;font-size:15px}.nav-btn:hover{background:#ffffff12;color:#fff}.nav-btn.active{background:#17866f3b;color:#fff;box-shadow:inset 3px 0 #45c5a4}.side-bottom{margin-top:auto;border-top:1px solid #ffffff19;padding:17px 10px 0;color:#8fa5b9;font-size:9px;line-height:1.7;letter-spacing:.06em}
+.main{flex:1;min-width:0}.topbar{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:0 30px}.topbar h2{font-size:16px;color:var(--navy);margin:0}.topbar p{font-size:10px;color:var(--muted);margin:4px 0 0}.account{display:flex;align-items:center;gap:11px}.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#e8f5f1;color:var(--green);font-weight:850;font-size:11px}.account-meta strong{display:block;color:var(--navy);font-size:11px}.account-meta small{color:var(--muted);font-size:10px}
+.content{padding:25px 30px 40px;max-width:1600px;margin:auto}.notice{display:flex;gap:10px;padding:11px 14px;background:#fff9ec;border:1px solid #f0dfb9;color:#785a22;border-radius:10px;font-size:10px;line-height:1.55;margin-bottom:20px}.hero{padding:23px 25px;border-radius:16px;background:linear-gradient(110deg,#183c58,#176f67);color:white;margin-bottom:18px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff24;border-radius:50%;right:8%;top:-100px;box-shadow:0 0 0 25px #ffffff09,0 0 0 50px #ffffff08}.hero .eyebrow{text-align:left;color:#a9e0d1}.hero h1{font-size:23px;margin:8px 0}.hero p{font-size:11px;line-height:1.6;color:#d0e0e9;margin:0;max-width:720px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:18px}.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}.stat div{font-size:10px;font-weight:700;color:#718096;display:flex;justify-content:space-between}.stat div span{width:27px;height:27px;border-radius:8px;background:#edf5ff;color:var(--blue);display:grid;place-items:center}.stat strong{display:block;font-size:27px;color:var(--navy);margin:9px 0 2px}
+.stat small{font-size:9px;color:var(--muted)}
+.kpi-stat-split{display:grid!important;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.kpi-stat-item{display:flex!important;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-width:0}
+.kpi-stat-item+.kpi-stat-item{border-left:1px solid var(--line);padding-left:13px}
+.kpi-stat-item strong{font-size:27px;line-height:1.15;margin:0 0 3px;color:var(--navy)}
+.kpi-stat-item small{font-size:9px;color:var(--muted)}
+.award-stat strong{color:#1753a5}
+.violation-stat strong{color:#c43d42}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:15px}.panel{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}.panel-head{padding:15px 17px;border-bottom:1px solid #e9eef3;display:flex;justify-content:space-between;align-items:center;gap:10px}.panel-head h3{font-size:12px;color:var(--navy);margin:0}.panel-head span{font-size:9px;color:var(--muted)}
+.page{display:none}.page.active{display:block}.page-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin-bottom:18px}.page-heading h1{font-size:22px;color:var(--navy);margin:0 0 5px}.page-heading p{font-size:11px;color:var(--muted);margin:0}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:13px}.toolbar input{max-width:350px;min-width:200px;font-size:11px}.toolbar select{width:auto;min-width:165px;font-size:11px}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:820px}th{background:#f8fafc;color:#75869a;text-align:left;font-size:9px;letter-spacing:.08em;text-transform:uppercase;padding:12px 13px;white-space:nowrap}td{padding:11px 13px;border-top:1px solid #edf1f5;font-size:10px;color:#405267;vertical-align:middle}tbody tr:hover{background:#fbfdff}.person-name{font-weight:750;color:var(--navy)}.name-link{padding:0;border:0;background:transparent;color:var(--green);font-weight:800;text-align:left;text-decoration:underline;text-underline-offset:3px}.status{display:inline-flex;align-items:center;gap:5px;border-radius:20px;padding:4px 7px;font-size:8px;font-weight:850;white-space:nowrap;margin-top:4px}.status:before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}.status.expired{background:#fff0f0;color:#c94c4c}.status.d30{background:#fff5e8;color:#b8751c}.status.d60{background:#fff9e8;color:#9b7a1b}.status.d90{background:#edf5ff;color:#356da8}.status.d120{background:#f0efff;color:#6959a8}.status.safe{background:#e8f5f1;color:#17866f}.status.empty{background:#f0f2f5;color:#7b8794}.tiny{font-size:9px;padding:6px 8px;white-space:nowrap}.actions{display:flex;gap:5px}.empty{padding:27px 12px;text-align:center;color:var(--muted);font-size:10px}.empty strong{display:block;color:var(--navy);font-size:12px;margin-bottom:4px}.kpi-summary{display:flex;gap:12px;margin-bottom:15px}.kpi-box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 18px;min-width:150px}.kpi-box strong{display:block;color:var(--navy);font-size:22px}.kpi-box span{font-size:10px;color:var(--muted)}.chip{display:inline-block;padding:4px 7px;border-radius:6px;font-size:9px;margin:2px;max-width:240px}.chip.award{background:#e8f5f1;color:#14715e}.chip.violation{background:#fff0f0;color:#a33e3e}
+.modal-backdrop{position:fixed;inset:0;background:#0b19288c;display:grid;place-items:center;padding:18px;z-index:20}.modal{width:min(100%,820px);max-height:94vh;overflow:auto;background:#fff;border-radius:15px;box-shadow:0 24px 70px #0004}.modal-head{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:2}.modal-head h3{font-size:15px;color:var(--navy);margin:0}.icon-btn{border:1px solid var(--line);background:#fff;border-radius:7px;padding:6px 9px;color:#60758a;font-size:10px}.modal-body{padding:17px 20px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.form-grid .full{grid-column:1/-1}.form-grid label{display:flex;flex-direction:column;gap:7px;margin:10px 0}.form-grid textarea{resize:vertical;min-height:75px}.form-grid input[type=file]{font-size:10px;padding:8px}.form-hint,.hint{font-size:9px;color:var(--muted);line-height:1.5}.section-label{grid-column:1/-1;margin:13px 0 2px;padding-bottom:8px;border-bottom:1px solid var(--line);font-size:10px;font-weight:850;color:var(--green);letter-spacing:.1em;text-transform:uppercase}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}.profile-modal{width:min(100%,1000px)}.profile-content{padding:20px}.profile-head{display:flex;gap:18px;align-items:center;padding:4px 0 18px;border-bottom:1px solid var(--line);margin-bottom:18px}.profile-avatar{width:112px;height:112px;flex:0 0 112px;border-radius:14px;background:#edf2f7;overflow:hidden;display:grid;place-items:center;color:#8291a1;font-size:11px}.profile-avatar img{width:100%;height:100%;object-fit:cover}.profile-title h2{font-size:20px;color:var(--navy);margin:0 0 5px}.profile-title p{font-size:11px;color:var(--muted);margin:4px 0}.profile-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.profile-card{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}.profile-card-head{padding:11px 13px;background:#f8fafc;border-bottom:1px solid var(--line);font-size:11px;font-weight:850;color:var(--navy)}.profile-card-body{padding:13px}.profile-photo{height:225px;width:100%;object-fit:contain;background:#f3f6f9;border:1px dashed #d9e1e9;border-radius:8px;display:block}.profile-photo-placeholder{height:225px;display:grid;place-items:center;text-align:center;padding:10px;background:#f7f9fb;border:1px dashed #d9e1e9;border-radius:8px;color:var(--muted);font-size:10px}.profile-meta{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}.meta-item small{display:block;color:var(--muted);font-size:9px;margin-bottom:3px}.meta-item strong{font-size:10px;color:var(--ink);overflow-wrap:anywhere}.profile-bottom{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:14px}.profile-kpi{border:1px solid var(--line);border-radius:10px;padding:13px}.profile-kpi h4{font-size:11px;margin:0 0 8px}.profile-kpi ul{padding-left:17px;margin:0;font-size:10px;line-height:1.7;color:#52657a}.toast{position:fixed;right:20px;bottom:20px;background:#173c56;color:#fff;border-radius:9px;padding:12px 15px;font-size:11px;box-shadow:var(--shadow);z-index:40}
+@media(max-width:1050px){.stats{grid-template-columns:repeat(2,1fr)}.content{padding:20px}}@media(max-width:760px){.app{display:block}.sidebar{width:100%;padding:11px;display:block}.brand{padding:0 6px 10px}.brand-logo{width:48px;height:40px}.nav-caption,.side-bottom{display:none}.sidebar nav{display:flex;overflow:auto;gap:4px;padding-top:8px}.nav-btn{width:auto;white-space:nowrap;padding:9px}.topbar{height:62px;padding:0 13px}.content{padding:15px 12px 28px}.account-meta{display:none}.hero{padding:19px}.hero h1{font-size:19px}.two-col{grid-template-columns:1fr}.page-heading{align-items:flex-start;flex-direction:column}.form-grid{grid-template-columns:1fr}.form-grid .full,.section-label{grid-column:auto}.login-card{padding:25px 20px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:23px}.toolbar input{max-width:none;flex:1}.profile-grid{grid-template-columns:1fr}.profile-head{align-items:flex-start}.profile-avatar{width:84px;height:84px;flex-basis:84px}.profile-photo,.profile-photo-placeholder{height:260px}.profile-bottom{grid-template-columns:1fr}.profile-meta{grid-template-columns:1fr 1fr}}
+
+.final-login{border:1px solid #e7edf2}
+.google-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:12px;padding:13px 15px;background:#fff;border:1px solid #d8e0e8;border-radius:10px;color:#33475b;font-size:13px;font-weight:750;box-shadow:0 2px 5px #142b450b}
+.google-btn:hover{background:#f8fafc;border-color:#b9c7d4}
+.google-g{font-size:19px;font-weight:900;color:#4285f4;font-family:Arial,sans-serif}
+.google-caption{text-align:center;color:#8996a5;font-size:10px;margin:9px 0 0}
+.login-divider{display:flex;align-items:center;gap:10px;margin:22px 0 12px;color:#9aa6b2;font-size:9px;font-weight:850;letter-spacing:.13em}
+.login-divider:before,.login-divider:after{content:"";height:1px;background:#e8edf2;flex:1}
+.preview-access{display:grid;gap:8px}
+.preview-role{display:flex;align-items:center;gap:11px;text-align:left;padding:10px 12px;border:1px solid #e5ebf1;background:#fff;border-radius:10px;color:#26384a}
+.preview-role:hover{border-color:#17866f;background:#f6fbf9}
+.role-icon{width:34px;height:34px;border-radius:9px;background:#eaf5f1;color:#167662;display:grid;place-items:center;font-size:10px;font-weight:900}
+.preview-role b{display:block;font-size:11px;color:#20384e}
+.preview-role small{display:block;font-size:9px;color:#8291a1;margin-top:3px}
+.role-arrow{margin-left:auto;color:#16866f;font-size:17px}
+.login-footer{text-align:center;border-top:1px solid #edf1f5;margin-top:20px;padding-top:14px;color:#9aa6b2;font-size:9px;letter-spacing:.04em}
+.login-footer b{color:#17866f}
+.account-email{font-size:10px;color:#3c5268;overflow-wrap:anywhere}
+
+
+.profile-personal-card{border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 14px;background:#fff}
+.profile-personal-card h4{margin:0 0 12px;font-size:11px;color:var(--navy)}
+.profile-personal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.profile-personal-grid .meta-item strong{white-space:normal}
+@media(max-width:760px){.profile-personal-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.profile-personal-grid{grid-template-columns:1fr}}
+
+.actions{flex-wrap:wrap;align-items:center}
+.image-zoom-trigger{display:block;width:100%;height:100%;padding:0;border:0;background:transparent;border-radius:inherit;cursor:zoom-in}
+.image-zoom-trigger:focus-visible{outline:3px solid #45c5a4;outline-offset:3px}
+.profile-avatar .image-zoom-trigger{height:100%}
+.profile-avatar .profile-photo{height:100%;width:100%;border:0;border-radius:0;object-fit:cover}
+.image-lightbox{position:fixed;inset:0;z-index:60;background:rgba(5,13,23,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:50px 24px 24px}
+.image-lightbox img{max-width:min(94vw,1500px);max-height:82vh;object-fit:contain;border-radius:8px;box-shadow:0 18px 70px #0008;background:#fff}
+.image-lightbox-close{position:absolute;top:18px;right:22px;width:42px;height:42px;border:1px solid #ffffff66;border-radius:50%;background:#ffffff18;color:#fff;font-size:20px}
+.image-lightbox-caption{margin-top:13px;color:#fff;font-size:12px;text-align:center}
+@media(max-width:760px){.image-lightbox{padding:58px 12px 18px}.image-lightbox img{max-width:96vw;max-height:78vh}}
+
+</style>
+</head>
+<body>
+<section id="loginScreen" class="login-screen">
+  <div class="login-card final-login">
+    <div class="login-logo"><img src="data:image/png;base64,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" alt="IAS Support"></div>
+    <div class="eyebrow">IAS SUPPORT · PERSONNEL MANAGEMENT</div>
+    <h1>Database Screening Security</h1>
+    
+    <button id="googleLoginBtn" class="google-btn" type="button"><span class="google-g">G</span> Masuk dengan Google</button>
+    <p class="google-caption">Masuk menggunakan Gmail yang sudah didaftarkan dan diaktifkan oleh Admin Utama.</p>
+    <p id="loginMessage" class="error" aria-live="polite" style="text-align:center;margin-top:12px"></p>
+    <div class="login-footer">Prepared by <b>QHSE Licensed</b></div>
+  </div>
+</section>
+<div id="app" class="app hidden">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-logo"><img src="data:image/png;base64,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" alt="IAS Support"></div><div><strong>IAS SUPPORT</strong><small>Database Screening Security</small></div></div>
+    <div class="nav-caption">MENU UTAMA</div>
+    <nav>
+      <button class="nav-btn active" data-page="dashboard"><span>▦</span> Dashboard</button>
+      <button class="nav-btn" data-page="personel"><span>♙</span> Data Personel</button>
+      <button class="nav-btn" data-page="skp"><span>▤</span> Monitoring SKP</button>
+      <button class="nav-btn" data-page="pas"><span>▣</span> Monitoring PAS</button>
+      <button class="nav-btn" data-page="kpi"><span>★</span> KPI Personel</button>
+      <button class="nav-btn superadmin-only hidden" data-page="accounts"><span>♙</span> Manajemen Akun</button>
+    </nav>
+    <div class="side-bottom">IAS SUPPORT<br>DATABASE SCREENING SECURITY<br>Prepared by QHSE Licensed</div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><h2 id="topTitle">Dashboard</h2><p>Monitoring dan administrasi personel</p></div><div class="account"><div class="avatar" id="userAvatar">AD</div><div class="account-meta"><strong id="userName">Administrator</strong><small id="userRole">Administrator</small></div><button class="btn light" id="logoutBtn">Keluar</button></div></header>
+    <div class="content">
+      <section id="page-dashboard" class="page active">
+        <div class="hero"><div class="eyebrow">IAS SUPPORT · PERSONNEL OVERVIEW</div><h1>Database Screening Security</h1><p>Pusat pemantauan identitas, kelengkapan dokumen SKP dan PAS Bandara, serta rekam jejak KPI personel.</p></div>
+        <div class="stats">
+          <article class="stat"><div>Total Personel <span>♙</span></div><strong id="statPeople">0</strong><small>Personel terdaftar</small></article>
+          <article class="stat"><div>SKP Perlu Perhatian <span>▤</span></div><strong id="statSkp">0</strong><small>Kedaluwarsa atau ≤ 120 hari</small></article>
+          <article class="stat"><div>PAS Perlu Perhatian <span>▣</span></div><strong id="statPas">0</strong><small>Kedaluwarsa atau ≤ 30 hari</small></article>
+          <article class="stat kpi-stat"><div>Total Catatan KPI <span>★</span></div>
+            <div class="kpi-stat-split">
+              <div class="kpi-stat-item award-stat"><strong id="statAwards">0</strong><small>Penghargaan</small></div>
+              <div class="kpi-stat-item violation-stat"><strong id="statViolations">0</strong><small>Pelanggaran</small></div>
+            </div>
+          </article>
+        </div>
+        <div class="two-col">
+          <article class="panel"><div class="panel-head"><h3>SKP perlu ditindaklanjuti · 120 hari</h3><span id="skpAlertCount">0 data</span></div><div class="table-wrap"><table><thead><tr><th>Nama</th><th>No. SKP</th><th>Berlaku sampai</th><th>Status</th></tr></thead><tbody id="dashboardSkpRows"></tbody></table></div></article>
+          <article class="panel"><div class="panel-head"><h3>PAS perlu ditindaklanjuti · 30 hari</h3><span id="pasAlertCount">0 data</span></div><div class="table-wrap"><table><thead><tr><th>Nama</th><th>No. PAS</th><th>Berlaku sampai</th><th>Status</th></tr></thead><tbody id="dashboardPasRows"></tbody></table></div></article>
+        </div>
+      </section>
+
+      <section id="page-personel" class="page">
+        <div class="page-heading"><div><h1>Data Personel</h1><p>Pilih nama personel untuk melihat profil dan seluruh foto dokumennya.</p></div><button class="btn primary manager-only" id="addPersonBtn">＋ Tambah Personel</button></div>
+        <div class="toolbar"><input id="peopleSearch" placeholder="Cari nama, NIP, atau NIK...">
+          <select id="peopleLocationFilter"><option value="all">Semua lokasi</option><option value="Terminal 1">Terminal 1</option>
+<option value="Terminal 2">Terminal 2</option>
+<option value="Terminal 3 Domestik">Terminal 3 Domestik</option>
+<option value="Terminal 3 Internasional">Terminal 3 Internasional</option>
+<option value="Perimeter">Perimeter</option>
+<option value="Cargo">Cargo</option>
+<option value="Personel dalam Pembinaan">Personel dalam Pembinaan</option>
+<option value="Personel Buffer">Personel Buffer</option></select>
+          <select id="peopleReguFilter"><option value="all">Semua regu</option><option value="Regu 1">Regu 1</option><option value="Regu 2">Regu 2</option><option value="Regu 3">Regu 3</option><option value="Regu 4">Regu 4</option><option value="empty">Belum ditentukan</option></select>
+          <select id="peopleStatus"><option value="all">Semua status dokumen</option><option value="attention">Ada dokumen perlu perhatian</option><option value="safe">Semua dokumen aman</option><option value="missing">Ada tanggal belum diisi</option></select></div>
+        <article class="panel"><div class="panel-head"><h3>Daftar Personel</h3><span id="peopleCount">0 personel</span></div><div class="table-wrap"><table><thead><tr><th>Nama Personel</th><th>Lokasi Penempatan</th><th>Regu</th><th>Lisensi</th><th>Jabatan</th><th>NIP</th><th>NIK</th><th>TMT Masuk</th><th>No. SKP</th><th>Akhir SKP</th><th>No. PAS</th><th>Akhir PAS</th><th>KPI</th><th class="manager-only">Aksi</th></tr></thead><tbody id="peopleRows"></tbody></table></div></article>
+      </section>
+
+      <section id="page-skp" class="page">
+        <div class="page-heading"><div><h1>Monitoring SKP</h1><p>Pengingat masa berlaku dimulai 120 hari sebelum tanggal akhir. Pantau nomor, tanggal terbit, tanggal akhir, dan status SKP.</p></div></div>
+        <div class="toolbar"><input id="skpSearch" placeholder="Cari nama, NIP, atau nomor SKP...">
+          <select id="skpLocationFilter"><option value="all">Semua lokasi</option><option value="Terminal 1">Terminal 1</option>
+<option value="Terminal 2">Terminal 2</option>
+<option value="Terminal 3 Domestik">Terminal 3 Domestik</option>
+<option value="Terminal 3 Internasional">Terminal 3 Internasional</option>
+<option value="Perimeter">Perimeter</option>
+<option value="Cargo">Cargo</option>
+<option value="Personel dalam Pembinaan">Personel dalam Pembinaan</option>
+<option value="Personel Buffer">Personel Buffer</option></select>
+          <select id="skpReguFilter"><option value="all">Semua regu</option><option value="Regu 1">Regu 1</option><option value="Regu 2">Regu 2</option><option value="Regu 3">Regu 3</option><option value="Regu 4">Regu 4</option><option value="empty">Belum ditentukan</option></select>
+          <select id="skpFilter"><option value="all">Semua kategori</option><option value="expired">Sudah kedaluwarsa</option><option value="d30">0–30 hari</option><option value="d60">31–60 hari</option><option value="d90">61–90 hari</option><option value="d120">91–120 hari</option><option value="safe">Lebih dari 120 hari</option><option value="empty">Tanggal belum diisi</option></select></div>
+        <article class="panel"><div class="panel-head"><h3>Status masa berlaku SKP</h3><span id="skpCount">0 data</span></div><div class="table-wrap"><table><thead><tr><th>Nama</th><th>Lokasi Penempatan</th><th>Regu</th><th>Lisensi</th><th>Jabatan</th><th>NIP</th><th>No. SKP</th><th>Tanggal terbit</th><th>Tanggal akhir</th><th>Sisa waktu</th><th>Status</th><th>Profil & aksi</th></tr></thead><tbody id="skpRows"></tbody></table></div></article>
+      </section>
+
+      <section id="page-pas" class="page">
+        <div class="page-heading"><div><h1>Monitoring PAS Bandara</h1><p>Monitoring nomor PAS dan masa berlaku PAS Bandara.</p></div></div>
+        <div class="toolbar"><input id="pasSearch" placeholder="Cari nama, NIP, atau nomor PAS...">
+          <select id="pasLocationFilter"><option value="all">Semua lokasi</option><option value="Terminal 1">Terminal 1</option>
+<option value="Terminal 2">Terminal 2</option>
+<option value="Terminal 3 Domestik">Terminal 3 Domestik</option>
+<option value="Terminal 3 Internasional">Terminal 3 Internasional</option>
+<option value="Perimeter">Perimeter</option>
+<option value="Cargo">Cargo</option>
+<option value="Personel dalam Pembinaan">Personel dalam Pembinaan</option>
+<option value="Personel Buffer">Personel Buffer</option></select>
+          <select id="pasReguFilter"><option value="all">Semua regu</option><option value="Regu 1">Regu 1</option><option value="Regu 2">Regu 2</option><option value="Regu 3">Regu 3</option><option value="Regu 4">Regu 4</option><option value="empty">Belum ditentukan</option></select>
+          <select id="pasFilter"><option value="all">Semua kategori</option><option value="expired">Sudah kedaluwarsa</option><option value="d30">0–30 hari</option><option value="d60">31–60 hari</option><option value="d90">61–90 hari</option><option value="safe">Lebih dari 90 hari</option><option value="empty">Tanggal belum diisi</option></select></div>
+        <article class="panel"><div class="panel-head"><h3>Status masa berlaku PAS Bandara</h3><span id="pasCount">0 data</span></div><div class="table-wrap"><table><thead><tr><th>Nama</th><th>Lokasi Penempatan</th><th>Regu</th><th>Lisensi</th><th>Jabatan</th><th>NIP</th><th>No. PAS Bandara</th><th>Masa berlaku</th><th>Sisa waktu</th><th>Status</th><th>Profil & aksi</th></tr></thead><tbody id="pasRows"></tbody></table></div></article>
+      </section>
+
+      <section id="page-kpi" class="page">
+        <div class="page-heading"><div><h1>KPI Personel</h1><p>Rekap catatan penghargaan dan pelanggaran setiap personel.</p></div></div>
+        <div class="kpi-summary"><div class="kpi-box"><strong id="awardTotal">0</strong><span>Total penghargaan</span></div><div class="kpi-box"><strong id="violationTotal">0</strong><span>Total pelanggaran</span></div></div>
+        <div class="toolbar"><input id="kpiSearch" placeholder="Cari nama, NIP, atau NIK...">
+          <select id="kpiLocationFilter"><option value="all">Semua lokasi</option><option value="Terminal 1">Terminal 1</option>
+<option value="Terminal 2">Terminal 2</option>
+<option value="Terminal 3 Domestik">Terminal 3 Domestik</option>
+<option value="Terminal 3 Internasional">Terminal 3 Internasional</option>
+<option value="Perimeter">Perimeter</option>
+<option value="Cargo">Cargo</option>
+<option value="Personel dalam Pembinaan">Personel dalam Pembinaan</option>
+<option value="Personel Buffer">Personel Buffer</option></select>
+          <select id="kpiReguFilter"><option value="all">Semua regu</option><option value="Regu 1">Regu 1</option><option value="Regu 2">Regu 2</option><option value="Regu 3">Regu 3</option><option value="Regu 4">Regu 4</option><option value="empty">Belum ditentukan</option></select>
+          <select id="kpiSort" aria-label="Urutkan data KPI">
+            <option value="default">Urutkan: Default</option>
+            <option value="awards">Penghargaan terbanyak</option>
+            <option value="violations">Pelanggaran terbanyak</option>
+          </select>
+        </div>
+        <article class="panel"><div class="panel-head"><h3>Riwayat KPI Personel</h3><span id="kpiCount">0 personel</span></div><div class="table-wrap"><table><thead><tr><th>Nama Personel</th><th>Lokasi Penempatan</th><th>Regu</th><th>NIP</th><th>Penghargaan</th><th>Pelanggaran</th><th class="manager-only">Aksi</th></tr></thead><tbody id="kpiRows"></tbody></table></div></article>
+      </section>
+
+      <section id="page-accounts" class="page">
+        <div class="page-heading"><div><h1>Manajemen Akun</h1><p>Admin Utama dapat membuat akun Admin 2 dan Pengguna untuk mengakses sistem IAS Support.</p></div></div>
+        <div class="two-col" style="align-items:start">
+          <article class="panel">
+            <div class="panel-head"><h3>Tambah Akun Baru</h3><span>Khusus Admin Utama</span></div>
+            <div class="modal-body">
+              <form id="accountForm">
+                <div class="form-grid">
+                  <label class="full">Nama pemilik akun *<input id="accountName" required maxlength="100" placeholder="Nama lengkap pemilik akun"></label>
+                  <label class="full">Alamat Gmail *<input id="accountEmail" type="email" required maxlength="160" autocomplete="off" placeholder="nama@gmail.com"></label>
+                  <label class="full">Jenis akun *<select id="accountRole" required><option value="admin_2">Admin 2 — tambah dan edit data</option><option value="pengguna">Pengguna — lihat data saja</option></select></label>
+                </div>
+                <p class="hint">Admin Utama mendaftarkan Gmail dan menentukan peran. Pengguna dapat masuk setelah login Google dengan Gmail yang sama dan akun berstatus aktif.</p>
+                <div class="modal-actions"><button class="btn primary" type="submit">＋ Daftarkan Gmail</button></div>
+                <p id="accountFormMessage" class="error" aria-live="polite"></p>
+              </form>
+            </div>
+          </article>
+          <article class="panel">
+            <div class="panel-head"><h3>Daftar Akun Terdaftar</h3><span id="accountCount">0 akun</span></div>
+            <div class="table-wrap"><table style="min-width:420px"><thead><tr><th>Nama</th><th>Alamat Gmail</th><th>Jenis Akun</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="accountRows"></tbody></table></div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div id="personModal" class="modal-backdrop hidden">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head"><h3 id="modalTitle">Tambah Personel</h3><button class="icon-btn" id="closeModalBtn" type="button">✕</button></div>
+    <div class="modal-body">
+      <form id="personForm">
+        <input type="hidden" id="personId">
+        <div class="form-grid">
+          <div class="section-label">Identitas Personel</div>
+          <label>Nama lengkap *<input id="personName" required maxlength="120" placeholder="Nama sesuai identitas"></label>
+          <label>NIP *<input id="personNip" required maxlength="30" placeholder="Nomor Induk Pegawai"></label>
+          <label>NIK *<input id="personNik" required maxlength="16" inputmode="numeric" pattern="[0-9]{16}" placeholder="16 digit NIK"><span class="form-hint">NIP dan NIK ditampilkan sesuai data yang tersimpan.</span></label>
+          <label>TMT masuk *<input id="personTmt" type="date" required></label>
+
+          <div class="section-label">Data Pribadi Tambahan</div>
+          <label class="full">Alamat lengkap *<textarea id="personAddress" required maxlength="500" placeholder="Alamat domisili sesuai data personel"></textarea></label>
+          <label>Agama *<input id="personReligion" required list="religionOptions" maxlength="60" placeholder="Pilih atau ketik agama">
+            <datalist id="religionOptions">
+              <option value="Islam"><option value="Kristen Protestan"><option value="Katolik">
+              <option value="Hindu"><option value="Buddha"><option value="Konghucu">
+              <option value="Kepercayaan terhadap Tuhan YME"><option value="Lainnya">
+            </datalist>
+          </label>
+          <label>Tanggal lahir *<input id="personBirthDate" type="date" required></label>
+          <label>Nomor HP *<input id="personPhone" type="tel" required inputmode="tel" pattern="[0-9+() .-]{8,20}" maxlength="20" placeholder="08xxxxxxxxxx"></label>
+          <label>Status perkawinan *
+            <select id="personMaritalStatus" required>
+              <option value="">Pilih status perkawinan</option>
+              <option value="Belum Kawin">Belum Kawin</option>
+              <option value="Kawin">Kawin</option>
+              <option value="Cerai Hidup">Cerai Hidup</option>
+              <option value="Cerai Mati">Cerai Mati</option>
+            </select>
+          </label>
+          <label>Pendidikan terakhir *<input id="personEducation" required list="educationOptions" maxlength="80" placeholder="Contoh: SMA/SMK, D3, S1">
+            <datalist id="educationOptions">
+              <option value="SD"><option value="SMP"><option value="SMA/SMK">
+              <option value="D1"><option value="D2"><option value="D3">
+              <option value="D4/S1"><option value="S2"><option value="S3"><option value="Lainnya">
+            </datalist>
+          </label>
+
+          <div class="section-label">Penempatan Personel</div>
+          <label>Lokasi / Kategori Penempatan *
+            <select id="personLocation" required>
+              <option value="">Pilih lokasi penempatan</option>
+              <option value="Terminal 1">Terminal 1</option>
+<option value="Terminal 2">Terminal 2</option>
+<option value="Terminal 3 Domestik">Terminal 3 Domestik</option>
+<option value="Terminal 3 Internasional">Terminal 3 Internasional</option>
+<option value="Perimeter">Perimeter</option>
+<option value="Cargo">Cargo</option>
+<option value="Personel dalam Pembinaan">Personel dalam Pembinaan</option>
+<option value="Personel Buffer">Personel Buffer</option>
+            </select>
+          </label>
+          <label>Regu *
+            <select id="personRegu" required>
+              <option value="">Pilih regu</option>
+              <option value="Regu 1">Regu 1</option>
+              <option value="Regu 2">Regu 2</option>
+              <option value="Regu 3">Regu 3</option>
+              <option value="Regu 4">Regu 4</option>
+            </select>
+          </label>
+
+          <div class="section-label">Kategori Lisensi & Jabatan</div>
+          <label>Lisensi *
+            <select id="personLicense" required>
+              <option value="">Pilih kategori lisensi</option>
+              <option value="Basic Avsec">Basic Avsec</option>
+              <option value="Junior Avsec">Junior Avsec</option>
+              <option value="Senior Avsec">Senior Avsec</option>
+            </select>
+          </label>
+          <label>Jabatan *
+            <select id="personPosition" required>
+              <option value="">Pilih kategori jabatan</option>
+              <option value="Anggota Avsec">Anggota Avsec</option>
+              <option value="Komandan Regu">Komandan Regu</option>
+            </select>
+          </label>
+
+          <label class="full">Foto personel *<input id="personPhotoFile" type="file" accept="image/jpeg,image/png,image/webp"><small id="personPhotoStatus" class="form-hint">Wajib diunggah. Maksimal 1 MB. Saat edit, foto yang sudah tersimpan tetap berlaku.</small></label>
+
+          <div class="section-label">Dokumen SKP</div>
+          <label>Nomor SKP *<input id="personSkpNo" required maxlength="80" placeholder="Nomor SKP"></label>
+          <label>Tanggal terbit SKP *<input id="personSkpIssued" type="date" required></label>
+          <label>Tanggal akhir SKP *<input id="personSkpExpiry" type="date" required></label>
+          <label>Upload foto / scan SKP *<input id="personSkpFile" type="file" accept="image/jpeg,image/png,image/webp"><small id="skpPhotoStatus" class="form-hint">Wajib diunggah. Maksimal 1 MB. Saat edit, foto yang sudah tersimpan tetap berlaku.</small></label>
+
+          <div class="section-label">Dokumen PAS Bandara</div>
+          <label>Nomor PAS Bandara *<input id="personPasNo" required maxlength="80" placeholder="Nomor PAS Bandara"></label>
+          <label>Masa berlaku PAS Bandara *<input id="personPasExpiry" type="date" required></label>
+          <label>Upload foto / scan PAS *<input id="personPasFile" type="file" accept="image/jpeg,image/png,image/webp"><small id="pasPhotoStatus" class="form-hint">Wajib diunggah. Maksimal 1 MB. Saat edit, foto yang sudah tersimpan tetap berlaku.</small></label>
+
+          <div class="section-label">Key Performance Indicator (KPI)</div>
+          <label class="full">Penghargaan<textarea id="personAwards" placeholder="Satu catatan per baris"></textarea></label>
+          <label class="full">Pelanggaran<textarea id="personViolations" placeholder="Satu catatan per baris"></textarea></label>
+        </div>
+        <p class="hint">Semua data identitas, data pribadi, penempatan, kategori lisensi, jabatan, serta data SKP dan PAS wajib diisi. Ketiga foto wajib tersedia; saat edit, foto lama tetap digunakan jika tidak diganti. KPI Penghargaan dan Pelanggaran bersifat opsional. Format foto JPG, PNG, atau WEBP maksimal 1 MB per foto.</p>
+        <div class="modal-actions"><button class="btn light" id="cancelModalBtn" type="button">Batal</button><button class="btn primary" type="submit">Simpan Data</button></div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div id="profileModal" class="modal-backdrop hidden">
+  <div class="modal profile-modal" role="dialog" aria-modal="true" aria-labelledby="profileName">
+    <div class="modal-head"><h3>Profil Personel · Detail Dokumen</h3><button class="icon-btn" id="closeProfileBtn" type="button">✕</button></div>
+    <div class="profile-content" id="profileContent"></div>
+  </div>
+</div>
+<div id="imageLightbox" class="image-lightbox hidden" role="dialog" aria-modal="true" aria-label="Pratinjau gambar">
+  <button id="closeImageLightbox" class="image-lightbox-close" type="button" aria-label="Tutup gambar">✕</button>
+  <img id="lightboxImage" alt="Pratinjau gambar diperbesar">
+  <div id="lightboxCaption" class="image-lightbox-caption"></div>
+</div>
+<div id="docUpdateModal" class="modal-backdrop hidden">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="docUpdateTitle">
+    <div class="modal-head">
+      <h3 id="docUpdateTitle">Update Data SKP</h3>
+      <button class="icon-btn" id="closeDocUpdateBtn" type="button">✕</button>
+    </div>
+    <div class="modal-body">
+      <form id="docUpdateForm">
+        <input type="hidden" id="docUpdateType">
+        <div class="form-grid">
+          <input type="hidden" id="docPersonNip">
+          <label class="full">Personel
+            <input id="docPersonName" type="text" readonly aria-readonly="true">
+          </label>
+          <label class="full"><span id="docNumberLabel">Nomor SKP</span> *
+            <input id="docNumber" required maxlength="100" placeholder="Nomor dokumen">
+          </label>
+          <label id="docIssuedWrap">Tanggal terbit SKP *
+            <input id="docIssued" type="date" required>
+          </label>
+          <label class="full" id="docExpiryWrap"><span id="docExpiryLabel">Tanggal akhir SKP</span> *
+            <input id="docExpiry" type="date" required>
+          </label>
+          <label class="full">Upload foto / scan dokumen
+            <input id="docPhoto" type="file" accept="image/jpeg,image/png,image/webp">
+            <small id="docPhotoStatus" class="form-hint">Jika foto lama sudah tersimpan, unggah foto baru hanya jika ingin menggantinya. Maksimal 1 MB.</small>
+          </label>
+        </div>
+        <p class="hint">Pembaruan ini hanya mengubah dokumen yang dipilih. Data identitas personel dan dokumen lainnya tidak akan diubah.</p>
+        <div class="modal-actions">
+          <button class="btn light" id="cancelDocUpdateBtn" type="button">Batal</button>
+          <button class="btn primary" type="submit">Simpan Pembaruan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden" role="status"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+"use strict";
+
+// Firebase hanya digunakan untuk autentikasi akun Google.
+// Seluruh data bisnis disimpan di Google Sheets dan foto disimpan di Google Drive
+// melalui backend Google Apps Script yang berjalan sebagai pemilik akun pusat.
+const firebaseConfig = {
+  apiKey: "AIzaSyBGsd8CbbaTm-97n45Dt1QVPKzDghquLBM",
+  authDomain: "ias-support-screening-security.firebaseapp.com",
+  projectId: "ias-support-screening-security",
+  appId: "1:517058220041:web:feef7803c9f9246d03a8d8"
+};
+
+// Endpoint backend Apps Script. Gunakan URL deployment /exec yang aktif.
+const IAS_API_URL = "https://script.google.com/macros/s/AKfycbzVXc4gaL61Gac_yrw7oMY0vvAmO5McTttPCw5XS6KtZxoZ7nYSYPo0D5Syjk4TcXpxlA/exec";
+
+const firebaseApp = initializeApp(firebaseConfig);
+const auth = getAuth(firebaseApp);
+const googleProvider = new GoogleAuthProvider();
+googleProvider.setCustomParameters({ prompt: "select_account" });
+const PLACEMENT_LOCATIONS=["Terminal 1", "Terminal 2", "Terminal 3 Domestik", "Terminal 3 Internasional", "Perimeter", "Cargo", "Personel dalam Pembinaan", "Personel Buffer"];
+const REGU_OPTIONS=["Regu 1","Regu 2","Regu 3","Regu 4"];
+const SKP_REMINDER_DAYS=120;
+const PAS_REMINDER_DAYS=30;
+let people=[],accounts=[],currentUser=null,activeProfileUrls=[];
+
+async function backendCall(action,payload={}){
+  if(!auth.currentUser) {
+    throw new Error("Sesi login Google tidak ditemukan. Silakan login kembali.");
+  }
+
+  const idToken = await auth.currentUser.getIdToken();
+  let response;
+
+  try {
+    response = await fetch(IAS_API_URL, {
+      method: "POST",
+      mode: "cors",
+      redirect: "follow",
+      cache: "no-store",
+      credentials: "omit",
+      headers: {
+        // text/plain menjaga request tetap sebagai CORS simple request
+        // sehingga browser tidak mengirim OPTIONS preflight ke Apps Script.
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      body: JSON.stringify({
+        idToken: idToken,
+        action: action,
+        payload: payload || {}
+      })
+    });
+  } catch (error) {
+    console.error("IAS API network/CORS error:", error);
+    throw new Error(
+      "Tidak dapat membaca respons backend Apps Script. Periksa URL deployment dan koneksi API. " +
+      "Jika muncul pesan CORS di Console, hentikan pengujian dan kirim screenshot Console."
+    );
+  }
+
+  const responseText = await response.text();
+  let envelope;
+
+  try {
+    envelope = JSON.parse(responseText);
+  } catch (error) {
+    console.error("IAS API returned non-JSON:", responseText.slice(0, 500));
+    throw new Error(
+      "Respons backend bukan JSON. Pastikan deployment Apps Script sudah diperbarui dan URL API benar."
+    );
+  }
+
+  if (!response.ok) {
+    throw new Error("Backend Apps Script merespons HTTP " + response.status + ".");
+  }
+  if (!envelope || envelope.ok !== true) {
+    throw new Error(envelope && envelope.error ? envelope.error : "Permintaan ke server gagal.");
+  }
+
+  return envelope.data;
+}
+
+function fileToDataUrl(file){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=()=>resolve(String(reader.result||""));
+    reader.onerror=()=>reject(new Error("Gagal membaca file foto."));
+    reader.readAsDataURL(file);
+  });
+}
+function $(id){return document.getElementById(id)}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function formatDate(v){if(!v)return"—";const d=new Date(v+"T00:00:00");return Number.isNaN(d.getTime())?"—":new Intl.DateTimeFormat("id-ID",{day:"2-digit",month:"short",year:"numeric"}).format(d)}
+function getStatus(v,include120=false){
+  if(!v)return{key:"empty",label:"Belum diisi",days:null};
+  const target=new Date(v+"T00:00:00");if(Number.isNaN(target.getTime()))return{key:"empty",label:"Tanggal tidak valid",days:null};
+  const today=new Date();today.setHours(0,0,0,0);const days=Math.round((target-today)/86400000);
+  if(days<0)return{key:"expired",label:"Kedaluwarsa",days};
+  if(days<=30)return{key:"d30",label:days+" hari lagi",days};
+  if(days<=60)return{key:"d60",label:days+" hari lagi",days};
+  if(days<=90)return{key:"d90",label:days+" hari lagi",days};
+  if(include120&&days<=120)return{key:"d120",label:days+" hari lagi",days};
+  return{key:"safe",label:"Aman",days};
+}
+function isReminderDue(status,limitDays){return status.days!==null&&status.days<=limitDays}
+function badge(s){return`<span class="status ${s.key}">${esc(s.label)}</span>`}
+function remaining(s){if(s.days===null)return"—";if(s.days<0)return"Lewat "+Math.abs(s.days)+" hari";if(s.days===0)return"Hari ini";return s.days+" hari"}
+function maskId(value){return esc(value||"—")}
+function listFromText(v){return String(v||"").split(/\r?\n/).map(x=>x.trim()).filter(Boolean)}
+function kpiCount(p){return(p.awards||[]).length+(p.violations||[]).length}
+function toast(msg){$("toast").textContent=msg;$("toast").classList.remove("hidden");clearTimeout(toast.timer);toast.timer=setTimeout(()=>$("toast").classList.add("hidden"),2800)}
+function matches(p,q){q=(q||"").trim().toLowerCase();return!q||[p.name,p.nip,p.nik,p.skpNo,p.pasNo,p.license,p.position].some(v=>String(v||"").toLowerCase().includes(q))}
+function placementMatches(p,prefix){
+  const location=$(prefix+"LocationFilter").value;
+  const regu=$(prefix+"ReguFilter").value;
+  const locationMatch=location==="all"||p.location===location||(location==="empty"&&!p.location);
+  const reguMatch=regu==="all"||p.regu===regu||(regu==="empty"&&!p.regu);
+  return locationMatch&&reguMatch;
+}
+function emptyRow(n,msg="Belum ada data."){return`<tr><td colspan="${n}"><div class="empty"><strong>${esc(msg)}</strong>Data akan tampil setelah tersedia.</div></td></tr>`}
+function setPage(page){
+  if(page==="accounts"&&!isPrimaryAdmin())page="dashboard";
+  document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id==="page-"+page));
+  document.querySelectorAll(".nav-btn").forEach(x=>x.classList.toggle("active",x.dataset.page===page));
+  $("topTitle").textContent=({dashboard:"Dashboard",personel:"Data Personel",skp:"Monitoring SKP",pas:"Monitoring PAS",kpi:"KPI Personel",accounts:"Manajemen Akun"})[page]||"Dashboard";
+  if(page==="accounts")renderAccounts();
+  renderAll();
+}
+function canManageData(){return currentUser?.role==="admin_utama"||currentUser?.role==="admin_2"}
+function isPrimaryAdmin(){return currentUser?.role==="admin_utama"}
+function roleLabel(role){return role==="admin_utama"?"Admin Utama":role==="admin_2"?"Admin 2":"Pengguna · lihat saja"}
+function showLogin(){
+  $("app").classList.add("hidden");
+  $("loginScreen").classList.remove("hidden");
+}
+async function refreshAppData(){
+  const result=await backendCall("getInitData");
+  people=Array.isArray(result.people)?result.people:[];
+  accounts=Array.isArray(result.accounts)?result.accounts:[];
+  if(result.user){
+    currentUser={...result.user,uid:auth.currentUser?.uid||""};
+  }
+  renderAll();
+  if(isPrimaryAdmin())renderAccounts();
+  return result;
+}
+function showApp(){
+  $("loginScreen").classList.add("hidden");$("app").classList.remove("hidden");
+  $("userName").textContent=currentUser.name;
+  $("userRole").textContent=roleLabel(currentUser.role)+" · "+currentUser.email;
+  $("userAvatar").textContent=(currentUser.name||currentUser.email).slice(0,2).toUpperCase();
+  document.querySelectorAll(".manager-only").forEach(x=>x.classList.toggle("hidden",!canManageData()));
+  document.querySelectorAll(".superadmin-only").forEach(x=>x.classList.toggle("hidden",!isPrimaryAdmin()));
+  setPage("dashboard");
+}
+function renderAccounts(){
+  if(!isPrimaryAdmin())return;
+  const sorted=[...accounts].sort((a,b)=>{
+    if(a.role==="admin_utama")return -1;
+    if(b.role==="admin_utama")return 1;
+    return String(a.name||"").localeCompare(String(b.name||""),"id");
+  });
+  $("accountCount").textContent=sorted.length+" akun";
+  $("accountRows").innerHTML=sorted.length?sorted.map(a=>{
+    const active=a.active===true;
+    const roleText=a.role==="admin_utama"?"Admin Utama":a.role==="admin_2"?"Admin 2":"Pengguna";
+    const status=active?'<span class="status safe">Aktif</span>':'<span class="status expired">Nonaktif</span>';
+    const action=a.role==="admin_utama"?"—":`<button class="btn ${active?"danger":"light"} tiny" data-account-toggle="${esc(a.email||a.id)}" data-next-active="${active?"false":"true"}">${active?"Nonaktifkan":"Aktifkan"}</button>`;
+    return `<tr><td>${esc(a.name||"—")}</td><td><span class="account-email">${esc(a.email||a.id)}</span></td><td>${roleText}</td><td>${status}</td><td>${action}</td></tr>`;
+  }).join(""):emptyRow(5,"Belum ada akun terdaftar.");
+}
+async function createAccount(event){
+  event.preventDefault();
+  if(!isPrimaryAdmin())return;
+  const name=$("accountName").value.trim();
+  const email=$("accountEmail").value.trim().toLowerCase();
+  const role=$("accountRole").value;
+  const message=$("accountFormMessage");
+  message.textContent="";
+  if(name.length<2){message.textContent="Nama pemilik akun minimal 2 karakter.";return}
+  if(!/^[^\s@]+@gmail\.com$/i.test(email)){message.textContent="Masukkan alamat Gmail dengan domain @gmail.com.";return}
+  if(!["admin_2","pengguna"].includes(role)){message.textContent="Jenis akun tidak valid.";return}
+  try{
+    await backendCall("createAccount",{name,email,role});
+    $("accountForm").reset();
+    await refreshAppData();
+    toast("Akun "+email+" berhasil didaftarkan.");
+  }catch(error){
+    console.error(error);
+    message.textContent=error.message||"Gagal mendaftarkan akun. Periksa koneksi dan hak akses.";
+  }
+}
+async function toggleAccountStatus(email,nextActive){
+  if(!isPrimaryAdmin()||!email)return;
+  const account=accounts.find(a=>(a.email||a.id)===email);
+  if(!account||account.role==="admin_utama")return;
+  try{
+    await backendCall("toggleAccount",{email,active:nextActive});
+    await refreshAppData();
+    toast(nextActive?"Akun berhasil diaktifkan.":"Akun berhasil dinonaktifkan.");
+  }catch(error){
+    console.error(error);
+    toast(error.message||"Gagal mengubah status akun.");
+  }
+}
+function renderDashboard(){
+  const skp=people.filter(p=>isReminderDue(getStatus(p.skpExpiry,true),SKP_REMINDER_DAYS)).sort((a,b)=>(getStatus(a.skpExpiry,true).days??999999)-(getStatus(b.skpExpiry,true).days??999999));
+  const pas=people.filter(p=>isReminderDue(getStatus(p.pasExpiry),PAS_REMINDER_DAYS)).sort((a,b)=>(getStatus(a.pasExpiry).days??999999)-(getStatus(b.pasExpiry).days??999999));
+  const awards=people.reduce((n,p)=>n+p.awards.length,0),violations=people.reduce((n,p)=>n+p.violations.length,0);
+  $("statPeople").textContent=people.length;$("statSkp").textContent=skp.length;$("statPas").textContent=pas.length;$("statAwards").textContent=awards;$("statViolations").textContent=violations;
+  $("skpAlertCount").textContent=skp.length+" data";$("pasAlertCount").textContent=pas.length+" data";
+  $("dashboardSkpRows").innerHTML=skp.length?skp.slice(0,7).map(p=>`<tr><td><button class="name-link" data-profile="${esc(p.id)}">${esc(p.name)}</button></td><td>${esc(p.skpNo||"—")}</td><td>${formatDate(p.skpExpiry)}</td><td>${badge(getStatus(p.skpExpiry,true))}</td></tr>`).join(""):emptyRow(4,"Tidak ada SKP yang kedaluwarsa atau ≤ 120 hari.");
+  $("dashboardPasRows").innerHTML=pas.length?pas.slice(0,7).map(p=>`<tr><td><button class="name-link" data-profile="${esc(p.id)}">${esc(p.name)}</button></td><td>${esc(p.pasNo||"—")}</td><td>${formatDate(p.pasExpiry)}</td><td>${badge(getStatus(p.pasExpiry))}</td></tr>`).join(""):emptyRow(4,"Tidak ada PAS yang kedaluwarsa atau ≤ 30 hari.");
+}
+function renderPeople(){
+  const q=$("peopleSearch").value||"",f=$("peopleStatus").value;
+  const rows=people.filter(p=>{
+    if(!matches(p,q)||!placementMatches(p,"people"))return false;
+    const s=getStatus(p.skpExpiry,true),a=getStatus(p.pasExpiry);
+    if(f==="attention")return isReminderDue(s,SKP_REMINDER_DAYS)||isReminderDue(a,PAS_REMINDER_DAYS);
+    if(f==="safe")return s.days!==null&&s.days>SKP_REMINDER_DAYS&&a.days!==null&&a.days>PAS_REMINDER_DAYS;
+    if(f==="missing")return s.key==="empty"||a.key==="empty"||!p.address||!p.religion||!p.birthDate||!p.phone||!p.maritalStatus||!p.education;
+    return true;
+  });
+  $("peopleCount").textContent=rows.length+" dari "+people.length+" personel";
+  $("peopleRows").innerHTML=rows.length?rows.map(p=>`
+    <tr>
+      <td><button class="name-link" data-profile="${esc(p.id)}">${esc(p.name)}</button></td>
+      <td>${esc(p.location||"Belum ditentukan")}</td><td>${esc(p.regu||"—")}</td>
+      <td>${esc(p.license||"—")}</td><td>${esc(p.position||"—")}</td>
+      <td>${maskId(p.nip)}</td><td>${maskId(p.nik)}</td><td>${formatDate(p.tmt)}</td>
+      <td>${esc(p.skpNo||"—")}</td><td>${formatDate(p.skpExpiry)}<br>${badge(getStatus(p.skpExpiry,true))}</td>
+      <td>${esc(p.pasNo||"—")}</td><td>${formatDate(p.pasExpiry)}<br>${badge(getStatus(p.pasExpiry))}</td>
+      <td>${kpiCount(p)} catatan</td>
+      ${canManageData()?`<td><div class="actions"><button class="btn light tiny" data-edit="${esc(p.id)}">Edit</button>${isPrimaryAdmin()?`<button class="btn danger tiny" data-delete="${esc(p.id)}">Hapus</button>`:""}</div></td>`:""}
+    </tr>`).join(""):emptyRow(canManageData()?14:13,people.length?"Tidak ada data yang cocok.":"Belum ada personel.");
+}
+function renderExpiry(type){
+  const q=$(type+"Search").value||"",f=$(type+"Filter").value;
+  const expiryKey=type==="skp"?"skpExpiry":"pasExpiry";
+  const statusFor=p=>getStatus(p[expiryKey],type==="skp");
+  const rows=people.filter(p=>matches(p,q)&&placementMatches(p,type)&&(f==="all"||statusFor(p).key===f)).sort((a,b)=>(statusFor(a).days??999999)-(statusFor(b).days??999999));
+  $(type+"Count").textContent=rows.length+" data";
+  $(type+"Rows").innerHTML=rows.length?rows.map(p=>{
+    const profileButton=`<button class="btn light tiny" data-profile="${esc(p.id)}">Lihat profil & foto</button>`;
+    if(type==="skp")return`<tr>
+      <td><button class="name-link" data-profile="${esc(p.id)}">${esc(p.name)}</button></td>
+      <td>${esc(p.location||"Belum ditentukan")}</td><td>${esc(p.regu||"—")}</td>
+      <td>${esc(p.license||"—")}</td><td>${esc(p.position||"—")}</td><td>${maskId(p.nip)}</td>
+      <td>${esc(p.skpNo||"—")}</td><td>${formatDate(p.skpIssued)}</td><td>${formatDate(p.skpExpiry)}</td>
+      <td>${remaining(statusFor(p))}</td><td>${badge(statusFor(p))}</td>
+      <td><div class="actions">${canManageData()?`<button class="btn primary tiny" data-update-skp="${esc(p.nip)}">Update SKP</button>`:""}${profileButton}</div></td>
+    </tr>`;
+    return`<tr>
+      <td><button class="name-link" data-profile="${esc(p.id)}">${esc(p.name)}</button></td>
+      <td>${esc(p.location||"Belum ditentukan")}</td><td>${esc(p.regu||"—")}</td>
+      <td>${esc(p.license||"—")}</td><td>${esc(p.position||"—")}</td><td>${maskId(p.nip)}</td>
+      <td>${esc(p.pasNo||"—")}</td><td>${formatDate(p.pasExpiry)}</td><td>${remaining(statusFor(p))}</td>
+      <td>${badge(statusFor(p))}</td>
+      <td><div class="actions">${canManageData()?`<button class="btn primary tiny" data-update-pas="${esc(p.nip)}">Update PAS</button>`:""}${profileButton}</div></td>
+    </tr>`;
+  }).join(""):emptyRow(type==="skp"?12:11,"Tidak ada personel pada kategori ini.");
+}
+function renderKpi(){
+  const rows=people.filter(p=>matches(p,$("kpiSearch").value||"")&&placementMatches(p,"kpi"));
+  const sortBy=$("kpiSort").value;
+  if(sortBy==="awards"){
+    rows.sort((a,b)=>b.awards.length-a.awards.length||b.violations.length-a.violations.length||a.name.localeCompare(b.name,"id"));
+  }else if(sortBy==="violations"){
+    rows.sort((a,b)=>b.violations.length-a.violations.length||b.awards.length-a.awards.length||a.name.localeCompare(b.name,"id"));
+  }
+  const awards=people.reduce((n,p)=>n+p.awards.length,0),violations=people.reduce((n,p)=>n+p.violations.length,0);
+  $("awardTotal").textContent=awards;$("violationTotal").textContent=violations;$("kpiCount").textContent=rows.length+" personel";
+  $("kpiRows").innerHTML=rows.length?rows.map(p=>`<tr><td><button class="name-link" data-profile="${esc(p.id)}">${esc(p.name)}</button></td><td>${esc(p.location||"Belum ditentukan")}</td><td>${esc(p.regu||"—")}</td><td>${maskId(p.nip)}</td><td>${p.awards.length?p.awards.map(x=>`<span class="chip award">${esc(x)}</span>`).join(""):'<span class="muted">Belum ada</span>'}</td><td>${p.violations.length?p.violations.map(x=>`<span class="chip violation">${esc(x)}</span>`).join(""):'<span class="muted">Belum ada</span>'}</td>${canManageData()?`<td><button class="btn light tiny" data-edit="${esc(p.id)}">Edit KPI</button></td>`:""}</tr>`).join(""):emptyRow(canManageData()?7:6,"Belum ada data KPI.");
+}
+function renderAll(){if(!currentUser)return;renderDashboard();renderPeople();renderExpiry("skp");renderExpiry("pas");renderKpi()}
+function setFormValue(id,value){$(id).value=value||""}
+function setPhotoStatus(type,has){const id=type==="person"?"personPhotoStatus":type==="skp"?"skpPhotoStatus":"pasPhotoStatus";$(id).textContent=has?`Foto ${type==="person"?"personel":type.toUpperCase()} sudah tersimpan. Pilih file baru untuk mengganti.`:`Belum ada foto ${type==="person"?"personel":type.toUpperCase()}.`}
+function openAdd(){
+  $("personForm").reset();$("personId").value="";
+  ["person","skp","pas"].forEach(t=>setPhotoStatus(t,false));
+  $("modalTitle").textContent="Tambah Personel";$("personModal").classList.remove("hidden");
+}
+function openEdit(id){
+  if(!canManageData())return;
+  const p=people.find(x=>x.id===id);if(!p)return;
+  $("personId").value=p.id;
+  setFormValue("personName",p.name);setFormValue("personNip",p.nip);setFormValue("personNik",p.nik);setFormValue("personTmt",p.tmt);
+  setFormValue("personLocation",p.location);setFormValue("personRegu",p.regu);
+  setFormValue("personLicense",p.license);setFormValue("personPosition",p.position);
+  setFormValue("personAddress",p.address);setFormValue("personReligion",p.religion);
+  setFormValue("personBirthDate",p.birthDate);setFormValue("personPhone",p.phone);
+  setFormValue("personMaritalStatus",p.maritalStatus);setFormValue("personEducation",p.education);
+  setFormValue("personSkpNo",p.skpNo);setFormValue("personSkpIssued",p.skpIssued);setFormValue("personSkpExpiry",p.skpExpiry);
+  setFormValue("personPasNo",p.pasNo);setFormValue("personPasExpiry",p.pasExpiry);
+  setFormValue("personAwards",p.awards.join("\n"));setFormValue("personViolations",p.violations.join("\n"));
+  $("personPhotoFile").value="";$("personSkpFile").value="";$("personPasFile").value="";
+  setPhotoStatus("person",p.personPhoto);setPhotoStatus("skp",p.skpPhoto);setPhotoStatus("pas",p.pasPhoto);
+  $("modalTitle").textContent="Edit Data Personel";$("personModal").classList.remove("hidden");
+}
+function closePersonModal(){$("personModal").classList.add("hidden")}
+function validImage(file){
+  if(!file)return true;
+  if(!["image/jpeg","image/png","image/webp"].includes(file.type)){toast("Format foto harus JPG, PNG, atau WEBP.");return false}
+  if(file.size>1*1024*1024){toast("Ukuran setiap foto maksimal 1 MB.");return false}
+  return true;
+}
+async function savePerson(event){
+  event.preventDefault();if(!canManageData())return;
+  const id=$("personId").value||"";
+  const old=people.find(p=>p.id===id)||{};
+  const record={
+    id,name:$("personName").value.trim(),nip:$("personNip").value.trim(),nik:$("personNik").value.trim(),tmt:$("personTmt").value,
+    location:$("personLocation").value,regu:$("personRegu").value,license:$("personLicense").value,position:$("personPosition").value,
+    address:$("personAddress").value.trim(),religion:$("personReligion").value.trim(),
+    birthDate:$("personBirthDate").value,phone:$("personPhone").value.trim(),
+    maritalStatus:$("personMaritalStatus").value,education:$("personEducation").value.trim(),
+    skpNo:$("personSkpNo").value.trim(),skpIssued:$("personSkpIssued").value,skpExpiry:$("personSkpExpiry").value,
+    pasNo:$("personPasNo").value.trim(),pasExpiry:$("personPasExpiry").value,
+    awards:listFromText($("personAwards").value),violations:listFromText($("personViolations").value),
+    personPhoto:!!old.personPhoto,skpPhoto:!!old.skpPhoto,pasPhoto:!!old.pasPhoto
+  };
+  const requiredFields=[
+    ["Nama lengkap",record.name,"personName"],
+    ["NIP",record.nip,"personNip"],
+    ["NIK",record.nik,"personNik"],
+    ["TMT masuk",record.tmt,"personTmt"],
+    ["Alamat lengkap",record.address,"personAddress"],
+    ["Agama",record.religion,"personReligion"],
+    ["Tanggal lahir",record.birthDate,"personBirthDate"],
+    ["Nomor HP",record.phone,"personPhone"],
+    ["Status perkawinan",record.maritalStatus,"personMaritalStatus"],
+    ["Pendidikan terakhir",record.education,"personEducation"],
+    ["Lokasi penempatan",record.location,"personLocation"],
+    ["Regu",record.regu,"personRegu"],
+    ["Lisensi",record.license,"personLicense"],
+    ["Jabatan",record.position,"personPosition"],
+    ["Nomor SKP",record.skpNo,"personSkpNo"],
+    ["Tanggal terbit SKP",record.skpIssued,"personSkpIssued"],
+    ["Tanggal akhir SKP",record.skpExpiry,"personSkpExpiry"],
+    ["Nomor PAS Bandara",record.pasNo,"personPasNo"],
+    ["Masa berlaku PAS Bandara",record.pasExpiry,"personPasExpiry"]
+  ];
+  for(const[label,value,inputId]of requiredFields){
+    if(!String(value||"").trim()){toast(label+" wajib diisi.");$(inputId).focus();return}
+  }
+  if(!PLACEMENT_LOCATIONS.includes(record.location)){toast("Pilih lokasi / kategori penempatan yang tersedia.");$("personLocation").focus();return}
+  if(!REGU_OPTIONS.includes(record.regu)){toast("Pilih Regu 1–4.");$("personRegu").focus();return}
+  if(!["Basic Avsec","Junior Avsec","Senior Avsec"].includes(record.license)){toast("Pilih kategori lisensi yang tersedia.");$("personLicense").focus();return}
+  if(!["Anggota Avsec","Komandan Regu"].includes(record.position)){toast("Pilih kategori jabatan yang tersedia.");$("personPosition").focus();return}
+  if(!/^\d{16}$/.test(record.nik)){toast("NIK harus tepat 16 digit angka.");$("personNik").focus();return}
+  if(!/^[0-9+() .-]{8,20}$/.test(record.phone)){toast("Nomor HP tidak valid.");$("personPhone").focus();return}
+  if(people.some(p=>p.nip===record.nip&&p.id!==id)){toast("NIP tersebut sudah terdaftar.");$("personNip").focus();return}
+  if(people.some(p=>p.nik===record.nik&&p.id!==id)){toast("NIK tersebut sudah terdaftar.");$("personNik").focus();return}
+  if(record.skpIssued>record.skpExpiry){toast("Tanggal terbit SKP tidak boleh melewati tanggal akhir SKP.");$("personSkpIssued").focus();return}
+  const files=[["person","personPhotoFile","Foto personel"],["skp","personSkpFile","Foto / scan SKP"],["pas","personPasFile","Foto / scan PAS"]];
+  const photos={};
+  for(const[type,inputId,label]of files){
+    const file=$(inputId).files[0];
+    if(!validImage(file))return;
+    if(!file&&!record[type+"Photo"]){toast(label+" wajib diunggah.");$(inputId).focus();return}
+    if(file)photos[type]=await fileToDataUrl(file);
+  }
+  const button=$("personForm").querySelector('button[type="submit"]');
+  button.disabled=true;button.textContent="Menyimpan ke Google Sheets & Drive...";
+  try{
+    const result=await backendCall("savePerson",{record,photos});
+    const saved=result.person;
+    const index=people.findIndex(p=>p.id===saved.id||p.id===id);
+    if(index>=0)people[index]=saved;else people.push(saved);
+    closePersonModal();renderAll();toast(index>=0?"Data personel berhasil diperbarui.":"Personel berhasil ditambahkan.");
+  }catch(error){
+    console.error(error);
+    toast(error.message||"Gagal menyimpan data ke Google Sheets / Drive.");
+  }finally{
+    button.disabled=false;button.textContent="Simpan Data";
+  }
+}
+function closeDocumentUpdate(){$("docUpdateModal").classList.add("hidden")}
+function openDocumentUpdate(type,nip){
+  if(!canManageData())return;
+  const p=people.find(x=>x.nip===nip);
+  if(!p){toast("Data personel tidak ditemukan.");return}
+  $("docUpdateForm").reset();
+  $("docUpdateType").value=type;
+  $("docPersonNip").value=p.nip;
+  $("docPersonName").value=p.name+" · NIP "+p.nip;
+  const isSkp=type==="skp";
+  $("docUpdateTitle").textContent=isSkp?"Update Data SKP":"Update Data PAS Bandara";
+  $("docNumberLabel").textContent=isSkp?"Nomor SKP":"Nomor PAS Bandara";
+  $("docNumber").placeholder=isSkp?"Nomor SKP":"Nomor PAS Bandara";
+  $("docExpiryLabel").textContent=isSkp?"Tanggal akhir SKP":"Masa berlaku PAS Bandara";
+  $("docIssuedWrap").classList.toggle("hidden",!isSkp);
+  $("docIssued").required=isSkp;
+  loadDocumentUpdatePerson();
+  $("docUpdateModal").classList.remove("hidden");
+}
+function loadDocumentUpdatePerson(){
+  const type=$("docUpdateType").value;
+  const p=people.find(x=>x.nip===$("docPersonNip").value);
+  if(!p)return;
+  const isSkp=type==="skp";
+  $("docNumber").value=isSkp?(p.skpNo||""):(p.pasNo||"");
+  $("docExpiry").value=isSkp?(p.skpExpiry||""):(p.pasExpiry||"");
+  $("docIssued").value=isSkp?(p.skpIssued||""):"";
+  const hasPhoto=isSkp?p.skpPhoto:p.pasPhoto;
+  $("docPhoto").value="";
+  $("docPhotoStatus").textContent=hasPhoto
+    ?"Foto / scan dokumen sudah tersimpan. Pilih file baru hanya jika ingin menggantinya."
+    :"Belum ada foto / scan dokumen. File wajib diunggah.";
+}
+async function saveDocumentUpdate(event){
+  event.preventDefault();
+  if(!canManageData())return;
+  const type=$("docUpdateType").value;
+  const nip=$("docPersonNip").value;
+  const p=people.find(x=>x.nip===nip);
+  if(!p){toast("Pilih personel terlebih dahulu.");return}
+  const isSkp=type==="skp";
+  const number=$("docNumber").value.trim();
+  const expiry=$("docExpiry").value;
+  const issued=$("docIssued").value;
+  if(!number||!expiry||(isSkp&&!issued)){toast("Semua data dokumen wajib diisi.");return}
+  if(isSkp&&issued>expiry){toast("Tanggal terbit SKP tidak boleh melewati tanggal akhir SKP.");$("docIssued").focus();return}
+  const file=$("docPhoto").files[0];
+  if(!validImage(file))return;
+  const hasPhoto=isSkp?p.skpPhoto:p.pasPhoto;
+  if(!file&&!hasPhoto){toast("Foto / scan dokumen wajib diunggah.");$("docPhoto").focus();return}
+  const button=$("docUpdateForm").querySelector('button[type="submit"]');
+  const original=button.textContent;
+  button.disabled=true;button.textContent="Menyimpan pembaruan...";
+  try{
+    const payload={nip,photo:file?await fileToDataUrl(file):""};
+    if(isSkp){payload.skpNo=number;payload.skpIssued=issued;payload.skpExpiry=expiry}
+    else{payload.pasNo=number;payload.pasExpiry=expiry}
+    const result=await backendCall(isSkp?"updateSkp":"updatePas",payload);
+    if(result.person){
+      const index=people.findIndex(x=>x.nip===result.person.nip);
+      if(index>=0)people[index]=result.person;
+    }
+    closeDocumentUpdate();renderAll();
+    toast(isSkp?"Data SKP berhasil diperbarui.":"Data PAS Bandara berhasil diperbarui.");
+  }catch(error){
+    console.error(error);
+    toast(error.message||"Gagal memperbarui dokumen.");
+  }finally{
+    button.disabled=false;button.textContent=original;
+  }
+}
+
+async function deletePerson(id){
+  if(!isPrimaryAdmin())return;
+  const p=people.find(x=>x.id===id);if(!p||!confirm(`Hapus data ${p.name}? Data personel, catatan KPI, dan foto terkait di Google Drive akan dihapus.`))return;
+  try{
+    await backendCall("deletePerson",{id});
+    people=people.filter(x=>x.id!==id);renderAll();toast("Data personel berhasil dihapus.");
+  }catch(error){
+    console.error(error);
+    toast(error.message||"Gagal menghapus data personel.");
+  }
+}
+function closeProfile(){
+  $("profileModal").classList.add("hidden");
+  activeProfileUrls=[];
+}
+function imageMarkup(id,type,label,url){
+  if(!url)return`<div class="profile-photo-placeholder">Foto ${esc(label)}<br>Belum diunggah</div>`;
+  return`<button type="button" class="image-zoom-trigger" data-zoomable aria-label="Perbesar foto ${esc(label)}"><img class="profile-photo" src="${esc(url)}" alt="Foto ${esc(label)}" loading="lazy"></button>`;
+}
+function openImageLightbox(src,alt){
+  if(!src)return;
+  $("lightboxImage").src=src;
+  $("lightboxImage").alt=alt||"Pratinjau gambar diperbesar";
+  $("lightboxCaption").textContent=alt||"";
+  $("imageLightbox").classList.remove("hidden");
+  $("closeImageLightbox").focus();
+}
+function closeImageLightbox(){
+  $("imageLightbox").classList.add("hidden");
+  $("lightboxImage").removeAttribute("src");
+  $("lightboxCaption").textContent="";
+}
+async function openProfile(id){
+  const p=people.find(x=>x.id===id);if(!p)return;
+  closeProfile();
+  $("profileContent").innerHTML=`<div class="profile-head"><div class="profile-avatar">Memuat foto...</div><div class="profile-title"><h2>${esc(p.name)}</h2><p>Memuat detail personel dan foto dokumen...</p></div></div>`;
+  $("profileModal").classList.remove("hidden");
+  try{
+    const photos=await backendCall("getPersonPhotos",{id});
+    const personImg=imageMarkup(id,"person","Personel",photos.personPhotoData||"");
+    const skpImg=imageMarkup(id,"skp","SKP",photos.skpPhotoData||"");
+    const pasImg=imageMarkup(id,"pas","PAS Bandara",photos.pasPhotoData||"");
+    $("profileContent").innerHTML=`
+      <div class="profile-head">
+        <div class="profile-avatar">${photos.personPhotoData?personImg:'<span>Foto personel<br>belum diunggah</span>'}</div>
+        <div class="profile-title"><h2>${esc(p.name)}</h2>
+          <p>NIP: <b>${maskId(p.nip)}</b> &nbsp; | &nbsp; NIK: <b>${maskId(p.nik)}</b></p>
+          <p>Penempatan: <b>${esc(p.location||"Belum ditentukan")} · ${esc(p.regu||"Regu belum ditentukan")}</b></p>
+          <p>Lisensi: <b>${esc(p.license||"—")}</b> &nbsp; | &nbsp; Jabatan: <b>${esc(p.position||"—")}</b></p>
+          <p>TMT Masuk: <b>${formatDate(p.tmt)}</b></p>
+          ${canManageData()?`<button class="btn light tiny" data-profile-edit="${esc(p.id)}">Edit data personel</button>`:""}
+        </div>
+      </div>
+      <section class="profile-personal-card">
+        <h4>INFORMASI PRIBADI</h4>
+        <div class="profile-personal-grid">
+          <div class="meta-item"><small>Alamat</small><strong>${esc(p.address||"—")}</strong></div>
+          <div class="meta-item"><small>Agama</small><strong>${esc(p.religion||"—")}</strong></div>
+          <div class="meta-item"><small>Tanggal lahir</small><strong>${formatDate(p.birthDate)}</strong></div>
+          <div class="meta-item"><small>Nomor HP</small><strong>${esc(p.phone||"—")}</strong></div>
+          <div class="meta-item"><small>Status perkawinan</small><strong>${esc(p.maritalStatus||"—")}</strong></div>
+          <div class="meta-item"><small>Pendidikan terakhir</small><strong>${esc(p.education||"—")}</strong></div>
+        </div>
+      </section>
+      <div class="profile-grid">
+        <section class="profile-card"><div class="profile-card-head">FOTO PERSONEL</div><div class="profile-card-body">${personImg}<div class="profile-meta"><div class="meta-item"><small>Nama</small><strong>${esc(p.name)}</strong></div><div class="meta-item"><small>NIP</small><strong>${maskId(p.nip)}</strong></div></div></div></section>
+        <section class="profile-card"><div class="profile-card-head">DOKUMEN SKP</div><div class="profile-card-body">${skpImg}<div class="profile-meta"><div class="meta-item"><small>Nomor SKP</small><strong>${esc(p.skpNo||"—")}</strong></div><div class="meta-item"><small>Tanggal terbit</small><strong>${formatDate(p.skpIssued)}</strong></div><div class="meta-item"><small>Tanggal akhir</small><strong>${formatDate(p.skpExpiry)}</strong></div><div class="meta-item"><small>Status</small><strong>${badge(getStatus(p.skpExpiry,true))}</strong></div></div></div></section>
+        <section class="profile-card"><div class="profile-card-head">PAS BANDARA</div><div class="profile-card-body">${pasImg}<div class="profile-meta"><div class="meta-item"><small>Nomor PAS Bandara</small><strong>${esc(p.pasNo||"—")}</strong></div><div class="meta-item"><small>Masa berlaku</small><strong>${formatDate(p.pasExpiry)}</strong></div><div class="meta-item"><small>Status</small><strong>${badge(getStatus(p.pasExpiry))}</strong></div></div></div></section>
+      </div>
+      <div class="profile-bottom">
+        <section class="profile-kpi"><h4 style="color:#14715e">★ Penghargaan (${(p.awards||[]).length})</h4>${p.awards?.length?`<ul>${p.awards.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:'<span class="form-hint">Belum ada catatan penghargaan.</span>'}</section>
+        <section class="profile-kpi"><h4 style="color:#a33e3e">! Pelanggaran (${(p.violations||[]).length})</h4>${p.violations?.length?`<ul>${p.violations.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:'<span class="form-hint">Belum ada catatan pelanggaran.</span>'}</section>
+      </div>`;
+  }catch(error){$("profileContent").innerHTML=`<p class="error">Gagal memuat foto profil. ${esc(error.message)}</p>`}
+}
+function exportBackup(){
+  const data={exportedAt:new Date().toISOString(),people};
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="IA-Support-Screening-Backup.json";a.click();URL.revokeObjectURL(url);
+}
+
+async function handleGoogleLogin(){
+  $("loginMessage").textContent="";
+  $("googleLoginBtn").disabled=true;
+  $("googleLoginBtn").textContent="Menghubungkan ke Google...";
+  try{
+    await signInWithPopup(auth,googleProvider);
+  }catch(error){
+    console.error("Google sign-in:",error);
+    $("loginMessage").textContent=error.code==="auth/popup-closed-by-user"?"Jendela login ditutup sebelum selesai.":error.code==="auth/unauthorized-domain"?"Domain aplikasi belum ditambahkan ke Authorized domains Firebase.":"Login Google gagal. Periksa konfigurasi Authentication dan coba kembali.";
+  }finally{
+    $("googleLoginBtn").disabled=false;
+    $("googleLoginBtn").innerHTML='<span class="google-g">G</span> Masuk dengan Google';
+  }
+}
+$("googleLoginBtn").addEventListener("click",handleGoogleLogin);
+$("accountForm").addEventListener("submit",createAccount);
+$("accountRows").addEventListener("click",e=>{
+  const button=e.target.closest("[data-account-toggle]");
+  if(button)toggleAccountStatus(button.dataset.accountToggle,button.dataset.nextActive==="true");
+});
+
+$("logoutBtn").type = "button";
+
+$("logoutBtn").addEventListener("click", async () => {
+  const button = $("logoutBtn");
+
+  if (button.disabled) return;
+
+  button.disabled = true;
+  const originalText = button.textContent;
+  button.textContent = "Keluar...";
+
+  try {
+    // Bersihkan listener jika tersedia
+    if (typeof clearRealtimeListeners === "function") {
+      try {
+        clearRealtimeListeners();
+      } catch (cleanupError) {
+        console.warn("Cleanup listener:", cleanupError);
+      }
+    }
+
+    // Proses logout Firebase
+    await signOut(auth);
+
+  } catch (error) {
+    console.error("Logout error:", error);
+
+    if (typeof toast === "function") {
+      toast("Gagal keluar dari akun Google.");
+    } else {
+      alert("Gagal keluar dari akun Google.");
+    }
+
+  } finally {
+    button.disabled = false;
+    button.textContent = originalText;
+  }
+});
+
+document.querySelectorAll(".nav-btn").forEach(b=>b.addEventListener("click",()=>setPage(b.dataset.page)));
+$("addPersonBtn").addEventListener("click",openAdd);$("personForm").addEventListener("submit",savePerson);
+$("docUpdateForm").addEventListener("submit",saveDocumentUpdate);
+$("closeDocUpdateBtn").addEventListener("click",closeDocumentUpdate);
+$("cancelDocUpdateBtn").addEventListener("click",closeDocumentUpdate);
+$("docUpdateModal").addEventListener("click",e=>{if(e.target.id==="docUpdateModal")closeDocumentUpdate()});
+$("closeModalBtn").addEventListener("click",closePersonModal);$("cancelModalBtn").addEventListener("click",closePersonModal);
+$("personModal").addEventListener("click",e=>{if(e.target.id==="personModal")closePersonModal()});
+$("closeProfileBtn").addEventListener("click",closeProfile);
+$("closeImageLightbox").addEventListener("click",closeImageLightbox);
+$("imageLightbox").addEventListener("click",e=>{if(e.target.id==="imageLightbox")closeImageLightbox()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("imageLightbox").classList.contains("hidden"))closeImageLightbox()});
+$("profileModal").addEventListener("click",e=>{if(e.target.id==="profileModal")closeProfile()});
+$("profileContent").addEventListener("click",e=>{const b=e.target.closest("[data-profile-edit]");if(b){const id=b.dataset.profileEdit;closeProfile();openEdit(id)}});
+["peopleSearch","peopleLocationFilter","peopleReguFilter","peopleStatus","skpSearch","skpLocationFilter","skpReguFilter","skpFilter","pasSearch","pasLocationFilter","pasReguFilter","pasFilter","kpiSearch","kpiLocationFilter","kpiReguFilter","kpiSort"].forEach(id=>{ $(id).addEventListener("input",renderAll);$(id).addEventListener("change",renderAll) });
+document.addEventListener("click",e=>{
+  const zoom=e.target.closest("[data-zoomable]");
+  if(zoom){const img=zoom.querySelector("img");if(img)openImageLightbox(img.src,img.alt);return}
+  const updateSkp=e.target.closest("[data-update-skp]");
+  if(updateSkp&&canManageData()){openDocumentUpdate("skp",updateSkp.dataset.updateSkp);return}
+  const updatePas=e.target.closest("[data-update-pas]");
+  if(updatePas&&canManageData()){openDocumentUpdate("pas",updatePas.dataset.updatePas);return}
+  const profile=e.target.closest("[data-profile]");if(profile)openProfile(profile.dataset.profile);
+  const edit=e.target.closest("[data-edit]");if(edit&&canManageData())openEdit(edit.dataset.edit);
+  const del=e.target.closest("[data-delete]");if(del&&isPrimaryAdmin())deletePerson(del.dataset.delete);
+});
+$("backupBtn")?.addEventListener("click",exportBackup);
+
+onAuthStateChanged(auth,async firebaseUser=>{
+  if(!firebaseUser){
+    currentUser=null;people=[];accounts=[];
+    showLogin();
+    return;
+  }
+  $("loginMessage").textContent="Memeriksa akun dan hak akses...";
+  try{
+    const result=await backendCall("getInitData");
+    currentUser={...result.user,uid:firebaseUser.uid};
+    people=Array.isArray(result.people)?result.people:[];
+    accounts=Array.isArray(result.accounts)?result.accounts:[];
+    $("loginMessage").textContent="";
+    showApp();
+    renderAll();
+    if(isPrimaryAdmin())renderAccounts();
+  }catch(error){
+    console.error("Account verification:",error);
+    $("loginMessage").textContent=error.message||"Akun Gmail belum terdaftar atau tidak aktif. Hubungi Admin Utama.";
+    try{await signOut(auth)}catch{}
+  }
+});
+
+// Refresh data saat pengguna kembali ke tab aplikasi agar perubahan admin lain ikut terlihat.
+window.addEventListener("focus",async()=>{
+  if(auth.currentUser&&currentUser){
+    try{await refreshAppData()}catch(error){console.warn("Refresh data:",error)}
+  }
+});
+</script>
+</body>
+</html>
