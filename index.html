@@ -522,8 +522,6 @@ function setPage(page){
 
   if(page==="accounts")renderAccounts();
 }
-  renderAll();
-}
 function canManageData(){return currentUser?.role==="admin_utama"||currentUser?.role==="admin_2"}
 function isPrimaryAdmin(){return currentUser?.role==="admin_utama"}
 function roleLabel(role){return role==="admin_utama"?"Admin Utama":role==="admin_2"?"Admin 2":"Pengguna · lihat saja"}
@@ -672,12 +670,11 @@ function renderKpi(){
   $("kpiRows").innerHTML=rows.length?rows.map(p=>`<tr><td><button class="name-link" data-profile="${esc(p.id)}">${esc(p.name)}</button></td><td>${esc(p.location||"Belum ditentukan")}</td><td>${esc(p.regu||"—")}</td><td>${maskId(p.nip)}</td><td>${p.awards.length?p.awards.map(x=>`<span class="chip award">${esc(x)}</span>`).join(""):'<span class="muted">Belum ada</span>'}</td><td>${p.violations.length?p.violations.map(x=>`<span class="chip violation">${esc(x)}</span>`).join(""):'<span class="muted">Belum ada</span>'}</td>${canManageData()?`<td><button class="btn light tiny" data-edit="${esc(p.id)}">Edit KPI</button></td>`:""}</tr>`).join(""):emptyRow(canManageData()?7:6,"Belum ada data KPI.");
 }
 function renderAll(){if(!currentUser)return;renderDashboard();renderPeople();renderExpiry("skp");renderExpiry("pas");renderKpi()}
-  const SEARCH_DEBOUNCE_MS = 700;
-let searchDebounceTimer = null;
+const SEARCH_DEBOUNCE_MS = 700;
+const searchTimers = Object.create(null);
 
 function scheduleSearch(id, renderFn) {
   clearTimeout(searchTimers[id]);
-
   searchTimers[id] = setTimeout(() => {
     delete searchTimers[id];
     renderFn();
@@ -1018,29 +1015,55 @@ $("imageLightbox").addEventListener("click",e=>{if(e.target.id==="imageLightbox"
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("imageLightbox").classList.contains("hidden"))closeImageLightbox()});
 $("profileModal").addEventListener("click",e=>{if(e.target.id==="profileModal")closeProfile()});
 $("profileContent").addEventListener("click",e=>{const b=e.target.closest("[data-profile-edit]");if(b){const id=b.dataset.profileEdit;closeProfile();openEdit(id)}});
-// Debounce pencarian
-["peopleSearch", "skpSearch", "pasSearch", "kpiSearch"]
-.forEach(id => {
+// Pencarian menunggu 700 ms setelah ketikan terakhir.
+const searchRenderers = {
+  peopleSearch: renderPeople,
+  skpSearch: () => renderExpiry("skp"),
+  pasSearch: () => renderExpiry("pas"),
+  kpiSearch: renderKpi
+};
+
+Object.entries(searchRenderers).forEach(([id, renderFn]) => {
   const input = $(id);
 
-  input.addEventListener("input", scheduleSearchRender);
+  input.addEventListener("input", event => {
+    if (event.isComposing) return;
+    scheduleSearch(id, renderFn);
+  });
+
+  input.addEventListener("compositionend", () => {
+    scheduleSearch(id, renderFn);
+  });
 
   input.addEventListener("keydown", event => {
     if (event.key === "Enter" && !event.isComposing) {
       event.preventDefault();
-      runSearchImmediately();
+      runSearchNow(id, renderFn);
     }
   });
 });
 
-// Filter dropdown tetap langsung bekerja
-[
-  "peopleLocationFilter", "peopleReguFilter", "peopleStatus",
-  "skpLocationFilter", "skpReguFilter", "skpFilter",
-  "pasLocationFilter", "pasReguFilter", "pasFilter",
-  "kpiLocationFilter", "kpiReguFilter", "kpiSort"
-].forEach(id => {
-  $(id).addEventListener("change", renderAll);
+// Filter dropdown tetap langsung bekerja, hanya merender tabel terkait.
+const filterRenderers = {
+  peopleLocationFilter: renderPeople,
+  peopleReguFilter: renderPeople,
+  peopleStatus: renderPeople,
+
+  skpLocationFilter: () => renderExpiry("skp"),
+  skpReguFilter: () => renderExpiry("skp"),
+  skpFilter: () => renderExpiry("skp"),
+
+  pasLocationFilter: () => renderExpiry("pas"),
+  pasReguFilter: () => renderExpiry("pas"),
+  pasFilter: () => renderExpiry("pas"),
+
+  kpiLocationFilter: renderKpi,
+  kpiReguFilter: renderKpi,
+  kpiSort: renderKpi
+};
+
+Object.entries(filterRenderers).forEach(([id, renderFn]) => {
+  $(id).addEventListener("change", renderFn);
 });
 document.addEventListener("click",e=>{
   const zoom=e.target.closest("[data-zoomable]");
