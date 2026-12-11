@@ -502,10 +502,26 @@ function placementMatches(p,prefix){
 function emptyRow(n,msg="Belum ada data."){return`<tr><td colspan="${n}"><div class="empty"><strong>${esc(msg)}</strong>Data akan tampil setelah tersedia.</div></td></tr>`}
 function setPage(page){
   if(page==="accounts"&&!isPrimaryAdmin())page="dashboard";
-  document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id==="page-"+page));
-  document.querySelectorAll(".nav-btn").forEach(x=>x.classList.toggle("active",x.dataset.page===page));
-  $("topTitle").textContent=({dashboard:"Dashboard",personel:"Data Personel",skp:"Monitoring SKP",pas:"Monitoring PAS",kpi:"KPI Personel",accounts:"Manajemen Akun"})[page]||"Dashboard";
+
+  document.querySelectorAll(".page").forEach(x=>
+    x.classList.toggle("active",x.id==="page-"+page)
+  );
+
+  document.querySelectorAll(".nav-btn").forEach(x=>
+    x.classList.toggle("active",x.dataset.page===page)
+  );
+
+  $("topTitle").textContent=({
+    dashboard:"Dashboard",
+    personel:"Data Personel",
+    skp:"Monitoring SKP",
+    pas:"Monitoring PAS",
+    kpi:"KPI Personel",
+    accounts:"Manajemen Akun"
+  })[page]||"Dashboard";
+
   if(page==="accounts")renderAccounts();
+}
   renderAll();
 }
 function canManageData(){return currentUser?.role==="admin_utama"||currentUser?.role==="admin_2"}
