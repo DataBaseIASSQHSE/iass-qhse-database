@@ -675,19 +675,19 @@ function renderAll(){if(!currentUser)return;renderDashboard();renderPeople();ren
   const SEARCH_DEBOUNCE_MS = 700;
 let searchDebounceTimer = null;
 
-function scheduleSearchRender() {
-  clearTimeout(searchDebounceTimer);
+function scheduleSearch(id, renderFn) {
+  clearTimeout(searchTimers[id]);
 
-  searchDebounceTimer = setTimeout(() => {
-    searchDebounceTimer = null;
-    renderAll();
+  searchTimers[id] = setTimeout(() => {
+    delete searchTimers[id];
+    renderFn();
   }, SEARCH_DEBOUNCE_MS);
 }
 
-function runSearchImmediately() {
-  clearTimeout(searchDebounceTimer);
-  searchDebounceTimer = null;
-  renderAll();
+function runSearchNow(id, renderFn) {
+  clearTimeout(searchTimers[id]);
+  delete searchTimers[id];
+  renderFn();
 }
 function setFormValue(id,value){$(id).value=value||""}
 function setPhotoStatus(type,has){const id=type==="person"?"personPhotoStatus":type==="skp"?"skpPhotoStatus":"pasPhotoStatus";$(id).textContent=has?`Foto ${type==="person"?"personel":type.toUpperCase()} sudah tersimpan. Pilih file baru untuk mengganti.`:`Belum ada foto ${type==="person"?"personel":type.toUpperCase()}.`}
