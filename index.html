@@ -189,7 +189,7 @@
             <option value="violations">Pelanggaran terbanyak</option>
           </select>
         </div>
-        <article class="panel"><div class="panel-head"><h3>Riwayat KPI Personel</h3><span id="kpiCount">0 personel</span></div><div class="table-wrap"><table><thead><tr><th>Nama Personel</th><th>Lokasi Penempatan</th><th>Regu</th><th>NIP</th><th>Penghargaan</th><th>Pelanggaran</th><th class="manager-only">Aksi</th></tr></thead><tbody id="kpiRows"></tbody></table></div></article>
+        <article class="panel"><div class="panel-head"><h3>Riwayat KPI Personel</h3><span id="kpiCount">0 personel</span></div><div class="table-wrap"><table><thead><tr><th>Nama Personel</th><th>Lokasi Penempatan</th><th>Regu</th><th>NIP</th><th>Penghargaan</th><th>Pelanggaran</th><th class="superadmin-only">Aksi</th></tr></thead><tbody id="kpiRows"></tbody></table></div></article>
       </section>
 
       <section id="page-accounts" class="page">
@@ -315,9 +315,11 @@
           <label>Masa berlaku PAS Bandara *<input id="personPasExpiry" type="date" required></label>
           <label>Upload foto / scan PAS *<input id="personPasFile" type="file" accept="image/jpeg,image/png,image/webp"><small id="pasPhotoStatus" class="form-hint">Wajib diunggah. Maksimal 1 MB. Saat edit, foto yang sudah tersimpan tetap berlaku.</small></label>
 
-          <div class="section-label">Key Performance Indicator (KPI)</div>
-          <label class="full">Penghargaan<textarea id="personAwards" placeholder="Satu catatan per baris"></textarea></label>
-          <label class="full">Pelanggaran<textarea id="personViolations" placeholder="Satu catatan per baris"></textarea></label>
+          <div id="personKpiFields" class="full superadmin-only hidden">
+            <div class="section-label">Key Performance Indicator (KPI) · Khusus Admin Utama</div>
+            <label class="full">Penghargaan<textarea id="personAwards" placeholder="Satu catatan per baris"></textarea></label>
+            <label class="full">Pelanggaran<textarea id="personViolations" placeholder="Satu catatan per baris"></textarea></label>
+          </div>
         </div>
         <p class="hint">Semua data identitas, data pribadi, penempatan, kategori lisensi, jabatan, serta data SKP dan PAS wajib diisi. Ketiga foto wajib tersedia; saat edit, foto lama tetap digunakan jika tidak diganti. KPI Penghargaan dan Pelanggaran bersifat opsional. Format foto JPG, PNG, atau WEBP maksimal 1 MB per foto.</p>
         <div class="modal-actions"><button class="btn light" id="cancelModalBtn" type="button">Batal</button><button class="btn primary" type="submit">Simpan Data</button></div>
@@ -667,7 +669,7 @@ function renderKpi(){
   }
   const awards=people.reduce((n,p)=>n+p.awards.length,0),violations=people.reduce((n,p)=>n+p.violations.length,0);
   $("awardTotal").textContent=awards;$("violationTotal").textContent=violations;$("kpiCount").textContent=rows.length+" personel";
-  $("kpiRows").innerHTML=rows.length?rows.map(p=>`<tr><td><button class="name-link" data-profile="${esc(p.id)}">${esc(p.name)}</button></td><td>${esc(p.location||"Belum ditentukan")}</td><td>${esc(p.regu||"—")}</td><td>${maskId(p.nip)}</td><td>${p.awards.length?p.awards.map(x=>`<span class="chip award">${esc(x)}</span>`).join(""):'<span class="muted">Belum ada</span>'}</td><td>${p.violations.length?p.violations.map(x=>`<span class="chip violation">${esc(x)}</span>`).join(""):'<span class="muted">Belum ada</span>'}</td>${canManageData()?`<td><button class="btn light tiny" data-edit="${esc(p.id)}">Edit KPI</button></td>`:""}</tr>`).join(""):emptyRow(canManageData()?7:6,"Belum ada data KPI.");
+  $("kpiRows").innerHTML=rows.length?rows.map(p=>`<tr><td><button class="name-link" data-profile="${esc(p.id)}">${esc(p.name)}</button></td><td>${esc(p.location||"Belum ditentukan")}</td><td>${esc(p.regu||"—")}</td><td>${maskId(p.nip)}</td><td>${p.awards.length?p.awards.map(x=>`<span class="chip award">${esc(x)}</span>`).join(""):'<span class="muted">Belum ada</span>'}</td><td>${p.violations.length?p.violations.map(x=>`<span class="chip violation">${esc(x)}</span>`).join(""):'<span class="muted">Belum ada</span>'}</td>${isPrimaryAdmin()?`<td><button class="btn light tiny" data-edit="${esc(p.id)}">Edit KPI</button></td>`:""}</tr>`).join(""):emptyRow(isPrimaryAdmin()?7:6,"Belum ada data KPI.");
 }
 function renderAll(){if(!currentUser)return;renderDashboard();renderPeople();renderExpiry("skp");renderExpiry("pas");renderKpi()}
 const SEARCH_DEBOUNCE_MS = 700;
@@ -690,6 +692,7 @@ function setFormValue(id,value){$(id).value=value||""}
 function setPhotoStatus(type,has){const id=type==="person"?"personPhotoStatus":type==="skp"?"skpPhotoStatus":"pasPhotoStatus";$(id).textContent=has?`Foto ${type==="person"?"personel":type.toUpperCase()} sudah tersimpan. Pilih file baru untuk mengganti.`:`Belum ada foto ${type==="person"?"personel":type.toUpperCase()}.`}
 function openAdd(){
   $("personForm").reset();$("personId").value="";
+  $("personKpiFields").classList.toggle("hidden",!isPrimaryAdmin());
   ["person","skp","pas"].forEach(t=>setPhotoStatus(t,false));
   $("modalTitle").textContent="Tambah Personel";$("personModal").classList.remove("hidden");
 }
@@ -705,7 +708,10 @@ function openEdit(id){
   setFormValue("personMaritalStatus",p.maritalStatus);setFormValue("personEducation",p.education);
   setFormValue("personSkpNo",p.skpNo);setFormValue("personSkpIssued",p.skpIssued);setFormValue("personSkpExpiry",p.skpExpiry);
   setFormValue("personPasNo",p.pasNo);setFormValue("personPasExpiry",p.pasExpiry);
-  setFormValue("personAwards",p.awards.join("\n"));setFormValue("personViolations",p.violations.join("\n"));
+  const canEditKpi=isPrimaryAdmin();
+  $("personKpiFields").classList.toggle("hidden",!canEditKpi);
+  setFormValue("personAwards",canEditKpi?(p.awards||[]).join("\n"):"");
+  setFormValue("personViolations",canEditKpi?(p.violations||[]).join("\n"):"");
   $("personPhotoFile").value="";$("personSkpFile").value="";$("personPasFile").value="";
   setPhotoStatus("person",p.personPhoto);setPhotoStatus("skp",p.skpPhoto);setPhotoStatus("pas",p.pasPhoto);
   $("modalTitle").textContent="Edit Data Personel";$("personModal").classList.remove("hidden");
@@ -729,7 +735,9 @@ async function savePerson(event){
     maritalStatus:$("personMaritalStatus").value,education:$("personEducation").value.trim(),
     skpNo:$("personSkpNo").value.trim(),skpIssued:$("personSkpIssued").value,skpExpiry:$("personSkpExpiry").value,
     pasNo:$("personPasNo").value.trim(),pasExpiry:$("personPasExpiry").value,
-    awards:listFromText($("personAwards").value),violations:listFromText($("personViolations").value),
+    // KPI hanya boleh diubah Admin Utama. Role lain selalu mempertahankan data KPI lama.
+    awards:isPrimaryAdmin()?listFromText($("personAwards").value):(old.awards||[]),
+    violations:isPrimaryAdmin()?listFromText($("personViolations").value):(old.violations||[]),
     personPhoto:!!old.personPhoto,skpPhoto:!!old.skpPhoto,pasPhoto:!!old.pasPhoto
   };
   const requiredFields=[
