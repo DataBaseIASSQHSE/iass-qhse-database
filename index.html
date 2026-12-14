@@ -134,7 +134,7 @@
 <option value="Personel dalam Pembinaan">Personel dalam Pembinaan</option>
 <option value="Personel Buffer">Personel Buffer</option></select>
           <select id="peopleReguFilter"><option value="all">Semua regu</option><option value="Regu 1">Regu 1</option><option value="Regu 2">Regu 2</option><option value="Regu 3">Regu 3</option><option value="Regu 4">Regu 4</option><option value="empty">Belum ditentukan</option></select>
-          <select id="peopleStatus"><option value="all">Semua status dokumen</option><option value="attention">Ada dokumen perlu perhatian</option><option value="safe">Semua dokumen aman</option><option value="missing">Ada tanggal belum diisi</option></select></div>
+          <select id="peopleStatus"><option value="all">Semua status dokumen</option><option value="attention">Ada dokumen perlu perhatian</option><option value="safe">Semua dokumen Aktiv</option><option value="missing">Ada tanggal belum diisi</option></select></div>
         <article class="panel"><div class="panel-head"><h3>Daftar Personel</h3><span id="peopleCount">0 personel</span></div><div class="table-wrap"><table><thead><tr><th>Nama Personel</th><th>Lokasi Penempatan</th><th>Regu</th><th>Lisensi</th><th>Jabatan</th><th>NIP</th><th>NIK</th><th>TMT Masuk</th><th>No. SKP</th><th>Akhir SKP</th><th>No. PAS</th><th>Akhir PAS</th><th>KPI</th><th class="manager-only">Aksi</th></tr></thead><tbody id="peopleRows"></tbody></table></div></article>
       </section>
 
@@ -484,7 +484,7 @@ function getStatus(v,include120=false){
   if(days<=60)return{key:"d60",label:days+" hari lagi",days};
   if(days<=90)return{key:"d90",label:days+" hari lagi",days};
   if(include120&&days<=120)return{key:"d120",label:days+" hari lagi",days};
-  return{key:"safe",label:"Aman",days};
+  return{key:"safe",label:"Aktiv",days};
 }
 function isReminderDue(status,limitDays){return status.days!==null&&status.days<=limitDays}
 function badge(s){return`<span class="status ${s.key}">${esc(s.label)}</span>`}
