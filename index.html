@@ -5,7 +5,7 @@
 <base target="_top">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#142b45">
-<title>IAS Support | Database Screening Security</title>
+<title>IAS Support | DATABASE SCREENING SECURITY</title>
 <style>
 :root{--navy:#142b45;--navy2:#1d3b5b;--green:#17866f;--green2:#0f6d61;--gold:#c69a45;--ink:#26384a;--muted:#8291a1;--line:#e5ebf1;--bg:#f4f7fb;--red:#c94c4c;--orange:#b8751c;--blue:#356da8;--shadow:0 12px 32px rgba(20,43,69,.08)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}
@@ -71,7 +71,7 @@
 .image-lightbox-caption{margin-top:13px;color:#fff;font-size:12px;text-align:center}
 @media(max-width:760px){.image-lightbox{padding:58px 12px 18px}.image-lightbox img{max-width:96vw;max-height:78vh}}
 
-.auth-loading{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 80% 15%,rgba(198,154,69,.2),transparent 28%),linear-gradient(135deg,#10253d,#1c4560 65%,#176f67)}
+.auth-loading{position:fixed;inset:0;z-index:100;min-height:100vh;display:grid;place-items:center;padding:24px;background:rgba(12,31,48,.22);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
 .auth-loading-card{width:min(100%,460px);padding:34px 28px;background:#fff;border-radius:22px;box-shadow:0 24px 70px rgba(0,0,0,.23);text-align:center}
 .auth-spinner{width:34px;height:34px;margin:0 auto 16px;border:3px solid #e5edf2;border-top-color:var(--green);border-radius:50%;animation:ias-spin .8s linear infinite}
 @keyframes ias-spin{to{transform:rotate(360deg)}}
@@ -82,11 +82,11 @@
 </style>
 </head>
 <body>
-<section id="loginScreen" class="login-screen">
+<section id="loginScreen" class="login-screen hidden">
   <div class="login-card final-login">
     <div class="login-logo"><img src="data:image/png;base64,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" alt="IAS Support"></div>
     <div class="eyebrow">IAS SUPPORT · PERSONNEL MANAGEMENT</div>
-    <h1>Database Screening Security</h1>
+    <h1>DATABASE SCREENING SECURITY</h1>
     
     <button id="googleLoginBtn" class="google-btn" type="button"><span class="google-g">G</span> Masuk dengan Google</button>
     <p class="google-caption">Masuk menggunakan Gmail yang sudah didaftarkan dan diaktifkan oleh Admin Utama.</p>
@@ -94,7 +94,7 @@
     <div class="login-footer">Prepared by <b>QHSE Licensed</b></div>
   </div>
 </section>
-<section id="authLoading" class="auth-loading hidden" aria-live="polite">
+<section id="authLoading" class="auth-loading" aria-live="polite">
   <div class="auth-loading-card">
     <div id="authSpinner" class="auth-spinner"></div>
     <h2 id="authLoadingTitle">Memulihkan sesi IAS Support</h2>
@@ -105,9 +105,9 @@
     </div>
   </div>
 </section>
-<div id="app" class="app hidden">
+<div id="app" class="app" aria-busy="true">
   <aside class="sidebar">
-    <div class="brand"><div class="brand-logo"><img src="data:image/png;base64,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" alt="IAS Support"></div><div><strong>IAS SUPPORT</strong><small>Database Screening Security</small></div></div>
+    <div class="brand"><div class="brand-logo"><img src="data:image/png;base64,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" alt="IAS Support"></div><div><strong>IAS SUPPORT</strong><small>DATABASE SCREENING SECURITY</small></div></div>
     <div class="nav-caption">MENU UTAMA</div>
     <nav>
       <button class="nav-btn active" data-page="dashboard"><span>▦</span> Dashboard</button>
@@ -123,7 +123,7 @@
     <header class="topbar"><div><h2 id="topTitle">Dashboard</h2><p>Monitoring dan administrasi personel</p></div><div class="account"><div class="avatar" id="userAvatar">AD</div><div class="account-meta"><strong id="userName">Administrator</strong><small id="userRole">Administrator</small></div><button class="btn light" id="logoutBtn">Keluar</button></div></header>
     <div class="content">
       <section id="page-dashboard" class="page active">
-        <div class="hero"><div class="eyebrow">IAS SUPPORT · PERSONNEL OVERVIEW</div><h1>Database Screening Security</h1><p>Pusat pemantauan identitas, kelengkapan dokumen SKP dan PAS Bandara, serta rekam jejak KPI personel.</p></div>
+        <div class="hero"><div class="eyebrow">IAS SUPPORT · PERSONNEL OVERVIEW</div><h1>DATABASE SCREENING SECURITY</h1><p>Pusat pemantauan identitas, kelengkapan dokumen SKP dan PAS Bandara, serta rekam jejak KPI personel.</p></div>
         <div class="stats">
           <article class="stat"><div>Total Personel <span>♙</span></div><strong id="statPeople">0</strong><small>Personel terdaftar</small></article>
           <article class="stat"><div>SKP Perlu Perhatian <span>▤</span></div><strong id="statSkp">0</strong><small>Kedaluwarsa atau ≤ 120 hari</small></article>
@@ -438,6 +438,7 @@ const PAS_REMINDER_DAYS=30;
 const IDLE_TIMEOUT_MS = 30 * 60 * 1000;
 const IDLE_LAST_ACTIVITY_KEY = "iasSupportLastActivityAt";
 const IDLE_SESSION_UID_KEY = "iasSupportSessionUid";
+const ACTIVE_PAGE_KEY = "iasSupportActivePage";
 let idleTimeoutId = null;
 let lastActivityAt = 0;
 let lastPointerActivityAt = 0;
@@ -540,6 +541,7 @@ function placementMatches(p,prefix){
 function emptyRow(n,msg="Belum ada data."){return`<tr><td colspan="${n}"><div class="empty"><strong>${esc(msg)}</strong>Data akan tampil setelah tersedia.</div></td></tr>`}
 function setPage(page){
   if(page==="accounts"&&!isPrimaryAdmin())page="dashboard";
+  try{sessionStorage.setItem(ACTIVE_PAGE_KEY,page)}catch(error){console.warn("Tidak dapat menyimpan menu aktif:",error)}
 
   document.querySelectorAll(".page").forEach(x=>
     x.classList.toggle("active",x.id==="page-"+page)
@@ -563,23 +565,41 @@ function setPage(page){
 function canManageData(){return currentUser?.role==="admin_utama"||currentUser?.role==="admin_2"}
 function isPrimaryAdmin(){return currentUser?.role==="admin_utama"}
 function roleLabel(role){return role==="admin_utama"?"Admin Utama":role==="admin_2"?"Admin 2":"Pengguna · lihat saja"}
+function readSavedPage(){
+  try{
+    const page=sessionStorage.getItem(ACTIVE_PAGE_KEY)||"dashboard";
+    return ["dashboard","personel","skp","pas","kpi","accounts"].includes(page)?page:"dashboard";
+  }catch(error){
+    console.warn("Tidak dapat membaca menu terakhir:",error);
+    return "dashboard";
+  }
+}
+function clearSavedPage(){
+  try{sessionStorage.removeItem(ACTIVE_PAGE_KEY)}catch(error){console.warn("Tidak dapat menghapus menu terakhir:",error)}
+}
 function showLogin(){
   $("app").classList.add("hidden");
+  $("app").setAttribute("aria-busy","false");
   $("authLoading").classList.add("hidden");
   $("loginScreen").classList.remove("hidden");
+  clearSavedPage();
 }
 function showAuthLoading(message="Memeriksa sesi login dan hak akses. Mohon tunggu sebentar."){
-  $("app").classList.add("hidden");
+  // Jangan tampilkan form login saat refresh. Pertahankan shell aplikasi di belakang overlay.
+  $("app").classList.remove("hidden");
+  $("app").setAttribute("aria-busy","true");
   $("loginScreen").classList.add("hidden");
   $("authLoading").classList.remove("hidden");
   $("authSpinner").classList.remove("hidden");
-  $("authLoadingTitle").textContent="Memulihkan sesi IAS Support";
+  $("authLoadingTitle").textContent="Memulihkan IAS Support";
   $("authLoadingMessage").textContent=message;
   $("retryAuthBtn").classList.add("hidden");
   $("reloginAuthBtn").classList.add("hidden");
 }
 function showAuthRetry(message){
-  $("app").classList.add("hidden");
+  // Jika server sementara tidak merespons, jangan keluarkan pengguna ke form login.
+  $("app").classList.remove("hidden");
+  $("app").setAttribute("aria-busy","true");
   $("loginScreen").classList.add("hidden");
   $("authLoading").classList.remove("hidden");
   $("authSpinner").classList.add("hidden");
@@ -696,12 +716,14 @@ async function refreshAppData(){
 }
 function showApp(){
   $("loginScreen").classList.add("hidden");$("authLoading").classList.add("hidden");$("app").classList.remove("hidden");
+  $("app").setAttribute("aria-busy","false");
   $("userName").textContent=currentUser.name;
   $("userRole").textContent=roleLabel(currentUser.role)+" · "+currentUser.email;
   $("userAvatar").textContent=(currentUser.name||currentUser.email).slice(0,2).toUpperCase();
   document.querySelectorAll(".manager-only").forEach(x=>x.classList.toggle("hidden",!canManageData()));
   document.querySelectorAll(".superadmin-only").forEach(x=>x.classList.toggle("hidden",!isPrimaryAdmin()));
-  setPage("dashboard");
+  // Kembali ke menu terakhir yang dibuka sebelum browser di-refresh.
+  setPage(readSavedPage());
   // Pertahankan waktu aktivitas sebelumnya jika halaman baru saja di-refresh.
   startIdleTimer({preserveLastActivity:true});
 }
@@ -1366,6 +1388,7 @@ onAuthStateChanged(auth,async firebaseUser=>{
   if(!firebaseUser){
     stopIdleTimer();
     clearIdleSessionStorage();
+    clearSavedPage();
     idleLogoutInProgress=false;
     currentUser=null;people=[];accounts=[];
     showLogin();
