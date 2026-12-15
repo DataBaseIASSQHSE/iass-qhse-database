@@ -71,6 +71,14 @@
 .image-lightbox-caption{margin-top:13px;color:#fff;font-size:12px;text-align:center}
 @media(max-width:760px){.image-lightbox{padding:58px 12px 18px}.image-lightbox img{max-width:96vw;max-height:78vh}}
 
+.auth-loading{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 80% 15%,rgba(198,154,69,.2),transparent 28%),linear-gradient(135deg,#10253d,#1c4560 65%,#176f67)}
+.auth-loading-card{width:min(100%,460px);padding:34px 28px;background:#fff;border-radius:22px;box-shadow:0 24px 70px rgba(0,0,0,.23);text-align:center}
+.auth-spinner{width:34px;height:34px;margin:0 auto 16px;border:3px solid #e5edf2;border-top-color:var(--green);border-radius:50%;animation:ias-spin .8s linear infinite}
+@keyframes ias-spin{to{transform:rotate(360deg)}}
+.auth-loading-card h2{margin:0 0 8px;color:var(--navy);font-size:18px}
+.auth-loading-card p{margin:0;color:var(--muted);font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+.auth-loading-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:18px}
+@media(max-width:480px){.auth-loading-card{padding:28px 20px}}
 </style>
 </head>
 <body>
@@ -84,6 +92,17 @@
     <p class="google-caption">Masuk menggunakan Gmail yang sudah didaftarkan dan diaktifkan oleh Admin Utama.</p>
     <p id="loginMessage" class="error" aria-live="polite" style="text-align:center;margin-top:12px"></p>
     <div class="login-footer">Prepared by <b>QHSE Licensed</b></div>
+  </div>
+</section>
+<section id="authLoading" class="auth-loading hidden" aria-live="polite">
+  <div class="auth-loading-card">
+    <div id="authSpinner" class="auth-spinner"></div>
+    <h2 id="authLoadingTitle">Memulihkan sesi IAS Support</h2>
+    <p id="authLoadingMessage">Memeriksa sesi login dan hak akses. Mohon tunggu sebentar.</p>
+    <div class="auth-loading-actions">
+      <button id="retryAuthBtn" class="btn primary hidden" type="button">Coba Lagi</button>
+      <button id="reloginAuthBtn" class="btn light hidden" type="button">Keluar dan Login Ulang</button>
+    </div>
   </div>
 </section>
 <div id="app" class="app hidden">
@@ -385,7 +404,7 @@
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged, browserLocalPersistence, setPersistence } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
 "use strict";
 
@@ -404,6 +423,11 @@ const IAS_API_URL = "https://script.google.com/macros/s/AKfycbzVXc4gaL61Gac_yrw7
 
 const firebaseApp = initializeApp(firebaseConfig);
 const auth = getAuth(firebaseApp);
+// Simpan sesi autentikasi di browser agar tetap dikenali setelah halaman di-refresh.
+const authPersistenceReady = setPersistence(auth, browserLocalPersistence).catch(error=>{
+  console.warn("Firebase local persistence tidak dapat diaktifkan:", error);
+  return false;
+});
 const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: "select_account" });
 const PLACEMENT_LOCATIONS=["Terminal 1", "Terminal 2", "Terminal 3 Domestik", "Terminal 3 Internasional", "Perimeter", "Cargo", "Personel dalam Pembinaan", "Personel Buffer"];
@@ -412,6 +436,8 @@ const SKP_REMINDER_DAYS=120;
 const PAS_REMINDER_DAYS=30;
 // Sesi otomatis berakhir setelah 30 menit tanpa aktivitas pengguna.
 const IDLE_TIMEOUT_MS = 30 * 60 * 1000;
+const IDLE_LAST_ACTIVITY_KEY = "iasSupportLastActivityAt";
+const IDLE_SESSION_UID_KEY = "iasSupportSessionUid";
 let idleTimeoutId = null;
 let lastActivityAt = 0;
 let lastPointerActivityAt = 0;
@@ -539,7 +565,56 @@ function isPrimaryAdmin(){return currentUser?.role==="admin_utama"}
 function roleLabel(role){return role==="admin_utama"?"Admin Utama":role==="admin_2"?"Admin 2":"Pengguna · lihat saja"}
 function showLogin(){
   $("app").classList.add("hidden");
+  $("authLoading").classList.add("hidden");
   $("loginScreen").classList.remove("hidden");
+}
+function showAuthLoading(message="Memeriksa sesi login dan hak akses. Mohon tunggu sebentar."){
+  $("app").classList.add("hidden");
+  $("loginScreen").classList.add("hidden");
+  $("authLoading").classList.remove("hidden");
+  $("authSpinner").classList.remove("hidden");
+  $("authLoadingTitle").textContent="Memulihkan sesi IAS Support";
+  $("authLoadingMessage").textContent=message;
+  $("retryAuthBtn").classList.add("hidden");
+  $("reloginAuthBtn").classList.add("hidden");
+}
+function showAuthRetry(message){
+  $("app").classList.add("hidden");
+  $("loginScreen").classList.add("hidden");
+  $("authLoading").classList.remove("hidden");
+  $("authSpinner").classList.add("hidden");
+  $("authLoadingTitle").textContent="Sesi Google masih aktif";
+  $("authLoadingMessage").textContent=message;
+  $("retryAuthBtn").classList.remove("hidden");
+  $("reloginAuthBtn").classList.remove("hidden");
+}
+function readIdleSession(){
+  try{
+    return {
+      uid:localStorage.getItem(IDLE_SESSION_UID_KEY)||"",
+      timestamp:Number(localStorage.getItem(IDLE_LAST_ACTIVITY_KEY)||0)
+    };
+  }catch(error){
+    console.warn("Tidak dapat membaca status aktivitas sesi:",error);
+    return {uid:"",timestamp:0};
+  }
+}
+function saveIdleSession(){
+  try{
+    if(!auth.currentUser)return;
+    localStorage.setItem(IDLE_SESSION_UID_KEY,auth.currentUser.uid);
+    localStorage.setItem(IDLE_LAST_ACTIVITY_KEY,String(lastActivityAt||Date.now()));
+  }catch(error){
+    console.warn("Tidak dapat menyimpan status aktivitas sesi:",error);
+  }
+}
+function clearIdleSessionStorage(){
+  try{
+    localStorage.removeItem(IDLE_LAST_ACTIVITY_KEY);
+    localStorage.removeItem(IDLE_SESSION_UID_KEY);
+  }catch(error){
+    console.warn("Tidak dapat membersihkan status aktivitas sesi:",error);
+  }
 }
 function stopIdleTimer(){
   if(idleTimeoutId){
@@ -548,19 +623,33 @@ function stopIdleTimer(){
   }
   lastActivityAt=0;
 }
-function startIdleTimer(){
+function startIdleTimer({preserveLastActivity=false}={}){
   if(!currentUser || !auth.currentUser){
     stopIdleTimer();
     return;
   }
   if(idleTimeoutId) clearTimeout(idleTimeoutId);
-  lastActivityAt=Date.now();
-  idleTimeoutId=setTimeout(expireIdleSession,IDLE_TIMEOUT_MS);
+
+  const saved=preserveLastActivity?readIdleSession():{uid:"",timestamp:0};
+  if(preserveLastActivity && saved.uid===auth.currentUser.uid && saved.timestamp>0){
+    lastActivityAt=saved.timestamp;
+  }else{
+    lastActivityAt=Date.now();
+  }
+  saveIdleSession();
+
+  const remaining=IDLE_TIMEOUT_MS-(Date.now()-lastActivityAt);
+  if(remaining<=0){
+    expireIdleSession();
+    return;
+  }
+  idleTimeoutId=setTimeout(expireIdleSession,remaining);
 }
 async function expireIdleSession(){
   if(idleLogoutInProgress || !auth.currentUser) return;
   idleLogoutInProgress=true;
   stopIdleTimer();
+  clearIdleSessionStorage();
   $("loginMessage").textContent="Sesi berakhir otomatis karena tidak ada aktivitas selama 30 menit. Silakan masuk kembali.";
   try{
     await signOut(auth);
@@ -606,14 +695,15 @@ async function refreshAppData(){
   return result;
 }
 function showApp(){
-  $("loginScreen").classList.add("hidden");$("app").classList.remove("hidden");
+  $("loginScreen").classList.add("hidden");$("authLoading").classList.add("hidden");$("app").classList.remove("hidden");
   $("userName").textContent=currentUser.name;
   $("userRole").textContent=roleLabel(currentUser.role)+" · "+currentUser.email;
   $("userAvatar").textContent=(currentUser.name||currentUser.email).slice(0,2).toUpperCase();
   document.querySelectorAll(".manager-only").forEach(x=>x.classList.toggle("hidden",!canManageData()));
   document.querySelectorAll(".superadmin-only").forEach(x=>x.classList.toggle("hidden",!isPrimaryAdmin()));
   setPage("dashboard");
-  startIdleTimer();
+  // Pertahankan waktu aktivitas sebelumnya jika halaman baru saja di-refresh.
+  startIdleTimer({preserveLastActivity:true});
 }
 function renderAccounts(){
   if(!isPrimaryAdmin())return;
@@ -1018,6 +1108,8 @@ async function handleGoogleLogin(){
   $("googleLoginBtn").disabled=true;
   $("googleLoginBtn").textContent="Menghubungkan ke Google...";
   try{
+    await authPersistenceReady;
+    await setPersistence(auth,browserLocalPersistence);
     await signInWithPopup(auth,googleProvider);
   }catch(error){
     console.error("Google sign-in:",error);
@@ -1028,6 +1120,14 @@ async function handleGoogleLogin(){
   }
 }
 $("googleLoginBtn").addEventListener("click",handleGoogleLogin);
+$("retryAuthBtn").addEventListener("click",()=>{
+  if(auth.currentUser)restoreAuthenticatedUser(auth.currentUser);
+  else showLogin();
+});
+$("reloginAuthBtn").addEventListener("click",async()=>{
+  clearIdleSessionStorage();
+  try{await signOut(auth)}catch(error){console.error("Sign out before re-login:",error)}
+});
 $("accountForm").addEventListener("submit",createAccount);
 $("accountRows").addEventListener("click",e=>{
   const button=e.target.closest("[data-account-toggle]");
@@ -1219,17 +1319,27 @@ document.addEventListener("click",e=>{
 });
 $("backupBtn")?.addEventListener("click",exportBackup);
 
-onAuthStateChanged(auth,async firebaseUser=>{
-  if(!firebaseUser){
-    stopIdleTimer();
-    idleLogoutInProgress=false;
-    currentUser=null;people=[];accounts=[];
-    showLogin();
+function isDefinitiveAccountAccessError(error){
+  const message=String(error?.message||error||"");
+  return /(belum terdaftar|tidak aktif|nonaktif|akses ditolak|tidak memiliki hak akses|not authorized|permission denied|account disabled|user not found|akun tidak ditemukan)/i.test(message);
+}
+async function restoreAuthenticatedUser(firebaseUser){
+  if(!firebaseUser)return;
+  showAuthLoading("Memeriksa sesi login dan hak akses. Mohon tunggu sebentar.");
+
+  // Refresh halaman tidak menghapus sesi. Namun, batas idle 30 menit tetap dihitung
+  // dari aktivitas terakhir sebelum refresh, bukan dimulai ulang dari nol.
+  const saved=readIdleSession();
+  if(saved.uid===firebaseUser.uid && saved.timestamp>0 && Date.now()-saved.timestamp>=IDLE_TIMEOUT_MS){
+    clearIdleSessionStorage();
+    $("loginMessage").textContent="Sesi berakhir otomatis karena tidak ada aktivitas selama 30 menit. Silakan masuk kembali.";
+    try{await signOut(auth)}catch(error){console.error("Sign out expired session:",error);showLogin()}
     return;
   }
-  $("loginMessage").textContent="Memeriksa akun dan hak akses...";
+
   try{
     const result=await backendCall("getInitData");
+    if(!result || !result.user)throw new Error("Server belum mengembalikan data akun. Silakan coba lagi.");
     currentUser={...result.user,uid:firebaseUser.uid};
     people=Array.isArray(result.people)?result.people:[];
     accounts=Array.isArray(result.accounts)?result.accounts:[];
@@ -1239,15 +1349,45 @@ onAuthStateChanged(auth,async firebaseUser=>{
     if(isPrimaryAdmin())renderAccounts();
   }catch(error){
     console.error("Account verification:",error);
-    $("loginMessage").textContent=error.message||"Akun Gmail belum terdaftar atau tidak aktif. Hubungi Admin Utama.";
-    try{await signOut(auth)}catch{}
+    if(isDefinitiveAccountAccessError(error)){
+      clearIdleSessionStorage();
+      $("loginMessage").textContent=error.message||"Akun Gmail belum terdaftar atau tidak aktif. Hubungi Admin Utama.";
+      try{await signOut(auth)}catch(signOutError){console.error("Sign out rejected account:",signOutError);showLogin()}
+    }else{
+      // Gangguan jaringan/backend sementara tidak langsung menghapus sesi Google.
+      showAuthRetry("Sesi Google masih aktif, tetapi server belum dapat memverifikasi akun. Periksa koneksi internet lalu tekan Coba Lagi. Detail: "+(error.message||"Kesalahan server."));
+    }
+  }
+}
+
+// Tunggu pengaturan persistensi sebelum memeriksa sesi Firebase yang tersimpan.
+await authPersistenceReady;
+onAuthStateChanged(auth,async firebaseUser=>{
+  if(!firebaseUser){
+    stopIdleTimer();
+    clearIdleSessionStorage();
+    idleLogoutInProgress=false;
+    currentUser=null;people=[];accounts=[];
+    showLogin();
+    return;
+  }
+  await restoreAuthenticatedUser(firebaseUser);
+});
+
+// Aktivitas pada tab lain ikut memperbarui timer. Kembali setelah 30 menit idle akan logout.
+window.addEventListener("storage",event=>{
+  if(event.key===IDLE_LAST_ACTIVITY_KEY && currentUser && auth.currentUser){
+    startIdleTimer({preserveLastActivity:true});
   }
 });
 
 // Refresh data saat pengguna kembali ke tab aplikasi agar perubahan admin lain ikut terlihat.
 window.addEventListener("focus",async()=>{
-  if(auth.currentUser&&currentUser){
-    try{await refreshAppData()}catch(error){console.warn("Refresh data:",error)}
+  if(currentUser&&auth.currentUser){
+    handleUserActivity({type:"focus"});
+    if(currentUser&&auth.currentUser){
+      try{await refreshAppData()}catch(error){console.warn("Refresh data:",error)}
+    }
   }
 });
 </script>
