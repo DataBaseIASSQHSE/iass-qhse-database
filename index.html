@@ -79,6 +79,10 @@
 .auth-loading-card p{margin:0;color:var(--muted);font-size:12px;line-height:1.6;overflow-wrap:anywhere}
 .auth-loading-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:18px}
 @media(max-width:480px){.auth-loading-card{padding:28px 20px}}
+/* Optimasi tabel: navigasi tetap ringan tanpa mengubah database. */
+.table-pager{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
+.table-pager .pager-buttons{display:flex;gap:6px;align-items:center}
+.table-pager [data-page-info]{color:var(--ink);font-weight:650}
 </style>
 </head>
 <body>
@@ -155,7 +159,7 @@
           <select id="peopleReguFilter"><option value="all">Semua regu</option><option value="Regu 1">Regu 1</option><option value="Regu 2">Regu 2</option><option value="Regu 3">Regu 3</option><option value="Regu 4">Regu 4</option><option value="empty">Belum ditentukan</option></select>
           <select id="peopleStatus"><option value="all">Semua status dokumen</option><option value="attention">Ada dokumen perlu perhatian</option><option value="safe">Semua dokumen Aktiv</option><option value="missing">Ada tanggal belum diisi</option></select>
           <button type="button" class="btn light reset-filter-btn" data-reset-filters="people" aria-label="Reset pencarian dan filter Data Personel">↺ Reset</button></div>
-        <article class="panel"><div class="panel-head"><h3>Daftar Personel</h3><span id="peopleCount">0 personel</span></div><div class="table-wrap"><table><thead><tr><th>Nama Personel</th><th>Lokasi Penempatan</th><th>Regu</th><th>Lisensi</th><th>Jabatan</th><th>NIP</th><th>NIK</th><th>TMT Masuk</th><th>No. SKP</th><th>Akhir SKP</th><th>No. PAS</th><th>Akhir PAS</th><th>KPI</th><th class="manager-only">Aksi</th></tr></thead><tbody id="peopleRows"></tbody></table></div></article>
+        <article class="panel"><div class="panel-head"><h3>Daftar Personel</h3><span id="peopleCount">0 personel</span></div><div class="table-wrap"><table><thead><tr><th>Nama Personel</th><th>Lokasi Penempatan</th><th>Regu</th><th>Lisensi</th><th>Jabatan</th><th>NIP</th><th>NIK</th><th>TMT Masuk</th><th>No. SKP</th><th>Akhir SKP</th><th>No. PAS</th><th>Akhir PAS</th><th>KPI</th><th class="manager-only">Aksi</th></tr></thead><tbody id="peopleRows"></tbody></table></div><div class="table-pager hidden" id="peoplePager"><span data-range aria-live="polite"></span><div class="pager-buttons"><button type="button" class="btn light tiny" data-table-page="people" data-step="-1">‹ Sebelumnya</button><span data-page-info></span><button type="button" class="btn light tiny" data-table-page="people" data-step="1">Berikutnya ›</button></div></div></article>
       </section>
 
       <section id="page-skp" class="page">
@@ -172,7 +176,7 @@
           <select id="skpReguFilter"><option value="all">Semua regu</option><option value="Regu 1">Regu 1</option><option value="Regu 2">Regu 2</option><option value="Regu 3">Regu 3</option><option value="Regu 4">Regu 4</option><option value="empty">Belum ditentukan</option></select>
           <select id="skpFilter"><option value="all">Semua kategori</option><option value="expired">Sudah kedaluwarsa</option><option value="d30">0–30 hari</option><option value="d60">31–60 hari</option><option value="d90">61–90 hari</option><option value="d120">91–120 hari</option><option value="safe">Lebih dari 120 hari</option><option value="empty">Tanggal belum diisi</option></select>
           <button type="button" class="btn light reset-filter-btn" data-reset-filters="skp" aria-label="Reset pencarian dan filter Monitoring SKP">↺ Reset</button></div>
-        <article class="panel"><div class="panel-head"><h3>Status masa berlaku SKP</h3><span id="skpCount">0 data</span></div><div class="table-wrap"><table><thead><tr><th>Nama</th><th>Lokasi Penempatan</th><th>Regu</th><th>Lisensi</th><th>Jabatan</th><th>NIP</th><th>No. SKP</th><th>Tanggal terbit</th><th>Tanggal akhir</th><th>Sisa waktu</th><th>Status</th><th>Profil & aksi</th></tr></thead><tbody id="skpRows"></tbody></table></div></article>
+        <article class="panel"><div class="panel-head"><h3>Status masa berlaku SKP</h3><span id="skpCount">0 data</span></div><div class="table-wrap"><table><thead><tr><th>Nama</th><th>Lokasi Penempatan</th><th>Regu</th><th>Lisensi</th><th>Jabatan</th><th>NIP</th><th>No. SKP</th><th>Tanggal terbit</th><th>Tanggal akhir</th><th>Sisa waktu</th><th>Status</th><th>Profil & aksi</th></tr></thead><tbody id="skpRows"></tbody></table></div><div class="table-pager hidden" id="skpPager"><span data-range aria-live="polite"></span><div class="pager-buttons"><button type="button" class="btn light tiny" data-table-page="skp" data-step="-1">‹ Sebelumnya</button><span data-page-info></span><button type="button" class="btn light tiny" data-table-page="skp" data-step="1">Berikutnya ›</button></div></div></article>
       </section>
 
       <section id="page-pas" class="page">
@@ -189,7 +193,7 @@
           <select id="pasReguFilter"><option value="all">Semua regu</option><option value="Regu 1">Regu 1</option><option value="Regu 2">Regu 2</option><option value="Regu 3">Regu 3</option><option value="Regu 4">Regu 4</option><option value="empty">Belum ditentukan</option></select>
           <select id="pasFilter"><option value="all">Semua kategori</option><option value="expired">Sudah kedaluwarsa</option><option value="d30">0–30 hari</option><option value="d60">31–60 hari</option><option value="d90">61–90 hari</option><option value="safe">Lebih dari 90 hari</option><option value="empty">Tanggal belum diisi</option></select>
           <button type="button" class="btn light reset-filter-btn" data-reset-filters="pas" aria-label="Reset pencarian dan filter Monitoring PAS">↺ Reset</button></div>
-        <article class="panel"><div class="panel-head"><h3>Status masa berlaku PAS Bandara</h3><span id="pasCount">0 data</span></div><div class="table-wrap"><table><thead><tr><th>Nama</th><th>Lokasi Penempatan</th><th>Regu</th><th>Lisensi</th><th>Jabatan</th><th>NIP</th><th>No. PAS Bandara</th><th>Masa berlaku</th><th>Sisa waktu</th><th>Status</th><th>Profil & aksi</th></tr></thead><tbody id="pasRows"></tbody></table></div></article>
+        <article class="panel"><div class="panel-head"><h3>Status masa berlaku PAS Bandara</h3><span id="pasCount">0 data</span></div><div class="table-wrap"><table><thead><tr><th>Nama</th><th>Lokasi Penempatan</th><th>Regu</th><th>Lisensi</th><th>Jabatan</th><th>NIP</th><th>No. PAS Bandara</th><th>Masa berlaku</th><th>Sisa waktu</th><th>Status</th><th>Profil & aksi</th></tr></thead><tbody id="pasRows"></tbody></table></div><div class="table-pager hidden" id="pasPager"><span data-range aria-live="polite"></span><div class="pager-buttons"><button type="button" class="btn light tiny" data-table-page="pas" data-step="-1">‹ Sebelumnya</button><span data-page-info></span><button type="button" class="btn light tiny" data-table-page="pas" data-step="1">Berikutnya ›</button></div></div></article>
       </section>
 
       <section id="page-kpi" class="page">
@@ -212,7 +216,7 @@
           </select>
           <button type="button" class="btn light reset-filter-btn" data-reset-filters="kpi" aria-label="Reset pencarian dan filter KPI Personel">↺ Reset</button>
         </div>
-        <article class="panel"><div class="panel-head"><h3>Riwayat KPI Personel</h3><span id="kpiCount">0 personel</span></div><div class="table-wrap"><table><thead><tr><th>Nama Personel</th><th>Lokasi Penempatan</th><th>Regu</th><th>NIP</th><th>Penghargaan</th><th>Pelanggaran</th><th class="superadmin-only">Aksi</th></tr></thead><tbody id="kpiRows"></tbody></table></div></article>
+        <article class="panel"><div class="panel-head"><h3>Riwayat KPI Personel</h3><span id="kpiCount">0 personel</span></div><div class="table-wrap"><table><thead><tr><th>Nama Personel</th><th>Lokasi Penempatan</th><th>Regu</th><th>NIP</th><th>Penghargaan</th><th>Pelanggaran</th><th class="superadmin-only">Aksi</th></tr></thead><tbody id="kpiRows"></tbody></table></div><div class="table-pager hidden" id="kpiPager"><span data-range aria-live="polite"></span><div class="pager-buttons"><button type="button" class="btn light tiny" data-table-page="kpi" data-step="-1">‹ Sebelumnya</button><span data-page-info></span><button type="button" class="btn light tiny" data-table-page="kpi" data-step="1">Berikutnya ›</button></div></div></article>
       </section>
 
       <section id="page-accounts" class="page">
@@ -444,8 +448,50 @@ let lastActivityAt = 0;
 let lastPointerActivityAt = 0;
 let idleLogoutInProgress = false;
 let people=[],accounts=[],currentUser=null,activeProfileUrls=[];
+const TABLE_PAGE_SIZE=50;
+const tablePages={people:1,skp:1,pas:1,kpi:1};
+let activePage="dashboard";
+const FOCUS_REFRESH_MS=30000;
+let lastDataRequestAt=0,focusRefreshPending=false,dataMutationVersion=0,sessionVersion=0,pendingMutations=0;
+const DATE_FORMATTER=new Intl.DateTimeFormat("id-ID",{day:"2-digit",month:"short",year:"numeric"});
+const statusCache=new Map();
+let statusCacheDay="";
+function pageRows(key,rows){
+  const count=rows.length,total=Math.max(1,Math.ceil(count/TABLE_PAGE_SIZE));
+  const page=tablePages[key]=Math.max(1,Math.min(total,tablePages[key]));
+  const start=(page-1)*TABLE_PAGE_SIZE,end=Math.min(count,start+TABLE_PAGE_SIZE);
+  const pager=$(key+"Pager");
+  pager.classList.toggle("hidden",count<=TABLE_PAGE_SIZE);
+  pager.querySelector("[data-range]").textContent=count?(`${start+1}–${end} dari ${count} data`):"0 data";
+  pager.querySelector("[data-page-info]").textContent=`${page} / ${total}`;
+  pager.querySelector('[data-step="-1"]').disabled=page===1;
+  pager.querySelector('[data-step="1"]').disabled=page===total;
+  return rows.slice(start,end);
+}
+function resetTablePage(key){if(Object.hasOwn(tablePages,key))tablePages[key]=1}
+function renderTable(key){
+  if(key==="people")renderPeople();
+  else if(key==="kpi")renderKpi();
+  else if(key==="skp"||key==="pas")renderExpiry(key);
+}
+function tableKeyForControl(id){return Object.keys(tablePages).find(key=>id.startsWith(key))}
+function resetAllTablePages(){Object.keys(tablePages).forEach(resetTablePage)}
 
 async function backendCall(action,payload={}){
+  const session=sessionVersion;
+  const started=performance.now();
+  const write=["savePerson","updateSkp","updatePas","deletePerson","createAccount","toggleAccount"].includes(action);
+  if(write){dataMutationVersion++;pendingMutations++}
+  try{
+    const result=await requestBackend(action,payload);
+    if(session!==sessionVersion)throw new Error("Sesi pengguna telah berubah.");
+    return result;
+  }finally{
+    if(write&&session===sessionVersion){pendingMutations--;dataMutationVersion++}
+    console.info("[IAS API]",action,Math.round(performance.now()-started)+" ms");
+  }
+}
+async function requestBackend(action,payload={}){
   if(!auth.currentUser) {
     throw new Error("Sesi login Google tidak ditemukan. Silakan login kembali.");
   }
@@ -485,7 +531,7 @@ async function backendCall(action,payload={}){
   try {
     envelope = JSON.parse(responseText);
   } catch (error) {
-    console.error("IAS API returned non-JSON:", responseText.slice(0, 500));
+    console.error("IAS API returned non-JSON");
     throw new Error(
       "Respons backend bukan JSON. Pastikan deployment Apps Script sudah diperbarui dan URL API benar."
     );
@@ -511,8 +557,19 @@ function fileToDataUrl(file){
 }
 function $(id){return document.getElementById(id)}
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function formatDate(v){if(!v)return"—";const d=new Date(v+"T00:00:00");return Number.isNaN(d.getTime())?"—":new Intl.DateTimeFormat("id-ID",{day:"2-digit",month:"short",year:"numeric"}).format(d)}
+function formatDate(v){if(!v)return"—";const d=new Date(v+"T00:00:00");return Number.isNaN(d.getTime())?"—":DATE_FORMATTER.format(d)}
 function getStatus(v,include120=false){
+  const now=new Date();
+  const day=now.toDateString();
+  if(statusCacheDay!==day){statusCache.clear();statusCacheDay=day}
+  const key=(include120?"120:":"90:")+String(v??"");
+  if(statusCache.has(key))return statusCache.get(key);
+  const result=computeStatus(v,include120);
+  if(statusCache.size>=20000)statusCache.clear();
+  statusCache.set(key,result);
+  return result;
+}
+function computeStatus(v,include120=false){
   if(!v)return{key:"empty",label:"Belum diisi",days:null};
   const target=new Date(v+"T00:00:00");if(Number.isNaN(target.getTime()))return{key:"empty",label:"Tanggal tidak valid",days:null};
   const today=new Date();today.setHours(0,0,0,0);const days=Math.round((target-today)/86400000);
@@ -531,9 +588,12 @@ function listFromText(v){return String(v||"").split(/\r?\n/).map(x=>x.trim()).fi
 function kpiCount(p){return(p.awards||[]).length+(p.violations||[]).length}
 function toast(msg){$("toast").textContent=msg;$("toast").classList.remove("hidden");clearTimeout(toast.timer);toast.timer=setTimeout(()=>$("toast").classList.add("hidden"),2800)}
 function matches(p,q){q=(q||"").trim().toLowerCase();return!q||[p.name,p.nip,p.nik,p.skpNo,p.pasNo,p.license,p.position].some(v=>String(v||"").toLowerCase().includes(q))}
-function placementMatches(p,prefix){
+function placementPredicate(prefix){
   const location=$(prefix+"LocationFilter").value;
   const regu=$(prefix+"ReguFilter").value;
+  return p=>placementMatches(p,location,regu);
+}
+function placementMatches(p,location,regu){
   const locationMatch=location==="all"||p.location===location||(location==="empty"&&!p.location);
   const reguMatch=regu==="all"||p.regu===regu||(regu==="empty"&&!p.regu);
   return locationMatch&&reguMatch;
@@ -541,6 +601,7 @@ function placementMatches(p,prefix){
 function emptyRow(n,msg="Belum ada data."){return`<tr><td colspan="${n}"><div class="empty"><strong>${esc(msg)}</strong>Data akan tampil setelah tersedia.</div></td></tr>`}
 function setPage(page){
   if(page==="accounts"&&!isPrimaryAdmin())page="dashboard";
+  activePage=page;
   try{sessionStorage.setItem(ACTIVE_PAGE_KEY,page)}catch(error){console.warn("Tidak dapat menyimpan menu aktif:",error)}
 
   document.querySelectorAll(".page").forEach(x=>
@@ -560,7 +621,7 @@ function setPage(page){
     accounts:"Manajemen Akun"
   })[page]||"Dashboard";
 
-  if(page==="accounts")renderAccounts();
+  renderAll();
 }
 function canManageData(){return currentUser?.role==="admin_utama"||currentUser?.role==="admin_2"}
 function isPrimaryAdmin(){return currentUser?.role==="admin_utama"}
@@ -703,15 +764,19 @@ function handleUserActivity(event){
 ["pointerdown","pointermove","mousemove","keydown","click","input","change","scroll","wheel","touchstart"].forEach(eventName=>{
   window.addEventListener(eventName,handleUserActivity,{passive:true,capture:true});
 });
-async function refreshAppData(){
+async function refreshAppData({automatic=false}={}){
+  const version=dataMutationVersion,session=sessionVersion;
+  lastDataRequestAt=Date.now();
   const result=await backendCall("getInitData");
+  // Jangan timpa pembaruan yang lebih baru dengan respons refresh otomatis lama.
+  if(automatic&&(version!==dataMutationVersion||session!==sessionVersion||pendingMutations))return null;
   people=Array.isArray(result.people)?result.people:[];
   accounts=Array.isArray(result.accounts)?result.accounts:[];
   if(result.user){
     currentUser={...result.user,uid:auth.currentUser?.uid||""};
   }
-  renderAll();
-  if(isPrimaryAdmin())renderAccounts();
+  if(activePage==="accounts"&&!isPrimaryAdmin())setPage("dashboard");
+  else renderAll();
   return result;
 }
 function showApp(){
@@ -787,9 +852,9 @@ function renderDashboard(){
   $("dashboardPasRows").innerHTML=pas.length?pas.slice(0,7).map(p=>`<tr><td><button class="name-link" data-profile="${esc(p.id)}">${esc(p.name)}</button></td><td>${esc(p.pasNo||"—")}</td><td>${formatDate(p.pasExpiry)}</td><td>${badge(getStatus(p.pasExpiry))}</td></tr>`).join(""):emptyRow(4,"Tidak ada PAS yang kedaluwarsa atau ≤ 30 hari.");
 }
 function renderPeople(){
-  const q=$("peopleSearch").value||"",f=$("peopleStatus").value;
+  const q=$("peopleSearch").value||"",f=$("peopleStatus").value,placed=placementPredicate("people");
   const rows=people.filter(p=>{
-    if(!matches(p,q)||!placementMatches(p,"people"))return false;
+    if(!matches(p,q)||!placed(p))return false;
     const s=getStatus(p.skpExpiry,true),a=getStatus(p.pasExpiry);
     if(f==="attention")return isReminderDue(s,SKP_REMINDER_DAYS)||isReminderDue(a,PAS_REMINDER_DAYS);
     if(f==="safe")return s.days!==null&&s.days>SKP_REMINDER_DAYS&&a.days!==null&&a.days>PAS_REMINDER_DAYS;
@@ -797,7 +862,8 @@ function renderPeople(){
     return true;
   });
   $("peopleCount").textContent=rows.length+" dari "+people.length+" personel";
-  $("peopleRows").innerHTML=rows.length?rows.map(p=>`
+  const visible=pageRows("people",rows);
+  $("peopleRows").innerHTML=visible.length?visible.map(p=>`
     <tr>
       <td><button class="name-link" data-profile="${esc(p.id)}">${esc(p.name)}</button></td>
       <td>${esc(p.location||"Belum ditentukan")}</td><td>${esc(p.regu||"—")}</td>
@@ -812,10 +878,11 @@ function renderPeople(){
 function renderExpiry(type){
   const q=$(type+"Search").value||"",f=$(type+"Filter").value;
   const expiryKey=type==="skp"?"skpExpiry":"pasExpiry";
-  const statusFor=p=>getStatus(p[expiryKey],type==="skp");
-  const rows=people.filter(p=>matches(p,q)&&placementMatches(p,type)&&(f==="all"||statusFor(p).key===f)).sort((a,b)=>(statusFor(a).days??999999)-(statusFor(b).days??999999));
+  const statusFor=p=>getStatus(p[expiryKey],type==="skp"),placed=placementPredicate(type);
+  const rows=people.filter(p=>matches(p,q)&&placed(p)&&(f==="all"||statusFor(p).key===f)).sort((a,b)=>(statusFor(a).days??999999)-(statusFor(b).days??999999));
   $(type+"Count").textContent=rows.length+" data";
-  $(type+"Rows").innerHTML=rows.length?rows.map(p=>{
+  const visible=pageRows(type,rows);
+  $(type+"Rows").innerHTML=visible.length?visible.map(p=>{
     const profileButton=`<button class="btn light tiny" data-profile="${esc(p.id)}">Lihat profil & foto</button>`;
     if(type==="skp")return`<tr>
       <td><button class="name-link" data-profile="${esc(p.id)}">${esc(p.name)}</button></td>
@@ -836,7 +903,8 @@ function renderExpiry(type){
   }).join(""):emptyRow(type==="skp"?12:11,"Tidak ada personel pada kategori ini.");
 }
 function renderKpi(){
-  const rows=people.filter(p=>matches(p,$("kpiSearch").value||"")&&placementMatches(p,"kpi"));
+  const q=$("kpiSearch").value||"",placed=placementPredicate("kpi");
+  const rows=people.filter(p=>matches(p,q)&&placed(p));
   const sortBy=$("kpiSort").value;
   if(sortBy==="awards"){
     rows.sort((a,b)=>b.awards.length-a.awards.length||b.violations.length-a.violations.length||a.name.localeCompare(b.name,"id"));
@@ -845,23 +913,34 @@ function renderKpi(){
   }
   const awards=people.reduce((n,p)=>n+p.awards.length,0),violations=people.reduce((n,p)=>n+p.violations.length,0);
   $("awardTotal").textContent=awards;$("violationTotal").textContent=violations;$("kpiCount").textContent=rows.length+" personel";
-  $("kpiRows").innerHTML=rows.length?rows.map(p=>`<tr><td><button class="name-link" data-profile="${esc(p.id)}">${esc(p.name)}</button></td><td>${esc(p.location||"Belum ditentukan")}</td><td>${esc(p.regu||"—")}</td><td>${maskId(p.nip)}</td><td>${p.awards.length?p.awards.map(x=>`<span class="chip award">${esc(x)}</span>`).join(""):'<span class="muted">Belum ada</span>'}</td><td>${p.violations.length?p.violations.map(x=>`<span class="chip violation">${esc(x)}</span>`).join(""):'<span class="muted">Belum ada</span>'}</td>${isPrimaryAdmin()?`<td><button class="btn light tiny" data-edit="${esc(p.id)}">Edit KPI</button></td>`:""}</tr>`).join(""):emptyRow(isPrimaryAdmin()?7:6,"Belum ada data KPI.");
+  const visible=pageRows("kpi",rows);
+  $("kpiRows").innerHTML=visible.length?visible.map(p=>`<tr><td><button class="name-link" data-profile="${esc(p.id)}">${esc(p.name)}</button></td><td>${esc(p.location||"Belum ditentukan")}</td><td>${esc(p.regu||"—")}</td><td>${maskId(p.nip)}</td><td>${p.awards.length?p.awards.map(x=>`<span class="chip award">${esc(x)}</span>`).join(""):'<span class="muted">Belum ada</span>'}</td><td>${p.violations.length?p.violations.map(x=>`<span class="chip violation">${esc(x)}</span>`).join(""):'<span class="muted">Belum ada</span>'}</td>${isPrimaryAdmin()?`<td><button class="btn light tiny" data-edit="${esc(p.id)}">Edit KPI</button></td>`:""}</tr>`).join(""):emptyRow(isPrimaryAdmin()?7:6,"Belum ada data KPI.");
 }
-function renderAll(){if(!currentUser)return;renderDashboard();renderPeople();renderExpiry("skp");renderExpiry("pas");renderKpi()}
-const SEARCH_DEBOUNCE_MS = 700;
+// Hanya render menu aktif. Data array tetap lengkap untuk filter, profil dan backup.
+function renderAll(){
+  if(!currentUser)return;
+  const started=performance.now();
+  if(activePage==="dashboard")renderDashboard();
+  else if(activePage==="accounts")renderAccounts();
+  else renderTable(activePage==="personel"?"people":activePage);
+  console.info("[IAS render]",activePage,Math.round(performance.now()-started)+" ms");
+}
+const SEARCH_DEBOUNCE_MS = 300;
 const searchTimers = Object.create(null);
 
 function scheduleSearch(id, renderFn) {
   clearTimeout(searchTimers[id]);
   searchTimers[id] = setTimeout(() => {
     delete searchTimers[id];
-    renderFn();
+    resetTablePage(tableKeyForControl(id));
+    if(currentUser&&activePage===(tableKeyForControl(id)==="people"?"personel":tableKeyForControl(id)))renderFn();
   }, SEARCH_DEBOUNCE_MS);
 }
 
 function runSearchNow(id, renderFn) {
   clearTimeout(searchTimers[id]);
   delete searchTimers[id];
+  resetTablePage(tableKeyForControl(id));
   renderFn();
 }
 function setFormValue(id,value){$(id).value=value||""}
@@ -1055,8 +1134,11 @@ async function deletePerson(id){
     toast(error.message||"Gagal menghapus data personel.");
   }
 }
+let profileRequestVersion=0;
 function closeProfile(){
+  profileRequestVersion++;
   $("profileModal").classList.add("hidden");
+  $("profileContent").replaceChildren();
   activeProfileUrls=[];
 }
 function imageMarkup(id,type,label,url){
@@ -1079,10 +1161,12 @@ function closeImageLightbox(){
 async function openProfile(id){
   const p=people.find(x=>x.id===id);if(!p)return;
   closeProfile();
+  const requestVersion=profileRequestVersion;
   $("profileContent").innerHTML=`<div class="profile-head"><div class="profile-avatar">Memuat foto...</div><div class="profile-title"><h2>${esc(p.name)}</h2><p>Memuat detail personel dan foto dokumen...</p></div></div>`;
   $("profileModal").classList.remove("hidden");
   try{
     const photos=await backendCall("getPersonPhotos",{id});
+    if(requestVersion!==profileRequestVersion||!currentUser)return;
     const personImg=imageMarkup(id,"person","Personel",photos.personPhotoData||"");
     const skpImg=imageMarkup(id,"skp","SKP",photos.skpPhotoData||"");
     const pasImg=imageMarkup(id,"pas","PAS Bandara",photos.pasPhotoData||"");
@@ -1117,7 +1201,7 @@ async function openProfile(id){
         <section class="profile-kpi"><h4 style="color:#14715e">★ Penghargaan (${(p.awards||[]).length})</h4>${p.awards?.length?`<ul>${p.awards.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:'<span class="form-hint">Belum ada catatan penghargaan.</span>'}</section>
         <section class="profile-kpi"><h4 style="color:#a33e3e">! Pelanggaran (${(p.violations||[]).length})</h4>${p.violations?.length?`<ul>${p.violations.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:'<span class="form-hint">Belum ada catatan pelanggaran.</span>'}</section>
       </div>`;
-  }catch(error){$("profileContent").innerHTML=`<p class="error">Gagal memuat foto profil. ${esc(error.message)}</p>`}
+  }catch(error){if(requestVersion!==profileRequestVersion||!currentUser)return;$("profileContent").innerHTML=`<p class="error">Gagal memuat foto profil. ${esc(error.message)}</p>`}
 }
 function exportBackup(){
   const data={exportedAt:new Date().toISOString(),people};
@@ -1212,7 +1296,7 @@ $("imageLightbox").addEventListener("click",e=>{if(e.target.id==="imageLightbox"
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("imageLightbox").classList.contains("hidden"))closeImageLightbox()});
 $("profileModal").addEventListener("click",e=>{if(e.target.id==="profileModal")closeProfile()});
 $("profileContent").addEventListener("click",e=>{const b=e.target.closest("[data-profile-edit]");if(b){const id=b.dataset.profileEdit;closeProfile();openEdit(id)}});
-// Pencarian menunggu 700 ms setelah ketikan terakhir.
+// Pencarian menunggu 300 ms setelah ketikan terakhir.
 const searchRenderers = {
   peopleSearch: renderPeople,
   skpSearch: () => renderExpiry("skp"),
@@ -1260,7 +1344,7 @@ const filterRenderers = {
 };
 
 Object.entries(filterRenderers).forEach(([id, renderFn]) => {
-  $(id).addEventListener("change", renderFn);
+  $(id).addEventListener("change",()=>{resetTablePage(tableKeyForControl(id));renderFn()});
 });
 
 // Reset hanya membersihkan pencarian dan filter pada menu yang sedang dipilih.
@@ -1323,12 +1407,19 @@ document.querySelectorAll("[data-reset-filters]").forEach(button => {
       $(id).value = value;
     });
 
+    resetTablePage(button.dataset.resetFilters);
     config.render();
     toast("Pencarian dan filter " + config.label + " berhasil direset.");
   });
 });
 
 document.addEventListener("click",e=>{
+  const pager=e.target.closest("[data-table-page]");
+  if(pager&&currentUser){
+    const key=pager.dataset.tablePage;
+    if(Object.hasOwn(tablePages,key)){tablePages[key]+=Number(pager.dataset.step);renderTable(key)}
+    return;
+  }
   const zoom=e.target.closest("[data-zoomable]");
   if(zoom){const img=zoom.querySelector("img");if(img)openImageLightbox(img.src,img.alt);return}
   const updateSkp=e.target.closest("[data-update-skp]");
@@ -1360,16 +1451,18 @@ async function restoreAuthenticatedUser(firebaseUser){
   }
 
   try{
+    lastDataRequestAt=Date.now();
     const result=await backendCall("getInitData");
+    if(auth.currentUser?.uid!==firebaseUser.uid)return;
     if(!result || !result.user)throw new Error("Server belum mengembalikan data akun. Silakan coba lagi.");
     currentUser={...result.user,uid:firebaseUser.uid};
     people=Array.isArray(result.people)?result.people:[];
     accounts=Array.isArray(result.accounts)?result.accounts:[];
     $("loginMessage").textContent="";
+    resetAllTablePages();
     showApp();
-    renderAll();
-    if(isPrimaryAdmin())renderAccounts();
   }catch(error){
+    if(auth.currentUser?.uid!==firebaseUser.uid)return;
     console.error("Account verification:",error);
     if(isDefinitiveAccountAccessError(error)){
       clearIdleSessionStorage();
@@ -1385,12 +1478,18 @@ async function restoreAuthenticatedUser(firebaseUser){
 // Tunggu pengaturan persistensi sebelum memeriksa sesi Firebase yang tersimpan.
 await authPersistenceReady;
 onAuthStateChanged(auth,async firebaseUser=>{
+  sessionVersion++;pendingMutations=0;focusRefreshPending=false;lastDataRequestAt=0;
   if(!firebaseUser){
     stopIdleTimer();
     clearIdleSessionStorage();
     clearSavedPage();
     idleLogoutInProgress=false;
     currentUser=null;people=[];accounts=[];
+    resetAllTablePages();statusCache.clear();
+    Object.values(searchTimers).forEach(clearTimeout);
+    Object.keys(searchTimers).forEach(key=>delete searchTimers[key]);
+    closeProfile();closeImageLightbox();closePersonModal();closeDocumentUpdate();
+    ["peopleRows","skpRows","pasRows","kpiRows","accountRows","dashboardSkpRows","dashboardPasRows","profileContent"].forEach(id=>$(id).replaceChildren());
     showLogin();
     return;
   }
@@ -1408,9 +1507,14 @@ window.addEventListener("storage",event=>{
 window.addEventListener("focus",async()=>{
   if(currentUser&&auth.currentUser){
     handleUserActivity({type:"focus"});
-    if(currentUser&&auth.currentUser){
-      try{await refreshAppData()}catch(error){console.warn("Refresh data:",error)}
-    }
+    if(!currentUser||!auth.currentUser||idleLogoutInProgress||focusRefreshPending||pendingMutations)return;
+    if(Date.now()-lastDataRequestAt<FOCUS_REFRESH_MS)return;
+    if(["personModal","docUpdateModal","profileModal"].some(id=>!$(id).classList.contains("hidden")))return;
+    const session=sessionVersion;
+    focusRefreshPending=true;
+    try{await refreshAppData({automatic:true})}
+    catch(error){console.warn("Refresh data:",error)}
+    finally{if(session===sessionVersion)focusRefreshPending=false}
   }
 });
 </script>
