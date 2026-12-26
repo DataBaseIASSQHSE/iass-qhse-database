@@ -83,6 +83,13 @@
 .table-pager{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
 .table-pager .pager-buttons{display:flex;gap:6px;align-items:center}
 .table-pager [data-page-info]{color:var(--ink);font-weight:650}
+/* Foto: pilih dari galeri atau kamera pada perangkat sentuh. */
+.photo-field{display:flex;flex-direction:column;gap:7px;margin:10px 0;min-width:0}
+.form-grid .photo-field label{margin:0}
+.photo-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.photo-actions .camera-btn{display:none}
+@media(pointer:coarse),(max-width:760px){.photo-actions .camera-btn{display:inline-flex;align-items:center}}
+.photo-field .photo-info{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -329,18 +336,36 @@
             </select>
           </label>
 
-          <label class="full">Foto personel *<input id="personPhotoFile" type="file" accept="image/jpeg,image/png,image/webp"><small id="personPhotoStatus" class="form-hint">Wajib diunggah. Maksimal 1 MB. Saat edit, foto yang sudah tersimpan tetap berlaku.</small></label>
+          <div class="photo-field full">
+            <label for="personPhotoFile">Foto personel *</label>
+            <input id="personPhotoFile" type="file" accept="image/*" aria-describedby="personPhotoStatus">
+            <input id="personPhotoFileCamera" type="file" accept="image/*" capture="environment" class="hidden" tabindex="-1" aria-label="Kamera Foto personel *">
+            <div class="photo-actions"><button type="button" class="btn light tiny camera-btn" data-camera-input="personPhotoFile">Ambil foto</button><button type="button" class="btn light tiny hidden" data-clear-photo="personPhotoFile">Batalkan pilihan</button></div>
+            <small id="personPhotoStatus" class="form-hint photo-info" aria-live="polite">Wajib diunggah. Foto besar dikompres otomatis sebelum disimpan.</small>
+          </div>
 
           <div class="section-label">Dokumen SKP</div>
           <label>Nomor SKP *<input id="personSkpNo" required maxlength="80" placeholder="Nomor SKP"></label>
           <label>Tanggal terbit SKP *<input id="personSkpIssued" type="date" required></label>
           <label>Tanggal akhir SKP *<input id="personSkpExpiry" type="date" required></label>
-          <label>Upload foto / scan SKP *<input id="personSkpFile" type="file" accept="image/jpeg,image/png,image/webp"><small id="skpPhotoStatus" class="form-hint">Wajib diunggah. Maksimal 1 MB. Saat edit, foto yang sudah tersimpan tetap berlaku.</small></label>
+          <div class="photo-field">
+            <label for="personSkpFile">Upload foto / scan SKP *</label>
+            <input id="personSkpFile" type="file" accept="image/*" aria-describedby="skpPhotoStatus">
+            <input id="personSkpFileCamera" type="file" accept="image/*" capture="environment" class="hidden" tabindex="-1" aria-label="Kamera Upload foto / scan SKP *">
+            <div class="photo-actions"><button type="button" class="btn light tiny camera-btn" data-camera-input="personSkpFile">Ambil foto</button><button type="button" class="btn light tiny hidden" data-clear-photo="personSkpFile">Batalkan pilihan</button></div>
+            <small id="skpPhotoStatus" class="form-hint photo-info" aria-live="polite">Wajib diunggah. Foto besar dikompres otomatis sebelum disimpan.</small>
+          </div>
 
           <div class="section-label">Dokumen PAS Bandara</div>
           <label>Nomor PAS Bandara *<input id="personPasNo" required maxlength="80" placeholder="Nomor PAS Bandara"></label>
           <label>Masa berlaku PAS Bandara *<input id="personPasExpiry" type="date" required></label>
-          <label>Upload foto / scan PAS *<input id="personPasFile" type="file" accept="image/jpeg,image/png,image/webp"><small id="pasPhotoStatus" class="form-hint">Wajib diunggah. Maksimal 1 MB. Saat edit, foto yang sudah tersimpan tetap berlaku.</small></label>
+          <div class="photo-field">
+            <label for="personPasFile">Upload foto / scan PAS *</label>
+            <input id="personPasFile" type="file" accept="image/*" aria-describedby="pasPhotoStatus">
+            <input id="personPasFileCamera" type="file" accept="image/*" capture="environment" class="hidden" tabindex="-1" aria-label="Kamera Upload foto / scan PAS *">
+            <div class="photo-actions"><button type="button" class="btn light tiny camera-btn" data-camera-input="personPasFile">Ambil foto</button><button type="button" class="btn light tiny hidden" data-clear-photo="personPasFile">Batalkan pilihan</button></div>
+            <small id="pasPhotoStatus" class="form-hint photo-info" aria-live="polite">Wajib diunggah. Foto besar dikompres otomatis sebelum disimpan.</small>
+          </div>
 
           <div id="personKpiFields" class="full superadmin-only hidden">
             <div class="section-label">Key Performance Indicator (KPI) · Khusus Admin Utama</div>
@@ -348,7 +373,7 @@
             <label class="full">Pelanggaran<textarea id="personViolations" placeholder="Satu catatan per baris"></textarea></label>
           </div>
         </div>
-        <p class="hint">Semua data identitas, data pribadi, penempatan, kategori lisensi, jabatan, serta data SKP dan PAS wajib diisi. Ketiga foto wajib tersedia; saat edit, foto lama tetap digunakan jika tidak diganti. KPI Penghargaan dan Pelanggaran bersifat opsional. Format foto JPG, PNG, atau WEBP maksimal 1 MB per foto.</p>
+        <p class="hint">Semua data identitas, data pribadi, penempatan, kategori lisensi, jabatan, serta data SKP dan PAS wajib diisi. Ketiga foto wajib tersedia; saat edit, foto lama tetap digunakan jika tidak diganti. KPI Penghargaan dan Pelanggaran bersifat opsional. Foto dari kamera atau galeri dikompres otomatis bila perlu, maksimal 950 KB per file tersimpan (JPG, PNG, atau WEBP).</p>
         <div class="modal-actions"><button class="btn light" id="cancelModalBtn" type="button">Batal</button><button class="btn primary" type="submit">Simpan Data</button></div>
       </form>
     </div>
@@ -389,12 +414,15 @@
           <label class="full" id="docExpiryWrap"><span id="docExpiryLabel">Tanggal akhir SKP</span> *
             <input id="docExpiry" type="date" required>
           </label>
-          <label class="full">Upload foto / scan dokumen
-            <input id="docPhoto" type="file" accept="image/jpeg,image/png,image/webp">
-            <small id="docPhotoStatus" class="form-hint">Jika foto lama sudah tersimpan, unggah foto baru hanya jika ingin menggantinya. Maksimal 1 MB.</small>
-          </label>
+          <div class="photo-field full">
+            <label for="docPhoto">Upload foto / scan dokumen</label>
+            <input id="docPhoto" type="file" accept="image/*" aria-describedby="docPhotoStatus">
+            <input id="docPhotoCamera" type="file" accept="image/*" capture="environment" class="hidden" tabindex="-1" aria-label="Kamera dokumen">
+            <div class="photo-actions"><button type="button" class="btn light tiny camera-btn" data-camera-input="docPhoto">Ambil foto</button><button type="button" class="btn light tiny hidden" data-clear-photo="docPhoto">Batalkan pilihan</button></div>
+            <small id="docPhotoStatus" class="form-hint photo-info" aria-live="polite">Foto besar dikompres otomatis sebelum disimpan. Foto lama tetap berlaku jika tidak diganti.</small>
+          </div>
         </div>
-        <p class="hint">Pembaruan ini hanya mengubah dokumen yang dipilih. Data identitas personel dan dokumen lainnya tidak akan diubah.</p>
+        <p class="hint">Pembaruan ini hanya mengubah dokumen yang dipilih. Foto baru akan dikompres otomatis bila perlu; data personel dan dokumen lainnya tidak diubah.</p>
         <div class="modal-actions">
           <button class="btn light" id="cancelDocUpdateBtn" type="button">Batal</button>
           <button class="btn primary" type="submit">Simpan Pembaruan</button>
@@ -552,8 +580,134 @@ function fileToDataUrl(file){
     const reader=new FileReader();
     reader.onload=()=>resolve(String(reader.result||""));
     reader.onerror=()=>reject(new Error("Gagal membaca file foto."));
+    reader.onabort=()=>reject(new Error("Pembacaan foto dibatalkan."));
     reader.readAsDataURL(file);
   });
+}
+// Kompresi lokal di perangkat: tidak mengirim foto ke layanan pihak ketiga.
+const PHOTO_SERVER_LIMIT=1024*1024;
+const PHOTO_TARGET_BYTES=950*1024;
+const PHOTO_SOURCE_LIMIT=40*1024*1024;
+const PHOTO_STORED_TYPES=["image/jpeg","image/png","image/webp"];
+const PHOTO_FIELDS={
+  personPhotoFile:"personPhotoStatus",
+  personSkpFile:"skpPhotoStatus",
+  personPasFile:"pasPhotoStatus",
+  docPhoto:"docPhotoStatus"
+};
+const PERSON_PHOTO_INPUTS=["personPhotoFile","personSkpFile","personPasFile"];
+const photoStatusBase={};
+function readablePhotoSize(bytes){return bytes>=1024*1024?(bytes/(1024*1024)).toFixed(2)+" MB":Math.max(1,Math.round(bytes/1024))+" KB"}
+function photoInputError(file){
+  if(!file)return "";
+  if(!file.size)return "File foto kosong. Pilih kembali foto.";
+  if(file.size>PHOTO_SOURCE_LIMIT)return "Ukuran foto asli maksimal 40 MB. Pilih foto berukuran lebih kecil.";
+  const type=String(file.type||"").toLowerCase();
+  if(!["image/jpeg","image/jpg","image/png","image/webp","image/heic","image/heif","image/heic-sequence","image/heif-sequence"].includes(type)&&
+     !((!type||type==="application/octet-stream")&&/\.(jpe?g|png|webp|heic|heif)$/i.test(file.name||""))){
+    return "Pilih foto JPG, PNG, WEBP, HEIC, atau HEIF.";
+  }
+  return "";
+}
+function decodePhoto(file){
+  return new Promise((resolve,reject)=>{
+    const url=URL.createObjectURL(file);
+    const img=new Image();
+    img.onload=()=>{URL.revokeObjectURL(url);resolve(img)};
+    img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error("Format foto tidak dapat dibaca browser ini. Gunakan JPG/PNG atau ubah format kamera HP ke JPEG."))};
+    img.src=url;
+  });
+}
+function encodePhotoCanvas(canvas,quality){
+  return new Promise((resolve,reject)=>{
+    try{canvas.toBlob(blob=>blob?resolve(blob):reject(new Error("Browser gagal mengompres foto.")),"image/jpeg",quality)}
+    catch(error){reject(new Error("Browser gagal mengompres foto."))}
+  });
+}
+async function compressPhoto(file,inputId){
+  const problem=photoInputError(file);
+  if(problem)throw new Error(problem);
+  // Foto kompatibel yang sudah kecil tidak diturunkan kualitasnya.
+  if(PHOTO_STORED_TYPES.includes(file.type)&&file.size<=PHOTO_TARGET_BYTES)return file;
+  const img=await decodePhoto(file);
+  const originalWidth=img.naturalWidth,originalHeight=img.naturalHeight;
+  if(!originalWidth||!originalHeight)throw new Error("Resolusi foto tidak valid.");
+  const longest=Math.max(originalWidth,originalHeight);
+  // Dokumen diberi dimensi lebih besar untuk menjaga keterbacaan teks.
+  let maxSide=Math.min(longest,inputId==="personPhotoFile"?2000:2800);
+  const canvas=document.createElement("canvas");
+  try{
+    for(let pass=0;pass<8;pass++){
+      const scale=Math.min(1,maxSide/longest);
+      canvas.width=Math.max(1,Math.round(originalWidth*scale));
+      canvas.height=Math.max(1,Math.round(originalHeight*scale));
+      const ctx=canvas.getContext("2d",{alpha:false});
+      if(!ctx)throw new Error("Browser tidak mendukung kompresi foto.");
+      ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);
+      ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
+      ctx.drawImage(img,0,0,canvas.width,canvas.height);
+      for(const quality of [0.92,0.85,0.77,0.68]){
+        const blob=await encodePhotoCanvas(canvas,quality);
+        if(blob.type==="image/jpeg"&&blob.size>0&&blob.size<=PHOTO_TARGET_BYTES)return blob;
+      }
+      maxSide=Math.max(1,Math.floor(maxSide*0.8));
+    }
+    throw new Error("Foto belum dapat dikompres di bawah 1 MB. Ambil atau pilih foto lain.");
+  }finally{
+    canvas.width=1;canvas.height=1;
+    img.src="";
+  }
+}
+function selectedPhoto(inputId){
+  return $(inputId+"Camera").files[0]||$(inputId).files[0]||null;
+}
+function photoStatus(inputId,message){
+  $(PHOTO_FIELDS[inputId]).textContent=message;
+}
+function clearPhotoSelection(inputId){
+  $(inputId).value="";$(inputId+"Camera").value="";
+  document.querySelector('[data-clear-photo="'+inputId+'"]').classList.add("hidden");
+  photoStatus(inputId,photoStatusBase[inputId]||"Foto besar dikompres otomatis sebelum disimpan.");
+}
+function setPhotoBase(inputId,message){
+  photoStatusBase[inputId]=message+" Foto besar dikompres otomatis.";
+  clearPhotoSelection(inputId);
+}
+function setPhotoControls(ids,disabled){
+  ids.forEach(id=>{
+    $(id).disabled=disabled;$(id+"Camera").disabled=disabled;
+    document.querySelector('[data-camera-input="'+id+'"]').disabled=disabled;
+    document.querySelector('[data-clear-photo="'+id+'"]').disabled=disabled;
+  });
+}
+function showSelectedPhoto(inputId,source){
+  const file=source.files[0];
+  if(!file)return; // membatalkan pemilih kamera tidak menghapus file sebelumnya
+  const other=source.id===inputId?$(inputId+"Camera"):$(inputId);
+  other.value="";
+  document.querySelector('[data-clear-photo="'+inputId+'"]').classList.remove("hidden");
+  const problem=photoInputError(file);
+  if(problem){photoStatus(inputId,problem);return}
+  photoStatus(inputId,file.name+" · "+readablePhotoSize(file.size)+
+    (PHOTO_STORED_TYPES.includes(file.type)&&file.size<=PHOTO_TARGET_BYTES?" · Siap disimpan.":" · Akan dikompres otomatis saat disimpan."));
+}
+async function preparePhotoUpload(file,inputId){
+  photoStatus(inputId,"Memproses foto "+readablePhotoSize(file.size)+"...");
+  try{
+    const output=await compressPhoto(file,inputId);
+    if(!PHOTO_STORED_TYPES.includes(output.type)||!output.size||output.size>PHOTO_TARGET_BYTES||output.size>=PHOTO_SERVER_LIMIT){
+      throw new Error("Ukuran atau format hasil kompresi tidak sesuai.");
+    }
+    const dataUrl=await fileToDataUrl(output);
+    if(!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(dataUrl)){
+      throw new Error("Hasil konversi foto tidak valid.");
+    }
+    photoStatus(inputId,output===file?"Siap diunggah · "+readablePhotoSize(output.size):"Kompresi selesai · "+readablePhotoSize(file.size)+" → "+readablePhotoSize(output.size)+".");
+    return dataUrl;
+  }catch(error){
+    photoStatus(inputId,error.message||"Gagal memproses foto.");
+    throw error;
+  }
 }
 function $(id){return document.getElementById(id)}
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -944,7 +1098,11 @@ function runSearchNow(id, renderFn) {
   renderFn();
 }
 function setFormValue(id,value){$(id).value=value||""}
-function setPhotoStatus(type,has){const id=type==="person"?"personPhotoStatus":type==="skp"?"skpPhotoStatus":"pasPhotoStatus";$(id).textContent=has?`Foto ${type==="person"?"personel":type.toUpperCase()} sudah tersimpan. Pilih file baru untuk mengganti.`:`Belum ada foto ${type==="person"?"personel":type.toUpperCase()}.`}
+function setPhotoStatus(type,has){
+  const id=type==="person"?"personPhotoFile":type==="skp"?"personSkpFile":"personPasFile";
+  const label=type==="person"?"personel":type.toUpperCase();
+  setPhotoBase(id,has?`Foto ${label} sudah tersimpan. Pilih file baru untuk mengganti.`:`Belum ada foto ${label}. Foto wajib diunggah.`);
+}
 function openAdd(){
   $("personForm").reset();$("personId").value="";
   $("personKpiFields").classList.toggle("hidden",!isPrimaryAdmin());
@@ -971,15 +1129,21 @@ function openEdit(id){
   setPhotoStatus("person",p.personPhoto);setPhotoStatus("skp",p.skpPhoto);setPhotoStatus("pas",p.pasPhoto);
   $("modalTitle").textContent="Edit Data Personel";$("personModal").classList.remove("hidden");
 }
-function closePersonModal(){$("personModal").classList.add("hidden")}
+function closePersonModal(force=false){
+  if(force!==true&&$("personForm").querySelector('button[type="submit"]').disabled)return;
+  $("personModal").classList.add("hidden");
+  PERSON_PHOTO_INPUTS.forEach(clearPhotoSelection);
+}
 function validImage(file){
-  if(!file)return true;
-  if(!["image/jpeg","image/png","image/webp"].includes(file.type)){toast("Format foto harus JPG, PNG, atau WEBP.");return false}
-  if(file.size>1*1024*1024){toast("Ukuran setiap foto maksimal 1 MB.");return false}
+  const problem=photoInputError(file);
+  if(problem){toast(problem);return false}
   return true;
 }
 async function savePerson(event){
   event.preventDefault();if(!canManageData())return;
+  const button=$("personForm").querySelector('button[type="submit"]');
+  if(button.disabled)return;
+  const submitSession=sessionVersion;
   const id=$("personId").value||"";
   const old=people.find(p=>p.id===id)||{};
   const record={
@@ -1029,29 +1193,41 @@ async function savePerson(event){
   if(people.some(p=>p.nik===record.nik&&p.id!==id)){toast("NIK tersebut sudah terdaftar.");$("personNik").focus();return}
   if(record.skpIssued>record.skpExpiry){toast("Tanggal terbit SKP tidak boleh melewati tanggal akhir SKP.");$("personSkpIssued").focus();return}
   const files=[["person","personPhotoFile","Foto personel"],["skp","personSkpFile","Foto / scan SKP"],["pas","personPasFile","Foto / scan PAS"]];
-  const photos={};
+  const photos={},selected=[];
   for(const[type,inputId,label]of files){
-    const file=$(inputId).files[0];
+    const file=selectedPhoto(inputId);
     if(!validImage(file))return;
     if(!file&&!record[type+"Photo"]){toast(label+" wajib diunggah.");$(inputId).focus();return}
-    if(file)photos[type]=await fileToDataUrl(file);
+    if(file)selected.push({type,inputId,label,file});
   }
-  const button=$("personForm").querySelector('button[type="submit"]');
-  button.disabled=true;button.textContent="Menyimpan ke Google Sheets & Drive...";
+  button.disabled=true;setPhotoControls(PERSON_PHOTO_INPUTS,true);
   try{
+    // Berurutan agar HP tidak memuat tiga foto resolusi tinggi sekaligus.
+    for(let i=0;i<selected.length;i++){
+      const {type,inputId,label,file}=selected[i];
+      if(submitSession!==sessionVersion)throw new Error("Sesi pengguna telah berubah.");
+      button.textContent="Memproses "+label+" ("+(i+1)+"/"+selected.length+")...";
+      photos[type]=await preparePhotoUpload(file,inputId);
+    }
+    if(submitSession!==sessionVersion||!auth.currentUser||!currentUser)throw new Error("Sesi pengguna telah berubah.");
+    button.textContent="Menyimpan ke Google Sheets & Drive...";
     const result=await backendCall("savePerson",{record,photos});
     const saved=result.person;
     const index=people.findIndex(p=>p.id===saved.id||p.id===id);
     if(index>=0)people[index]=saved;else people.push(saved);
-    closePersonModal();renderAll();toast(index>=0?"Data personel berhasil diperbarui.":"Personel berhasil ditambahkan.");
+    closePersonModal(true);renderAll();toast(index>=0?"Data personel berhasil diperbarui.":"Personel berhasil ditambahkan.");
   }catch(error){
     console.error(error);
     toast(error.message||"Gagal menyimpan data ke Google Sheets / Drive.");
   }finally{
-    button.disabled=false;button.textContent="Simpan Data";
+    button.disabled=false;button.textContent="Simpan Data";setPhotoControls(PERSON_PHOTO_INPUTS,false);
   }
 }
-function closeDocumentUpdate(){$("docUpdateModal").classList.add("hidden")}
+function closeDocumentUpdate(force=false){
+  if(force!==true&&$("docUpdateForm").querySelector('button[type="submit"]').disabled)return;
+  $("docUpdateModal").classList.add("hidden");
+  clearPhotoSelection("docPhoto");
+}
 function openDocumentUpdate(type,nip){
   if(!canManageData())return;
   const p=people.find(x=>x.nip===nip);
@@ -1079,14 +1255,16 @@ function loadDocumentUpdatePerson(){
   $("docExpiry").value=isSkp?(p.skpExpiry||""):(p.pasExpiry||"");
   $("docIssued").value=isSkp?(p.skpIssued||""):"";
   const hasPhoto=isSkp?p.skpPhoto:p.pasPhoto;
-  $("docPhoto").value="";
-  $("docPhotoStatus").textContent=hasPhoto
+  setPhotoBase("docPhoto",hasPhoto
     ?"Foto / scan dokumen sudah tersimpan. Pilih file baru hanya jika ingin menggantinya."
-    :"Belum ada foto / scan dokumen. File wajib diunggah.";
+    :"Belum ada foto / scan dokumen. File wajib diunggah.");
 }
 async function saveDocumentUpdate(event){
   event.preventDefault();
   if(!canManageData())return;
+  const button=$("docUpdateForm").querySelector('button[type="submit"]');
+  if(button.disabled)return;
+  const submitSession=sessionVersion;
   const type=$("docUpdateType").value;
   const nip=$("docPersonNip").value;
   const p=people.find(x=>x.nip===nip);
@@ -1097,15 +1275,18 @@ async function saveDocumentUpdate(event){
   const issued=$("docIssued").value;
   if(!number||!expiry||(isSkp&&!issued)){toast("Semua data dokumen wajib diisi.");return}
   if(isSkp&&issued>expiry){toast("Tanggal terbit SKP tidak boleh melewati tanggal akhir SKP.");$("docIssued").focus();return}
-  const file=$("docPhoto").files[0];
+  const file=selectedPhoto("docPhoto");
   if(!validImage(file))return;
   const hasPhoto=isSkp?p.skpPhoto:p.pasPhoto;
   if(!file&&!hasPhoto){toast("Foto / scan dokumen wajib diunggah.");$("docPhoto").focus();return}
-  const button=$("docUpdateForm").querySelector('button[type="submit"]');
   const original=button.textContent;
-  button.disabled=true;button.textContent="Menyimpan pembaruan...";
+  button.disabled=true;setPhotoControls(["docPhoto"],true);
   try{
-    const payload={nip,photo:file?await fileToDataUrl(file):""};
+    button.textContent=file?"Memproses foto dokumen...":"Menyimpan pembaruan...";
+    const photo=file?await preparePhotoUpload(file,"docPhoto"):"";
+    if(submitSession!==sessionVersion||!auth.currentUser||!currentUser)throw new Error("Sesi pengguna telah berubah.");
+    button.textContent="Menyimpan pembaruan...";
+    const payload={nip,photo};
     if(isSkp){payload.skpNo=number;payload.skpIssued=issued;payload.skpExpiry=expiry}
     else{payload.pasNo=number;payload.pasExpiry=expiry}
     const result=await backendCall(isSkp?"updateSkp":"updatePas",payload);
@@ -1113,13 +1294,13 @@ async function saveDocumentUpdate(event){
       const index=people.findIndex(x=>x.nip===result.person.nip);
       if(index>=0)people[index]=result.person;
     }
-    closeDocumentUpdate();renderAll();
+    closeDocumentUpdate(true);renderAll();
     toast(isSkp?"Data SKP berhasil diperbarui.":"Data PAS Bandara berhasil diperbarui.");
   }catch(error){
     console.error(error);
     toast(error.message||"Gagal memperbarui dokumen.");
   }finally{
-    button.disabled=false;button.textContent=original;
+    button.disabled=false;button.textContent=original;setPhotoControls(["docPhoto"],false);
   }
 }
 
@@ -1285,6 +1466,13 @@ $("logoutBtn").addEventListener("click", async () => {
 document.querySelectorAll(".nav-btn").forEach(b=>b.addEventListener("click",()=>setPage(b.dataset.page)));
 $("addPersonBtn").addEventListener("click",openAdd);$("personForm").addEventListener("submit",savePerson);
 $("docUpdateForm").addEventListener("submit",saveDocumentUpdate);
+Object.keys(PHOTO_FIELDS).forEach(id=>{
+  const picker=$(id),camera=$(id+"Camera");
+  picker.addEventListener("change",()=>showSelectedPhoto(id,picker));
+  camera.addEventListener("change",()=>showSelectedPhoto(id,camera));
+  document.querySelector('[data-camera-input="'+id+'"]').addEventListener("click",()=>camera.click());
+  document.querySelector('[data-clear-photo="'+id+'"]').addEventListener("click",()=>clearPhotoSelection(id));
+});
 $("closeDocUpdateBtn").addEventListener("click",closeDocumentUpdate);
 $("cancelDocUpdateBtn").addEventListener("click",closeDocumentUpdate);
 $("docUpdateModal").addEventListener("click",e=>{if(e.target.id==="docUpdateModal")closeDocumentUpdate()});
@@ -1488,7 +1676,7 @@ onAuthStateChanged(auth,async firebaseUser=>{
     resetAllTablePages();statusCache.clear();
     Object.values(searchTimers).forEach(clearTimeout);
     Object.keys(searchTimers).forEach(key=>delete searchTimers[key]);
-    closeProfile();closeImageLightbox();closePersonModal();closeDocumentUpdate();
+    closeProfile();closeImageLightbox();closePersonModal(true);closeDocumentUpdate(true);
     ["peopleRows","skpRows","pasRows","kpiRows","accountRows","dashboardSkpRows","dashboardPasRows","profileContent"].forEach(id=>$(id).replaceChildren());
     showLogin();
     return;
