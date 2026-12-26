@@ -200,7 +200,7 @@
 
       <section id="page-personel" class="page">
         <div class="page-heading"><div><h1>Data Personel</h1><p>Pilih nama personel untuk melihat profil dan seluruh foto dokumennya.</p></div><button class="btn primary manager-only" id="addPersonBtn">＋ Tambah Personel</button></div>
-        <div class="toolbar"><input id="peopleSearch" placeholder="Cari nama, NIP, atau NIK...">
+        <div class="toolbar"><input id="peopleSearch" placeholder="Cari nama atau NIP...">
           <select id="peopleLocationFilter"><option value="all">Semua lokasi</option><option value="Terminal 1">Terminal 1</option>
 <option value="Terminal 2">Terminal 2</option>
 <option value="Terminal 3 Domestik">Terminal 3 Domestik</option>
@@ -212,7 +212,7 @@
           <select id="peopleReguFilter"><option value="all">Semua regu</option><option value="Regu 1">Regu 1</option><option value="Regu 2">Regu 2</option><option value="Regu 3">Regu 3</option><option value="Regu 4">Regu 4</option><option value="empty">Belum ditentukan</option></select>
           <select id="peopleStatus"><option value="all">Semua status dokumen</option><option value="attention">Ada dokumen perlu perhatian</option><option value="safe">Semua dokumen Aktiv</option><option value="missing">Ada tanggal belum diisi</option></select>
           <button type="button" class="btn light reset-filter-btn" data-reset-filters="people" aria-label="Reset pencarian dan filter Data Personel">↺ Reset</button></div>
-        <article class="panel"><div class="panel-head"><h3>Daftar Personel</h3><span id="peopleCount">0 personel</span></div><div class="table-wrap"><table><thead><tr><th>Nama Personel</th><th>Lokasi Penempatan</th><th>Regu</th><th>Lisensi</th><th>Jabatan</th><th>NIP</th><th>NIK</th><th>TMT Masuk</th><th>No. SKP</th><th>Akhir SKP</th><th>No. PAS</th><th>Akhir PAS</th><th>KPI</th><th class="manager-only">Aksi</th></tr></thead><tbody id="peopleRows"></tbody></table></div><div class="table-pager hidden" id="peoplePager"><span data-range aria-live="polite"></span><div class="pager-buttons"><button type="button" class="btn light tiny" data-table-page="people" data-step="-1">‹ Sebelumnya</button><span data-page-info></span><button type="button" class="btn light tiny" data-table-page="people" data-step="1">Berikutnya ›</button></div></div></article>
+        <article class="panel"><div class="panel-head"><h3>Daftar Personel</h3><span id="peopleCount">0 personel</span></div><div class="table-wrap"><table><thead><tr><th>Nama Personel</th><th>Lokasi Penempatan</th><th>Regu</th><th>Lisensi</th><th>Jabatan</th><th>NIP</th><th class="manager-only hidden">NIK</th><th>TMT Masuk</th><th>No. SKP</th><th>Akhir SKP</th><th>No. PAS</th><th>Akhir PAS</th><th>KPI</th><th class="manager-only">Aksi</th></tr></thead><tbody id="peopleRows"></tbody></table></div><div class="table-pager hidden" id="peoplePager"><span data-range aria-live="polite"></span><div class="pager-buttons"><button type="button" class="btn light tiny" data-table-page="people" data-step="-1">‹ Sebelumnya</button><span data-page-info></span><button type="button" class="btn light tiny" data-table-page="people" data-step="1">Berikutnya ›</button></div></div></article>
       </section>
 
       <section id="page-skp" class="page">
@@ -252,7 +252,7 @@
       <section id="page-kpi" class="page">
         <div class="page-heading"><div><h1>KPI Personel</h1><p>Rekap catatan penghargaan dan pelanggaran setiap personel.</p></div></div>
         <div class="kpi-summary"><div class="kpi-box"><strong id="awardTotal">0</strong><span>Total penghargaan</span></div><div class="kpi-box"><strong id="violationTotal">0</strong><span>Total pelanggaran</span></div></div>
-        <div class="toolbar"><input id="kpiSearch" placeholder="Cari nama, NIP, atau NIK...">
+        <div class="toolbar"><input id="kpiSearch" placeholder="Cari nama atau NIP...">
           <select id="kpiLocationFilter"><option value="all">Semua lokasi</option><option value="Terminal 1">Terminal 1</option>
 <option value="Terminal 2">Terminal 2</option>
 <option value="Terminal 3 Domestik">Terminal 3 Domestik</option>
@@ -871,7 +871,29 @@ function maskId(value){return esc(value||"—")}
 function listFromText(v){return String(v||"").split(/\r?\n/).map(x=>x.trim()).filter(Boolean)}
 function kpiCount(p){return(p.awards||[]).length+(p.violations||[]).length}
 function toast(msg){$("toast").textContent=msg;$("toast").classList.remove("hidden");clearTimeout(toast.timer);toast.timer=setTimeout(()=>$("toast").classList.add("hidden"),2800)}
-function matches(p,q){q=(q||"").trim().toLowerCase();return!q||[p.name,p.nip,p.nik,p.skpNo,p.pasNo,p.license,p.position].some(v=>String(v||"").toLowerCase().includes(q))}
+function matches(p,q){q=(q||"").trim().toLowerCase();return!q||[p.name,p.nip,canManageData()?p.nik:"",p.skpNo,p.pasNo,p.license,p.position].some(v=>String(v||"").toLowerCase().includes(q))}
+function setRoleViewLabels(){
+  ["peopleSearch","kpiSearch"].forEach(id=>$(id).placeholder=canManageData()?"Cari nama, NIP, atau NIK...":"Cari nama atau NIP...");
+}
+function viewerSafeRecord(p){
+  return {id:p.id,name:p.name,nip:p.nip,tmt:p.tmt,location:p.location,regu:p.regu,license:p.license,position:p.position,skpNo:p.skpNo,skpIssued:p.skpIssued,skpExpiry:p.skpExpiry,pasNo:p.pasNo,pasExpiry:p.pasExpiry,personPhoto:!!p.personPhoto,skpPhoto:!!p.skpPhoto,pasPhoto:!!p.pasPhoto,awards:Array.isArray(p.awards)?p.awards:[],violations:Array.isArray(p.violations)?p.violations:[],dataComplete:p.dataComplete===true,personalDataMissing:p.personalDataMissing===true};
+}
+function applyPrivacyData(result){
+  if(!result?.user)throw new Error("Server belum mengembalikan data akun.");
+  const viewer=result.user.role==="pengguna";
+  if(viewer&&result.privacyVersion!==2)throw new Error("Versi keamanan backend belum diperbarui. Hubungi Admin Utama.");
+  const records=Array.isArray(result.people)?result.people:[];
+  people=viewer?records.map(viewerSafeRecord):records;
+  accounts=result.user.role==="admin_utama"&&Array.isArray(result.accounts)?result.accounts:[];
+}
+function clearPrivateUi(){
+  closeProfile();closeImageLightbox(true);closePersonModal(true);closeDocumentUpdate(true);
+  ["personForm","docUpdateForm","accountForm"].forEach(id=>$(id).reset());
+  ["peopleRows","skpRows","pasRows","kpiRows","accountRows","dashboardSkpRows","dashboardPasRows","profileContent"].forEach(id=>$(id).replaceChildren());
+  ["peopleSearch","skpSearch","pasSearch","kpiSearch","auditSearch"].forEach(id=>$(id).value="");
+  Object.values(searchTimers).forEach(clearTimeout);Object.keys(searchTimers).forEach(id=>delete searchTimers[id]);
+  clearAuditView();
+}
 function placementPredicate(prefix){
   const location=$(prefix+"LocationFilter").value;
   const regu=$(prefix+"ReguFilter").value;
@@ -1058,11 +1080,14 @@ async function refreshAppData({automatic=false}={}){
   const result=await backendCall("getInitData");
   // Jangan timpa pembaruan yang lebih baru dengan respons refresh otomatis lama.
   if(automatic&&(version!==dataMutationVersion||session!==sessionVersion||pendingMutations))return null;
-  people=Array.isArray(result.people)?result.people:[];
-  accounts=Array.isArray(result.accounts)?result.accounts:[];
-  if(result.user){
-    currentUser={...result.user,uid:auth.currentUser?.uid||""};
+  const previousRole=currentUser?.role;
+  applyPrivacyData(result);
+  currentUser={...result.user,uid:auth.currentUser?.uid||""};
+  if(previousRole!==currentUser.role){
+    clearPrivateUi();resetAllTablePages();
+    $("userRole").textContent=roleLabel(currentUser.role)+" · "+currentUser.email;
   }
+  setRoleViewLabels();
   document.querySelectorAll(".manager-only").forEach(x=>x.classList.toggle("hidden",!canManageData()));
   document.querySelectorAll(".superadmin-only").forEach(x=>x.classList.toggle("hidden",!isPrimaryAdmin()));
   if(["accounts","activity"].includes(activePage)&&!isPrimaryAdmin()){
@@ -1076,6 +1101,7 @@ function showApp(){
   $("userName").textContent=currentUser.name;
   $("userRole").textContent=roleLabel(currentUser.role)+" · "+currentUser.email;
   $("userAvatar").textContent=(currentUser.name||currentUser.email).slice(0,2).toUpperCase();
+  setRoleViewLabels();
   document.querySelectorAll(".manager-only").forEach(x=>x.classList.toggle("hidden",!canManageData()));
   document.querySelectorAll(".superadmin-only").forEach(x=>x.classList.toggle("hidden",!isPrimaryAdmin()));
   // Kembali ke menu terakhir yang dibuka sebelum browser di-refresh.
@@ -1149,7 +1175,7 @@ function renderPeople(){
     const s=getStatus(p.skpExpiry,true),a=getStatus(p.pasExpiry);
     if(f==="attention")return isReminderDue(s,SKP_REMINDER_DAYS)||isReminderDue(a,PAS_REMINDER_DAYS);
     if(f==="safe")return s.days!==null&&s.days>SKP_REMINDER_DAYS&&a.days!==null&&a.days>PAS_REMINDER_DAYS;
-    if(f==="missing")return s.key==="empty"||a.key==="empty"||!p.address||!p.religion||!p.birthDate||!p.phone||!p.maritalStatus||!p.education;
+    if(f==="missing")return s.key==="empty"||a.key==="empty"||(typeof p.personalDataMissing==="boolean"?p.personalDataMissing:(!p.address||!p.religion||!p.birthDate||!p.phone||!p.maritalStatus||!p.education));
     return true;
   });
   $("peopleCount").textContent=rows.length+" dari "+people.length+" personel";
@@ -1159,12 +1185,12 @@ function renderPeople(){
       <td><button class="name-link" data-profile="${esc(p.id)}">${esc(p.name)}</button></td>
       <td>${esc(p.location||"Belum ditentukan")}</td><td>${esc(p.regu||"—")}</td>
       <td>${esc(p.license||"—")}</td><td>${esc(p.position||"—")}</td>
-      <td>${maskId(p.nip)}</td><td>${maskId(p.nik)}</td><td>${formatDate(p.tmt)}</td>
+      <td>${maskId(p.nip)}</td>${canManageData()?`<td>${maskId(p.nik)}</td>`:""}<td>${formatDate(p.tmt)}</td>
       <td>${esc(p.skpNo||"—")}</td><td>${formatDate(p.skpExpiry)}<br>${badge(getStatus(p.skpExpiry,true))}</td>
       <td>${esc(p.pasNo||"—")}</td><td>${formatDate(p.pasExpiry)}<br>${badge(getStatus(p.pasExpiry))}</td>
       <td>${kpiCount(p)} catatan</td>
       ${canManageData()?`<td><div class="actions"><button class="btn light tiny" data-edit="${esc(p.id)}">Edit</button>${isPrimaryAdmin()?`<button class="btn danger tiny" data-delete="${esc(p.id)}">Hapus</button>`:""}</div></td>`:""}
-    </tr>`).join(""):emptyRow(canManageData()?14:13,people.length?"Tidak ada data yang cocok.":"Belum ada personel.");
+    </tr>`).join(""):emptyRow(canManageData()?14:12,people.length?"Tidak ada data yang cocok.":"Belum ada personel.");
 }
 function renderExpiry(type){
   const q=$(type+"Search").value||"",f=$(type+"Filter").value;
@@ -1216,6 +1242,7 @@ function analyticsDateValid(value){
   return !Number.isNaN(d.getTime())&&d.toISOString().slice(0,10)===value;
 }
 function isCompletePerson(p){
+  if(typeof p.dataComplete==="boolean")return p.dataComplete;
   return ANALYTICS_REQUIRED.every(k=>String(p[k]??"").trim()!=="")&&
     ANALYTICS_DATES.every(k=>analyticsDateValid(p[k]))&&/^\d{16}$/.test(String(p.nik||""))&&
     p.skpIssued<=p.skpExpiry&&!!p.personPhoto&&!!p.skpPhoto&&!!p.pasPhoto;
@@ -1790,14 +1817,14 @@ async function openProfile(id){
       <div class="profile-head">
         <div class="profile-avatar">${photos.personPhotoData?personImg:'<span>Foto personel<br>belum diunggah</span>'}</div>
         <div class="profile-title"><h2>${esc(p.name)}</h2>
-          <p>NIP: <b>${maskId(p.nip)}</b> &nbsp; | &nbsp; NIK: <b>${maskId(p.nik)}</b></p>
+          <p>NIP: <b>${maskId(p.nip)}</b>${canManageData()?` &nbsp; | &nbsp; NIK: <b>${maskId(p.nik)}</b>`:""}</p>
           <p>Penempatan: <b>${esc(p.location||"Belum ditentukan")} · ${esc(p.regu||"Regu belum ditentukan")}</b></p>
           <p>Lisensi: <b>${esc(p.license||"—")}</b> &nbsp; | &nbsp; Jabatan: <b>${esc(p.position||"—")}</b></p>
           <p>TMT Masuk: <b>${formatDate(p.tmt)}</b></p>
           ${canManageData()?`<button class="btn light tiny" data-profile-edit="${esc(p.id)}">Edit data personel</button>`:""}
         </div>
       </div>
-      <section class="profile-personal-card">
+      ${canManageData()?`<section class="profile-personal-card">
         <h4>INFORMASI PRIBADI</h4>
         <div class="profile-personal-grid">
           <div class="meta-item"><small>Alamat</small><strong>${esc(p.address||"—")}</strong></div>
@@ -1807,7 +1834,7 @@ async function openProfile(id){
           <div class="meta-item"><small>Status perkawinan</small><strong>${esc(p.maritalStatus||"—")}</strong></div>
           <div class="meta-item"><small>Pendidikan terakhir</small><strong>${esc(p.education||"—")}</strong></div>
         </div>
-      </section>
+      </section>`:""}
       <div class="profile-grid">
         <section class="profile-card"><div class="profile-card-head">FOTO PERSONEL</div><div class="profile-card-body">${personImg}<div class="profile-meta"><div class="meta-item"><small>Nama</small><strong>${esc(p.name)}</strong></div><div class="meta-item"><small>NIP</small><strong>${maskId(p.nip)}</strong></div></div></div></section>
         <section class="profile-card"><div class="profile-card-head">DOKUMEN SKP</div><div class="profile-card-body">${skpImg}<div class="profile-meta"><div class="meta-item"><small>Nomor SKP</small><strong>${esc(p.skpNo||"—")}</strong></div><div class="meta-item"><small>Tanggal terbit</small><strong>${formatDate(p.skpIssued)}</strong></div><div class="meta-item"><small>Tanggal akhir</small><strong>${formatDate(p.skpExpiry)}</strong></div><div class="meta-item"><small>Status</small><strong>${badge(getStatus(p.skpExpiry,true))}</strong></div></div></div></section>
@@ -1820,6 +1847,7 @@ async function openProfile(id){
   }catch(error){if(requestVersion!==profileRequestVersion||!currentUser)return;$("profileContent").innerHTML=`<p class="error">Gagal memuat foto profil. ${esc(error.message)}</p>`}
 }
 function exportBackup(){
+  if(!isPrimaryAdmin()){toast("Ekspor database hanya untuk Admin Utama.");return}
   const data={exportedAt:new Date().toISOString(),people};
   const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
   const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="IA-Support-Screening-Backup.json";a.click();URL.revokeObjectURL(url);
@@ -2118,9 +2146,8 @@ async function restoreAuthenticatedUser(firebaseUser){
     if(auth.currentUser?.uid!==firebaseUser.uid)return;
     if(result?.sessionLogged===true)rememberLoggedSession(firebaseUser.uid);
     if(!result || !result.user)throw new Error("Server belum mengembalikan data akun. Silakan coba lagi.");
+    applyPrivacyData(result);
     currentUser={...result.user,uid:firebaseUser.uid};
-    people=Array.isArray(result.people)?result.people:[];
-    accounts=Array.isArray(result.accounts)?result.accounts:[];
     $("loginMessage").textContent="";
     resetAllTablePages();
     showApp();
@@ -2158,8 +2185,7 @@ onAuthStateChanged(auth,async firebaseUser=>{
     resetAllTablePages();statusCache.clear();
     Object.values(searchTimers).forEach(clearTimeout);
     Object.keys(searchTimers).forEach(key=>delete searchTimers[key]);
-    closeProfile();closeImageLightbox(true);closePersonModal(true);closeDocumentUpdate(true);
-    ["peopleRows","skpRows","pasRows","kpiRows","accountRows","dashboardSkpRows","dashboardPasRows","profileContent"].forEach(id=>$(id).replaceChildren());
+    clearPrivateUi();
     showLogin();
     return;
   }
@@ -2183,7 +2209,13 @@ window.addEventListener("focus",async()=>{
     const session=sessionVersion;
     focusRefreshPending=true;
     try{await refreshAppData({automatic:true})}
-    catch(error){console.warn("Refresh data:",error)}
+    catch(error){
+      console.warn("Refresh data:",error);
+      if(isDefinitiveAccountAccessError(error)){
+        clearPrivateUi();people=[];accounts=[];currentUser=null;
+        try{await signOut(auth)}catch(e){showLogin()}
+      }
+    }
     finally{if(session===sessionVersion)focusRefreshPending=false}
   }
 });
