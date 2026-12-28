@@ -489,6 +489,27 @@ tbody tr:focus-within .name-link{color:#11234D}
 .profile-photo-loading{color:#60758A}
 .profile-avatar .profile-photo-placeholder{height:100%;width:100%;padding:4px;font-size:10px}
 .profile-photo-placeholder [data-profile-photo-retry]{margin:3px auto;max-width:100%;white-space:normal}
+
+/* V 1.0.3 — Tentang Kami */
+.about-panel{overflow:hidden}.about-copy{padding:20px 24px;color:#172644;white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;line-height:1.65;min-height:88px}.about-blank{color:#60758a;font-style:italic}
+.about-edit{padding:18px 24px;border-top:1px solid #dfe5ec;background:#f5f8fb;display:grid;gap:14px}.about-edit label{display:grid;gap:6px;font-weight:650}.about-edit textarea{width:100%;resize:vertical;min-height:110px;font-weight:400;line-height:1.5}
+.about-system-brand{background:#e5edf6;padding:24px;text-align:center;color:#11234d}.about-system-brand .ias-logo-image{display:block;width:170px;height:98px;margin:0 auto 12px}
+.org-panel{overflow:hidden;background:linear-gradient(150deg,#F4F8FC,#E3EDF6)}.org-banner{padding:21px 24px;background:linear-gradient(110deg,#11234D,#17496c);color:white;text-align:center;border-bottom:3px solid #00A5B5}
+.org-banner h2{font-size:24px;font-weight:750;margin:0;letter-spacing:.02em}.org-banner p{font-size:17px;margin:4px 0 0;color:#BCECF3}
+.org-scroll{width:100%;overflow-x:auto;overflow-y:hidden;padding:14px 18px 26px}.org-chart{min-width:1000px;max-width:1260px;margin:0 auto;display:flex;flex-direction:column;align-items:center;--org-line:#7099bc}
+.org-tier{display:flex;justify-content:center;position:relative;width:100%;padding:0 0 28px}.org-tier:after{content:"";position:absolute;left:50%;bottom:0;height:28px;border-left:2px solid var(--org-line)}
+.org-card{background:#fff;border:1px solid #CFDCE8;box-shadow:0 3px 10px #11234D0d;border-radius:12px;text-align:center;padding:11px 8px 12px;display:flex;flex-direction:column;align-items:center;min-width:0;width:100%;height:100%;color:#11234D}
+.org-top .org-card{max-width:245px;border-top:3px solid #00A5B5}.org-middle .org-card{max-width:285px;border-top:3px solid #356D98}
+.org-photo{width:92px;background-image:var(--org-photo-source);background-repeat:no-repeat;border:1px solid #D7E2ED;border-radius:7px;overflow:hidden;background-color:#fff;margin:0 auto 9px}
+.org-top .org-photo,.org-middle .org-photo{width:94px}
+.org-card strong{font-size:16px;line-height:1.15;font-weight:750;margin:1px 0 5px}
+.org-role{font-size:13px;line-height:1.25;color:#34546c;padding:5px 6px;border-radius:7px;background:#E4F3F6;overflow-wrap:anywhere;width:100%}
+.org-team{width:100%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;position:relative;padding-top:28px}
+.org-team:before{content:"";position:absolute;height:2px;background:var(--org-line);top:0;left:8.333%;right:8.333%}
+.org-branch{position:relative;min-width:0;display:flex}.org-branch:before{content:"";position:absolute;left:50%;top:-28px;height:28px;border-left:2px solid var(--org-line)}
+.org-branch .org-card{border-top:3px solid #00A5B5}.org-mobile-hint{display:none;margin:0 16px 12px;color:#60758a;font-size:11px}
+@media(max-width:1260px){.org-mobile-hint{display:block}}
+@media(max-width:760px){.org-banner h2{font-size:20px}.org-banner p{font-size:14px}.about-copy,.about-edit{padding:16px}}
 </style>
 </head>
 <body>
@@ -522,7 +543,7 @@ tbody tr:focus-within .name-link{color:#11234D}
   <aside class="sidebar">
     <div class="brand"><div class="brand-logo"><span class="ias-logo-image" role="img" aria-label="IAS Support"></span></div></div>
     <div class="nav-caption">MENU UTAMA</div>
-    <nav aria-label="Menu utama"><button class="nav-btn active" data-page="dashboard"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-7h6v7"/></svg> Dashboard</button><div class="nav-group"><button type="button" class="nav-btn nav-group-trigger" aria-expanded="false" aria-controls="nav-personel"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M2 21v-3a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v3M16 5a3 3 0 0 1 0 6m3 3a5 5 0 0 1 3 4v3"/></svg><span>Personel</span><span class="nav-chevron" aria-hidden="true">›</span></button><div class="nav-submenu" id="nav-personel"><button class="nav-btn" data-page="personel"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M2 21v-3a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v3M16 5a3 3 0 0 1 0 6m3 3a5 5 0 0 1 3 4v3"/></svg> Data Personel</button><button class="nav-btn" data-page="analytics"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V13M9 20V9M14 20V5M19 20V2"/></svg> Analitik Personel</button><button class="nav-btn" data-page="kpi"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="m12 12 8-8m0 0V1m0 3h3"/></svg> Catatan Personil</button><button type="button" class="nav-btn superadmin-only hidden" data-page="rotation"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h15l-4-4m4 4-4 4M20 17H5l4 4m-4-4 4-4"/></svg> Rotasi Personil</button><button class="nav-btn superadmin-only hidden" data-page="exit-history"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.5-6.2L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg><span>Riwayat Resign / BKK</span></button></div></div><div class="nav-group"><button type="button" class="nav-btn nav-group-trigger" aria-expanded="false" aria-controls="nav-dokumen"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1"/><path d="M18 10V7a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-2M9 9h6M9 12h5M9 15h3"/><path d="m13.5 18.5.7-3 5.5-5.5 2 2-5.5 5.5-2.7 1ZM18.5 11.2l2 2"/></svg><span>Monitoring Dokumen</span><span class="nav-chevron" aria-hidden="true">›</span></button><div class="nav-submenu" id="nav-dokumen"><button class="nav-btn" data-page="skp"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg> Monitoring SKP</button><button class="nav-btn" data-page="pas"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="15" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M5 17a3 3 0 0 1 6 0m3-7h5m-5 4h5"/></svg> Monitoring PAS</button></div></div><div class="nav-group superadmin-only hidden"><button type="button" class="nav-btn nav-group-trigger" aria-expanded="false" aria-controls="nav-admin"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M10 2h4l1 3 3 1 3-1 2 4-2 3 1 3-2 4-3-1-3 2-1 2H9l-1-3-3-1-3 1-2-4 2-3-1-3 2-4 3 1 3-2z" transform="translate(1 1) scale(.92)"/></svg><span>Administrasi</span><span class="nav-chevron" aria-hidden="true">›</span></button><div class="nav-submenu" id="nav-admin"><button class="nav-btn superadmin-only hidden" data-page="accounts"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M10 2h4l1 3 3 1 3-1 2 4-2 3 1 3-2 4-3-1-3 2-1 2H9l-1-3-3-1-3 1-2-4 2-3-1-3 2-4 3 1 3-2z" transform="translate(1 1) scale(.92)"/></svg> Manajemen Akun</button><button class="nav-btn superadmin-only hidden" data-page="activity"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8m-8 4h8m-8 4h5"/></svg> Activity Log</button></div></div>    </nav>
+    <nav aria-label="Menu utama"><button class="nav-btn active" data-page="dashboard"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-7h6v7"/></svg> Dashboard</button><div class="nav-group"><button type="button" class="nav-btn nav-group-trigger" aria-expanded="false" aria-controls="nav-personel"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M2 21v-3a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v3M16 5a3 3 0 0 1 0 6m3 3a5 5 0 0 1 3 4v3"/></svg><span>Personel</span><span class="nav-chevron" aria-hidden="true">›</span></button><div class="nav-submenu" id="nav-personel"><button class="nav-btn" data-page="personel"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M2 21v-3a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v3M16 5a3 3 0 0 1 0 6m3 3a5 5 0 0 1 3 4v3"/></svg> Data Personel</button><button class="nav-btn" data-page="analytics"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V13M9 20V9M14 20V5M19 20V2"/></svg> Analitik Personel</button><button class="nav-btn" data-page="kpi"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="m12 12 8-8m0 0V1m0 3h3"/></svg> Catatan Personil</button><button type="button" class="nav-btn superadmin-only hidden" data-page="rotation"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h15l-4-4m4 4-4 4M20 17H5l4 4m-4-4 4-4"/></svg> Rotasi Personil</button><button class="nav-btn superadmin-only hidden" data-page="exit-history"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.5-6.2L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg><span>Riwayat Resign / BKK</span></button></div></div><div class="nav-group"><button type="button" class="nav-btn nav-group-trigger" aria-expanded="false" aria-controls="nav-dokumen"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1"/><path d="M18 10V7a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-2M9 9h6M9 12h5M9 15h3"/><path d="m13.5 18.5.7-3 5.5-5.5 2 2-5.5 5.5-2.7 1ZM18.5 11.2l2 2"/></svg><span>Monitoring Dokumen</span><span class="nav-chevron" aria-hidden="true">›</span></button><div class="nav-submenu" id="nav-dokumen"><button class="nav-btn" data-page="skp"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg> Monitoring SKP</button><button class="nav-btn" data-page="pas"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="15" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M5 17a3 3 0 0 1 6 0m3-7h5m-5 4h5"/></svg> Monitoring PAS</button></div></div><div class="nav-group superadmin-only hidden"><button type="button" class="nav-btn nav-group-trigger" aria-expanded="false" aria-controls="nav-admin"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M10 2h4l1 3 3 1 3-1 2 4-2 3 1 3-2 4-3-1-3 2-1 2H9l-1-3-3-1-3 1-2-4 2-3-1-3 2-4 3 1 3-2z" transform="translate(1 1) scale(.92)"/></svg><span>Administrasi</span><span class="nav-chevron" aria-hidden="true">›</span></button><div class="nav-submenu" id="nav-admin"><button class="nav-btn superadmin-only hidden" data-page="accounts"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M10 2h4l1 3 3 1 3-1 2 4-2 3 1 3-2 4-3-1-3 2-1 2H9l-1-3-3-1-3 1-2-4 2-3-1-3 2-4 3 1 3-2z" transform="translate(1 1) scale(.92)"/></svg> Manajemen Akun</button><button class="nav-btn superadmin-only hidden" data-page="activity"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8m-8 4h8m-8 4h5"/></svg> Activity Log</button></div></div><div class="nav-group"><button type="button" class="nav-btn nav-group-trigger" aria-expanded="false" aria-controls="nav-about"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg><span>Tentang Kami</span><span class="nav-chevron" aria-hidden="true">›</span></button><div class="nav-submenu" id="nav-about"><button type="button" class="nav-btn" data-page="about-company"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V5h12v16M15 10h6v11M1 21h22M6 9h2m3 0h2M6 13h2m3 0h2M6 17h2m3 0h2"/></svg><span>Profil Perusahaan</span></button><button type="button" class="nav-btn" data-page="about-structure"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-5h14v5"/></svg><span>Struktur QC HSE Licensed</span></button><button type="button" class="nav-btn" data-page="about-vision"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><span>Visi &amp; Misi</span></button><button type="button" class="nav-btn" data-page="about-system"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg><span>Tentang Sistem</span></button></div></div>    </nav>
     <div class="nav-install"><button id="installAppBtn" class="nav-btn install-btn hidden" type="button"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></svg> Pasang aplikasi</button></div>
     <div class="side-bottom"><span>Prepared by</span><strong>QC HSE Licensed</strong></div>
     <div class="account"><div class="avatar" id="userAvatar">AD</div><div class="account-meta"><strong id="userName">Administrator</strong><small id="userRole">Administrator</small></div><button class="btn light" id="logoutBtn">Keluar</button></div>
@@ -555,7 +576,7 @@ tbody tr:focus-within .name-link{color:#11234D}
 <option value="Personel dalam Pembinaan">Personel dalam Pembinaan</option>
 <option value="Personel Buffer">Personel Buffer</option></select>
           <select id="peopleReguFilter"><option value="all">Semua regu</option><option value="Regu 1">Regu 1</option><option value="Regu 2">Regu 2</option><option value="Regu 3">Regu 3</option><option value="Regu 4">Regu 4</option><option value="empty">Belum ditentukan</option></select>
-          <select id="peopleStatus"><option value="all">Semua status dokumen</option><option value="attention">Ada dokumen perlu perhatian</option><option value="safe">Semua dokumen Aktif</option><option value="missing">Ada tanggal belum diisi</option></select>
+          <select id="peopleStatus"><option value="all">Semua status dokumen</option><option value="attention">Ada dokumen perlu perhatian</option><option value="safe">Semua dokumen Aktiv</option><option value="missing">Ada tanggal belum diisi</option></select>
           <button type="button" class="btn light reset-filter-btn" data-reset-filters="people" aria-label="Reset pencarian dan filter Data Personel">↺ Reset</button></div>
         <article class="panel"><div class="panel-head"><h3>Daftar Personel</h3><span id="peopleCount">0 personel</span></div><div class="table-wrap"><table><thead><tr><th>Nama Personel</th><th>Lokasi Penempatan</th><th>Regu</th><th>Lisensi</th><th>Jabatan</th><th>NIP</th><th class="manager-only hidden">NIK</th><th>TMT Masuk</th><th>No. SKP</th><th>Akhir SKP</th><th>No. PAS</th><th>Akhir PAS</th><th>Catatan Personil</th><th class="manager-only">Aksi</th></tr></thead><tbody id="peopleRows"></tbody></table></div><div class="table-pager hidden" id="peoplePager"><span data-range aria-live="polite"></span><div class="pager-buttons"><button type="button" class="btn light tiny" data-table-page="people" data-step="-1">‹ Sebelumnya</button><span data-page-info></span><button type="button" class="btn light tiny" data-table-page="people" data-step="1">Berikutnya ›</button></div></div></article>
       </section>
@@ -664,6 +685,24 @@ tbody tr:focus-within .name-link{color:#11234D}
           <article class="panel"><div class="panel-head"><h3>Riwayat Rotasi</h3></div><p id="rotationHistoryMessage" class="audit-status" role="status"></p><div class="table-wrap"><table><thead><tr><th>NIP</th><th>Nama</th><th>Lama</th><th>Baru</th><th>TMT</th><th>Keterangan</th><th>Admin</th><th>Waktu WIB</th><th>Status</th><th>ID Batch</th></tr></thead><tbody id="rotationHistoryRows"></tbody></table></div><div class="audit-pager"><button type="button" id="rotationMore" class="btn light" disabled>Muat lebih banyak</button></div></article>
         </div>
       </section>
+      <section id="page-about-company" class="page">
+        <div class="page-heading"><div><h1>Profil Perusahaan</h1></div><div class="actions"><button type="button" class="btn light" data-about-refresh>Perbarui</button><button type="button" id="aboutCompanyEdit" class="btn primary superadmin-only hidden" disabled>Edit Profil</button></div></div>
+        <article class="panel about-panel"><div class="panel-head"><h3>IAS Support</h3></div><div id="aboutCompanyText" class="about-copy"></div>
+          <form id="aboutCompanyForm" class="about-edit hidden"><label>Profil Perusahaan<textarea id="aboutCompanyInput" rows="9" maxlength="12000" placeholder="Masukkan profil perusahaan"></textarea></label><div class="actions"><button type="button" class="btn light" id="aboutCompanyCancel">Batal</button><button type="submit" class="btn primary" id="aboutCompanySave" disabled>Simpan</button></div></form><p id="aboutCompanyStatus" class="audit-status" role="status"></p></article>
+      </section>
+      <section id="page-about-vision" class="page">
+        <div class="page-heading"><div><h1>Visi &amp; Misi</h1></div><div class="actions"><button type="button" class="btn light" data-about-refresh>Perbarui</button><button type="button" id="aboutVisionEdit" class="btn primary superadmin-only hidden" disabled>Edit Visi &amp; Misi</button></div></div>
+        <article class="panel about-panel"><div class="panel-head"><h3>Visi</h3></div><div id="aboutVisionText" class="about-copy"></div><div class="panel-head"><h3>Misi</h3></div><div id="aboutMissionText" class="about-copy"></div>
+          <form id="aboutVisionForm" class="about-edit hidden"><label>Visi<textarea id="aboutVisionInput" rows="5" maxlength="12000" placeholder="Masukkan visi"></textarea></label><label>Misi<textarea id="aboutMissionInput" rows="7" maxlength="12000" placeholder="Masukkan misi"></textarea></label><div class="actions"><button type="button" id="aboutVisionCancel" class="btn light">Batal</button><button type="submit" class="btn primary" id="aboutVisionSave" disabled>Simpan</button></div></form><p id="aboutVisionStatus" class="audit-status" role="status"></p></article>
+      </section>
+      <section id="page-about-structure" class="page">
+        <div class="page-heading"><div><h1>Struktur QC HSE Licensed</h1></div><button type="button" class="btn light" data-about-refresh>Perbarui</button></div>
+        <article class="panel org-panel"><div class="org-banner"><h2>STRUKTUR ORGANISASI</h2><p>QHSE LICENSED MANPOWER</p></div><p id="aboutStructureStatus" class="audit-status" role="status"></p><div id="aboutStructureBody" class="org-scroll"></div><p class="org-mobile-hint">Geser ke samping untuk melihat seluruh tim.</p></article>
+      </section>
+      <section id="page-about-system" class="page">
+        <div class="page-heading"><div><h1>Tentang Sistem</h1></div></div>
+        <article class="panel about-panel"><div class="about-system-brand"><span class="ias-logo-image" role="img" aria-label="IAS Support"></span><h2>DATABASE SCREENING SECURITY</h2><p>V 1.0.3</p></div><div class="about-copy"><p>Sistem internal untuk pengelolaan data personel, pemantauan dokumen SKP dan PAS Bandara, analitik personel, catatan personil, serta riwayat rotasi dan personel keluar.</p><strong>Prepared by QC HSE Licensed</strong></div></article>
+      </section>
       <section id="page-exit-history" class="page">
         <div class="page-heading"><div><h1>Riwayat Personel</h1><p>Riwayat personel keluar karena Resign dan BKK.</p></div><button id="exitRefresh" type="button" class="btn primary">↺ Perbarui</button></div>
         <div class="toolbar"><input id="exitSearch" type="search" placeholder="Cari nama atau NIK..." maxlength="160" aria-label="Cari nama atau NIK"><select id="exitFilter" aria-label="Jenis keluar"><option value="">Semua jenis</option><option value="Resign">Resign</option><option value="BKK">BKK</option></select></div>
@@ -677,13 +716,13 @@ tbody tr:focus-within .name-link{color:#11234D}
         <div class="page-heading"><div><h1>Activity Log</h1><p>Riwayat akses sesi dan transaksi API. Khusus Admin Utama · waktu WIB.</p></div><button id="auditRefresh" type="button" class="btn primary">↺ Perbarui</button></div>
         <form id="auditFilterForm" class="audit-toolbar">
           <label>Pencarian<input id="auditSearch" placeholder="Nama, email, NIP atau target" maxlength="160"></label>
-          <label>Aksi<select id="auditAction"><option value="">Semua aksi</option><option value="AKSES_SESI">Akses sesi</option><option value="TAMBAH_PERSONEL">Tambah personel</option><option value="IMPORT_PERSONEL">Import personel</option><option value="ROTASI_MASSAL">Rotasi massal</option><option value="EDIT_PERSONEL">Edit personel</option><option value="UPDATE_SKP">Update SKP</option><option value="UPDATE_PAS">Update PAS</option><option value="EDIT_FOTO">Edit foto</option><option value="HAPUS_PERSONEL">Personel keluar / hapus</option><option value="TAMBAH_AKUN">Tambah akun</option><option value="STATUS_AKUN">Status akun</option></select></label>
+          <label>Aksi<select id="auditAction"><option value="">Semua aksi</option><option value="AKSES_SESI">Akses sesi</option><option value="TAMBAH_PERSONEL">Tambah personel</option><option value="IMPORT_PERSONEL">Import personel</option><option value="ROTASI_MASSAL">Rotasi massal</option><option value="EDIT_TENTANG_KAMI">Edit Tentang Kami</option><option value="EDIT_PERSONEL">Edit personel</option><option value="UPDATE_SKP">Update SKP</option><option value="UPDATE_PAS">Update PAS</option><option value="EDIT_FOTO">Edit foto</option><option value="HAPUS_PERSONEL">Personel keluar / hapus</option><option value="TAMBAH_AKUN">Tambah akun</option><option value="STATUS_AKUN">Status akun</option></select></label>
           <label>Status<select id="auditStatus"><option value="">Semua status</option><option value="BERHASIL">Berhasil</option><option value="DIPROSES">Diproses</option><option value="GAGAL/PERIKSA">Gagal / periksa</option></select></label>
           <label>Dari tanggal<input id="auditFrom" type="date"></label><label>Sampai tanggal<input id="auditTo" type="date"></label>
           <button type="submit" class="btn light">Terapkan</button>
         </form>
-        <article class="panel"><div class="panel-head"><h3>Aktifitas terbaru</h3><span id="auditCount">Belum dimuat</span></div>
-          <div id="auditMessage" class="audit-status" role="status" aria-live="polite">Memuat Aktifitas...</div>
+        <article class="panel"><div class="panel-head"><h3>Aktivitas terbaru</h3><span id="auditCount">Belum dimuat</span></div>
+          <div id="auditMessage" class="audit-status" role="status" aria-live="polite">Memuat aktivitas...</div>
           <div class="table-wrap"><table><thead><tr><th>Waktu mulai (WIB)</th><th>Akun</th><th>Role</th><th>Aksi</th><th>Target</th><th>Keterangan</th><th>Status</th><th>Selesai (WIB)</th></tr></thead><tbody id="auditRows"></tbody></table></div>
           <div class="audit-pager"><span id="auditPageInfo">Halaman 1</span><div class="actions"><button id="auditPrev" type="button" class="btn light tiny" disabled>‹ Sebelumnya</button><button id="auditNext" type="button" class="btn light tiny" disabled>Berikutnya ›</button></div></div>
         </article>
@@ -1034,7 +1073,7 @@ const PLACEMENT_LOCATIONS=["Terminal 1", "Terminal 2", "Terminal 3 Domestik", "T
 const REGU_OPTIONS=["Regu 1","Regu 2","Regu 3","Regu 4"];
 const SKP_REMINDER_DAYS=120;
 const PAS_REMINDER_DAYS=30;
-// Sesi otomatis berakhir setelah 30 menit tanpa Aktifitas pengguna.
+// Sesi otomatis berakhir setelah 30 menit tanpa aktivitas pengguna.
 const IDLE_TIMEOUT_MS = 30 * 60 * 1000;
 const IDLE_LAST_ACTIVITY_KEY = "iasSupportLastActivityAt";
 const IDLE_SESSION_UID_KEY = "iasSupportSessionUid";
@@ -1076,7 +1115,7 @@ function resetAllTablePages(){Object.keys(tablePages).forEach(resetTablePage)}
 async function backendCall(action,payload={}){
   const session=sessionVersion;
   const started=performance.now();
-  const write=["bulkImportPerson","importRotation","savePerson","updateSkp","updatePas","updatePhoto","deletePerson","createAccount","toggleAccount"].includes(action);
+  const write=["saveAboutContent","bulkImportPerson","importRotation","savePerson","updateSkp","updatePas","updatePhoto","deletePerson","createAccount","toggleAccount"].includes(action);
   if(write){clearProfileCache();dataMutationVersion++;pendingMutations++}
   try{
     const result=await requestBackend(action,payload);
@@ -1337,7 +1376,7 @@ function applyPrivacyData(result){
   accounts=result.user.role==="admin_utama"&&Array.isArray(result.accounts)?result.accounts:[];
 }
 function clearPrivateUi(){
-  clearProfileCache();
+  clearAbout();clearProfileCache();
   $("appBuild").textContent="V 1.0.3";
   delete $("appBuild").dataset.backendVersion;
   rotationReset();closeNavGroups();bulkClose(true);closeExitModal(true);clearExitHistory();closeProfile();closeImageLightbox(true);closePersonModal(true);closeDocumentUpdate(true);
@@ -1366,6 +1405,8 @@ function setPage(page){
   if(["accounts","activity","exit-history","rotation"].includes(page)&&!isPrimaryAdmin())page="dashboard";
   if(activePage==="rotation"&&page!=="rotation"&&rotationBusy&&isPrimaryAdmin()){toast("Tunggu proses rotasi selesai.");return;}
   if(activePage==="rotation"&&page!=="rotation")rotationReset();
+  if(ABOUT_PAGES.includes(activePage)&&activePage===page&&aboutBusy)return;
+  if(ABOUT_PAGES.includes(activePage))clearAbout();
   if(activePage==="activity"&&page!=="activity")clearAuditView();
   if(activePage==="exit-history"&&page!=="exit-history")clearExitHistory();
   activePage=page;
@@ -1389,6 +1430,7 @@ function setPage(page){
   if(page==="activity"){resetAuditPage();loadAuditPage(null);}
   else if(page==="exit-history")loadExitHistory();
   else if(page==="rotation"){if(!$("rotationDate").value)rotationReset();else rotationRender();}
+  else if(ABOUT_PAGES.includes(page)){if(page!=="about-system")loadAbout(page);}
   else renderAll();
 }
 function canManageData(){return currentUser?.role==="admin_utama"||currentUser?.role==="admin_2"}
@@ -1397,7 +1439,7 @@ function roleLabel(role){return role==="admin_utama"?"Admin Utama":role==="admin
 function readSavedPage(){
   try{
     const page=sessionStorage.getItem(ACTIVE_PAGE_KEY)||"dashboard";
-    return ["dashboard","analytics","personel","skp","pas","kpi","accounts","activity","exit-history","rotation"].includes(page)?page:"dashboard";
+    return ["dashboard","analytics","personel","skp","pas","kpi","accounts","activity","exit-history","rotation",...ABOUT_PAGES].includes(page)?page:"dashboard";
   }catch(error){
     console.warn("Tidak dapat membaca menu terakhir:",error);
     return "dashboard";
@@ -1444,7 +1486,7 @@ function readIdleSession(){
       timestamp:Number(localStorage.getItem(IDLE_LAST_ACTIVITY_KEY)||0)
     };
   }catch(error){
-    console.warn("Tidak dapat membaca status Aktifitas sesi:",error);
+    console.warn("Tidak dapat membaca status aktivitas sesi:",error);
     return {uid:"",timestamp:0};
   }
 }
@@ -1454,7 +1496,7 @@ function saveIdleSession(){
     localStorage.setItem(IDLE_SESSION_UID_KEY,auth.currentUser.uid);
     localStorage.setItem(IDLE_LAST_ACTIVITY_KEY,String(lastActivityAt||Date.now()));
   }catch(error){
-    console.warn("Tidak dapat menyimpan status Aktifitas sesi:",error);
+    console.warn("Tidak dapat menyimpan status aktivitas sesi:",error);
   }
 }
 function clearIdleSessionStorage(){
@@ -1462,7 +1504,7 @@ function clearIdleSessionStorage(){
     localStorage.removeItem(IDLE_LAST_ACTIVITY_KEY);
     localStorage.removeItem(IDLE_SESSION_UID_KEY);
   }catch(error){
-    console.warn("Tidak dapat membersihkan status Aktifitas sesi:",error);
+    console.warn("Tidak dapat membersihkan status aktivitas sesi:",error);
   }
 }
 function stopIdleTimer(){
@@ -1499,7 +1541,7 @@ async function expireIdleSession(){
   idleLogoutInProgress=true;
   stopIdleTimer();
   clearIdleSessionStorage();
-  $("loginMessage").textContent="Sesi berakhir otomatis karena tidak ada Aktifitas selama 30 menit. Silakan masuk kembali.";
+  $("loginMessage").textContent="Sesi berakhir otomatis karena tidak ada aktivitas selama 30 menit. Silakan masuk kembali.";
   try{
     await signOut(auth);
   }catch(error){
@@ -1552,7 +1594,7 @@ async function refreshAppData({automatic=false}={}){
   document.querySelectorAll(".superadmin-only").forEach(x=>x.classList.toggle("hidden",!isPrimaryAdmin()));
   if(["accounts","activity","exit-history","rotation"].includes(activePage)&&!isPrimaryAdmin()){
     clearAuditView();setPage("dashboard");
-  }else renderAll();
+  }else {renderAll();if(previousRole!==currentUser.role&&ABOUT_PAGES.includes(activePage)&&activePage!=="about-system")loadAbout(activePage);}
   return result;
 }
 function showApp(){
@@ -1566,7 +1608,7 @@ function showApp(){
   document.querySelectorAll(".superadmin-only").forEach(x=>x.classList.toggle("hidden",!isPrimaryAdmin()));
   // Kembali ke menu terakhir yang dibuka sebelum browser di-refresh.
   setPage(readSavedPage());
-  // Pertahankan waktu Aktifitas sebelumnya jika halaman baru saja di-refresh.
+  // Pertahankan waktu aktivitas sebelumnya jika halaman baru saja di-refresh.
   startIdleTimer({preserveLastActivity:true});
 }
 function renderAccounts(){
@@ -1782,7 +1824,7 @@ function renderAnalytics(){
   const awards=rows.reduce((n,p)=>n+(p.awards||[]).length,0),violations=rows.reduce((n,p)=>n+(p.violations||[]).length,0);
   renderAnalyticsBars("analyticsKpi",[{label:"Penghargaan",count:awards,color:"blue"},{label:"Pelanggaran",count:violations,color:"danger"}],awards+violations);
 }
-const AUDIT_ACTION_LABELS={AKSES_SESI:"Akses sesi",TAMBAH_PERSONEL:"Tambah personel",IMPORT_PERSONEL:"Import personel",ROTASI_MASSAL:"Rotasi massal",EDIT_PERSONEL:"Edit personel",UPDATE_SKP:"Update SKP",UPDATE_PAS:"Update PAS",EDIT_FOTO:"Edit foto",HAPUS_PERSONEL:"Personel keluar / hapus",TAMBAH_AKUN:"Tambah akun",STATUS_AKUN:"Status akun"};
+const AUDIT_ACTION_LABELS={AKSES_SESI:"Akses sesi",TAMBAH_PERSONEL:"Tambah personel",IMPORT_PERSONEL:"Import personel",ROTASI_MASSAL:"Rotasi massal",EDIT_TENTANG_KAMI:"Edit Tentang Kami",EDIT_PERSONEL:"Edit personel",UPDATE_SKP:"Update SKP",UPDATE_PAS:"Update PAS",EDIT_FOTO:"Edit foto",HAPUS_PERSONEL:"Personel keluar / hapus",TAMBAH_AKUN:"Tambah akun",STATUS_AKUN:"Status akun"};
 let auditRequest=0,auditCursors=[null],auditPage=0,auditNextCursor=null,auditActiveFilters=null;
 function clearAuditView(){
   auditRequest++;auditCursors=[null];auditPage=0;auditNextCursor=null;auditActiveFilters=null;
@@ -1799,7 +1841,7 @@ async function loadAuditPage(cursor){
   if(filters.from&&filters.to&&filters.from>filters.to){$("auditMessage").textContent="Tanggal awal tidak boleh melebihi tanggal akhir.";return}
   const ticket=++auditRequest,session=sessionVersion;
   $("auditPrev").disabled=true;$("auditNext").disabled=true;$("auditRefresh").disabled=true;
-  $("auditMessage").textContent="Memuat Aktifitas...";$("auditRows").replaceChildren();
+  $("auditMessage").textContent="Memuat aktivitas...";$("auditRows").replaceChildren();
   try{
     const result=await backendCall("getActivityLog",{...filters,cursor});
     if(ticket!==auditRequest||session!==sessionVersion||!isPrimaryAdmin()||activePage!=="activity")return;
@@ -1808,8 +1850,8 @@ async function loadAuditPage(cursor){
     $("auditRows").innerHTML=entries.length?entries.map(r=>{
       const cls=r.status==="BERHASIL"?"safe":r.status==="DIPROSES"?"d30":"expired";
       return `<tr><td>${esc(r.time)}</td><td><strong>${esc(r.name)}</strong><br>${esc(r.email)}</td><td>${esc(roleLabel(r.role))}</td><td>${esc(AUDIT_ACTION_LABELS[r.action]||r.action)}</td><td>${esc(r.target||"—")}</td><td>${esc(r.detail||"—")}</td><td><span class="status ${cls}">${esc(r.status)}</span></td><td>${esc(r.finishedAt||"—")}</td></tr>`;
-    }).join(""):emptyRow(8,"Tidak ada Aktifitas yang sesuai pada bagian ini.");
-    $("auditCount").textContent=entries.length+" Aktifitas";
+    }).join(""):emptyRow(8,"Tidak ada aktivitas yang sesuai pada bagian ini.");
+    $("auditCount").textContent=entries.length+" aktivitas";
     $("auditMessage").textContent=entries.length?"":auditNextCursor!==null?"Tidak ditemukan di bagian ini. Lanjutkan ke halaman berikutnya untuk mencari lebih jauh.":"Belum ada log sesuai filter.";
     $("auditPageInfo").textContent="Halaman "+(auditPage+1);
     $("auditPrev").disabled=auditPage===0;$("auditNext").disabled=auditNextCursor===null;
@@ -1831,7 +1873,7 @@ function renderAll(){
   if(activePage==="dashboard")renderDashboard();
   else if(activePage==="accounts")renderAccounts();
   else if(activePage==="analytics")renderAnalytics();
-  else if(activePage==="activity"||activePage==="exit-history"||activePage==="rotation")return;
+  else if(activePage==="activity"||activePage==="exit-history"||activePage==="rotation"||ABOUT_PAGES.includes(activePage))return;
   else renderTable(activePage==="personel"?"people":activePage);
   console.info("[IAS render]",activePage,Math.round(performance.now()-started)+" ms");
 }
@@ -2544,6 +2586,84 @@ function openProfile(id){
   // Do not await the network before showing identity and all document facts.
   void loadProfilePhotos(id,requestVersion);
 }
+// V 1.0.3 — About content is fetched on demand, never persisted to browser storage.
+const ABOUT_PAGES=['about-company','about-structure','about-vision','about-system'];
+let aboutRequest=0,aboutBusy=false,aboutContent=null;
+function clearAbout(){
+ aboutRequest++;aboutBusy=false;aboutContent=null;
+ for(const id of ['aboutCompanyText','aboutVisionText','aboutMissionText','aboutStructureBody','aboutCompanyStatus','aboutVisionStatus','aboutStructureStatus'])$(id).replaceChildren();
+ for(const id of ['aboutCompanyInput','aboutVisionInput','aboutMissionInput']){$(id).value='';$(id).disabled=false;}
+ for(const id of ['aboutCompanyForm','aboutVisionForm'])$(id).classList.add('hidden');
+ for(const id of ['aboutCompanyEdit','aboutVisionEdit','aboutCompanySave','aboutVisionSave'])$(id).disabled=true;
+}
+function aboutPageSection(page){return {'about-company':'company','about-vision':'vision','about-structure':'structure'}[page]||''}
+function aboutStatus(section){return $('about'+({company:'Company',vision:'Vision',structure:'Structure'}[section])+'Status')}
+function aboutText(id,value){const el=$(id);el.textContent=value||'Belum diisi.';el.classList.toggle('about-blank',!value);}
+function renderAboutText(section,data){
+ if(section==='company'){aboutText('aboutCompanyText',data.first);$('aboutCompanyEdit').disabled=!isPrimaryAdmin();}
+ if(section==='vision'){aboutText('aboutVisionText',data.first);aboutText('aboutMissionText',data.second);$('aboutVisionEdit').disabled=!isPrimaryAdmin();}
+ aboutStatus(section).textContent=data.updatedAt?'Diperbarui: '+data.updatedAt:'';
+}
+function renderOrg(data){
+ const root=$('aboutStructureBody');root.replaceChildren();
+ if(data.width!==2000||data.height!==1414||!/^data:image\/webp;base64,[A-Za-z0-9+/=]+$/.test(data.image||'')||data.image.length>600000||!Array.isArray(data.members)||data.members.length!==8)throw new Error('Data bagan tidak sesuai.');
+ const chart=document.createElement('div');chart.className='org-chart';chart.style.setProperty('--org-photo-source','url("'+data.image+'")');
+ const card=m=>{
+  if(!Array.isArray(m.crop)||m.crop.length!==4||!m.crop.every(Number.isFinite))throw new Error('Koordinat foto tidak sesuai.');
+  const [x,y,w,h]=m.crop;if(x<0||y<0||w<=0||h<=0||x+w>data.width||y+h>data.height||w>=data.width||h>=data.height)throw new Error('Koordinat foto tidak sesuai.');
+  const box=document.createElement('article');box.className='org-card';
+  const photo=document.createElement('div');photo.className='org-photo';photo.setAttribute('role','img');photo.setAttribute('aria-label','Foto '+m.name);
+  photo.style.aspectRatio=w+'/'+h;photo.style.backgroundSize=(data.width/w*100)+'% '+(data.height/h*100)+'%';photo.style.backgroundPosition=(x/(data.width-w)*100)+'% '+(y/(data.height-h)*100)+'%';
+  const name=document.createElement('strong');name.textContent=m.name;const role=document.createElement('div');role.className='org-role';role.textContent=m.role;
+  box.append(photo,name,role);return box;
+ };
+ const row1=document.createElement('div');row1.className='org-tier org-top';row1.append(card(data.members[0]));
+ const row2=document.createElement('div');row2.className='org-tier org-middle';row2.append(card(data.members[1]));
+ const row3=document.createElement('div');row3.className='org-team';for(const m of data.members.slice(2)){const col=document.createElement('div');col.className='org-branch';col.append(card(m));row3.append(col);}
+ chart.append(row1,row2,row3);root.append(chart);
+}
+async function loadAbout(page){
+ const section=aboutPageSection(page);if(!section||!currentUser||!auth.currentUser)return;
+ const ticket=++aboutRequest,session=sessionVersion;
+ aboutContent=null;aboutBusy=true;aboutStatus(section).textContent='Memuat...';
+ const live=()=>ticket===aboutRequest&&session===sessionVersion&&activePage===page&&!!currentUser&&!!auth.currentUser;
+ try{
+  const data=await backendCall('getAboutContent',{section});
+  if(!live())return;if(!data||data.section!==section)throw new Error('Respons Tentang Kami tidak sesuai.');
+  aboutContent=data;
+  if(section==='structure'){renderOrg(data);aboutStatus(section).textContent='';}
+  else renderAboutText(section,data);
+ }catch(e){if(live())aboutStatus(section).textContent=(e.message||'Gagal memuat.')+' — klik Perbarui untuk mencoba kembali.';}
+ finally{if(live())aboutBusy=false;}
+}
+function editAbout(section){
+ if(!isPrimaryAdmin()||aboutBusy||aboutContent?.section!==section)return;
+ const company=section==='company';
+ $(company?'aboutCompanyInput':'aboutVisionInput').value=aboutContent.first||'';
+ if(!company)$('aboutMissionInput').value=aboutContent.second||'';
+ $(company?'aboutCompanyForm':'aboutVisionForm').classList.remove('hidden');
+ $(company?'aboutCompanySave':'aboutVisionSave').disabled=false;
+}
+async function saveAbout(section,e){
+ e.preventDefault();if(!isPrimaryAdmin()||aboutBusy||aboutContent?.section!==section)return;
+ const company=section==='company',page=activePage,ticket=++aboutRequest,session=sessionVersion;
+ const save=$(company?'aboutCompanySave':'aboutVisionSave'),first=$(company?'aboutCompanyInput':'aboutVisionInput'),second=$('aboutMissionInput');
+ aboutBusy=true;save.disabled=true;first.disabled=true;if(!company)second.disabled=true;
+ const live=()=>ticket===aboutRequest&&session===sessionVersion&&activePage===page&&isPrimaryAdmin();
+ try{
+  const result=await backendCall('saveAboutContent',{section,first:first.value,second:company?'':second.value,expectedRevision:aboutContent.revision});
+  if(!live())return;aboutContent=result;renderAboutText(section,result);$(company?'aboutCompanyForm':'aboutVisionForm').classList.add('hidden');toast('Informasi berhasil disimpan.');
+ }catch(err){if(live())aboutStatus(section).textContent=err.message||'Gagal menyimpan.';}
+ finally{if(live()){aboutBusy=false;save.disabled=false;first.disabled=false;if(!company)second.disabled=false;}}
+}
+$('aboutCompanyEdit').addEventListener('click',()=>editAbout('company'));
+$('aboutVisionEdit').addEventListener('click',()=>editAbout('vision'));
+$('aboutCompanyForm').addEventListener('submit',e=>saveAbout('company',e));
+$('aboutVisionForm').addEventListener('submit',e=>saveAbout('vision',e));
+$('aboutCompanyCancel').addEventListener('click',()=>{if(!aboutBusy)$('aboutCompanyForm').classList.add('hidden')});
+$('aboutVisionCancel').addEventListener('click',()=>{if(!aboutBusy)$('aboutVisionForm').classList.add('hidden')});
+document.querySelectorAll('[data-about-refresh]').forEach(b=>b.addEventListener('click',()=>{if(!aboutBusy){const page=activePage;clearAbout();loadAbout(page)}}));
+
 function exportBackup(){
   if(!isPrimaryAdmin()){toast("Ekspor database hanya untuk Admin Utama.");return}
   const data={exportedAt:new Date().toISOString(),people};
@@ -3306,11 +3426,11 @@ async function restoreAuthenticatedUser(firebaseUser){
   showAuthLoading("Memeriksa sesi login dan hak akses. Mohon tunggu sebentar.");
 
   // Refresh halaman tidak menghapus sesi. Namun, batas idle 30 menit tetap dihitung
-  // dari Aktifitas terakhir sebelum refresh, bukan dimulai ulang dari nol.
+  // dari aktivitas terakhir sebelum refresh, bukan dimulai ulang dari nol.
   const saved=readIdleSession();
   if(saved.uid===firebaseUser.uid && saved.timestamp>0 && Date.now()-saved.timestamp>=IDLE_TIMEOUT_MS){
     clearIdleSessionStorage();
-    $("loginMessage").textContent="Sesi berakhir otomatis karena tidak ada Aktifitas selama 30 menit. Silakan masuk kembali.";
+    $("loginMessage").textContent="Sesi berakhir otomatis karena tidak ada aktivitas selama 30 menit. Silakan masuk kembali.";
     try{await signOut(auth)}catch(error){console.error("Sign out expired session:",error);showLogin()}
     return;
   }
@@ -3343,7 +3463,7 @@ async function restoreAuthenticatedUser(firebaseUser){
 // Tunggu pengaturan persistensi sebelum memeriksa sesi Firebase yang tersimpan.
 await authPersistenceReady;
 onAuthStateChanged(auth,async firebaseUser=>{
-  sessionVersion++;clearProfileCache();closeProfile();closeImageLightbox(true);rotationReset();bulkClose(true);pendingMutations=0;focusRefreshPending=false;lastDataRequestAt=0;
+  sessionVersion++;clearAbout();clearProfileCache();closeProfile();closeImageLightbox(true);rotationReset();bulkClose(true);pendingMutations=0;focusRefreshPending=false;lastDataRequestAt=0;
   if(!firebaseUser){
     stopIdleTimer();
     clearIdleSessionStorage();
@@ -3367,7 +3487,7 @@ onAuthStateChanged(auth,async firebaseUser=>{
   await restoreAuthenticatedUser(firebaseUser);
 });
 
-// Aktifitas pada tab lain ikut memperbarui timer. Kembali setelah 30 menit idle akan logout.
+// Aktivitas pada tab lain ikut memperbarui timer. Kembali setelah 30 menit idle akan logout.
 window.addEventListener("storage",event=>{
   if(event.key===IDLE_LAST_ACTIVITY_KEY && currentUser && auth.currentUser){
     startIdleTimer({preserveLastActivity:true});
