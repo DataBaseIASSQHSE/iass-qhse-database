@@ -728,15 +728,14 @@ tbody tr:focus-within .name-link{color:#11234D}
           <label>Alamat email *<input id="personPersonalEmail" maxlength="160" type="text" inputmode="email" autocomplete="off" placeholder="nama@contoh.com" required><span class="form-hint">Email kontak, bukan pengaturan akun login.</span></label>
 
           <div class="section-label">Data Keluarga</div>
-          <label>Status perkawinan *
+          <div class="manual-date-field"><label>Status perkawinan *
             <select id="personMaritalStatus" required>
-              <option value="">Pilih status perkawinan</option><option value="0">0 — Belum tersedia</option>
-              <option value="Menikah">Menikah</option>
               <option value="Belum Menikah">Belum Menikah</option>
-              <option value="Cerai Hidup">Cerai Hidup</option>
-              <option value="Cerai Mati">Cerai Mati</option>
+              <option value="Menikah">Menikah</option>
+              <option value="Bercerai Hidup">Bercerai Hidup</option>
+              <option value="Bercerai Mati">Bercerai Mati</option>
             </select>
-          </label>
+          </label><label class="manual-zero-option"><input type="checkbox" id="personMaritalStatusZero"> 0 — Belum tersedia</label></div>
           <label>Nomor KK *<input id="personFamilyCardNo" maxlength="16" inputmode="numeric" pattern="0|[0-9]{16}" placeholder="16 digit jika tersedia" required></label>
           <label>Nama ibu kandung *<input id="personMotherName" maxlength="120" required></label>
           <label>Nama ayah kandung *<input id="personFatherName" maxlength="120" required></label>
@@ -1266,7 +1265,7 @@ function viewerSafeRecord(p){
 }
 function applyPrivacyData(result){
   if(!result?.user)throw new Error("Server belum mengembalikan data akun.");
-  if(result.personnelSchemaVersion!==183||result.partialBulkImportVersion!==1||result.exitHistoryVersion!==1||result.manualRequiredVersion!==1||result.genderOptionsVersion!==1)throw new Error("Backend V1.8.5 belum aktif. Hubungi Admin Utama untuk migrasi dan deploy Code.gs.");
+  if(result.personnelSchemaVersion!==183||result.partialBulkImportVersion!==1||result.exitHistoryVersion!==1||result.manualRequiredVersion!==1||result.genderOptionsVersion!==1||result.bulkNormalizationVersion!==1)throw new Error("Backend V1.8.6 belum aktif. Hubungi Admin Utama untuk migrasi dan deploy Code.gs.");
   const viewer=result.user.role==="pengguna";
   if(viewer&&result.privacyVersion!==2)throw new Error("Versi keamanan backend belum diperbarui. Hubungi Admin Utama.");
   const records=Array.isArray(result.people)?result.people:[];
@@ -1788,8 +1787,13 @@ function setDateZero(id){
   $(id).disabled=missing;$(id).required=!missing;
 }
 function personDateValue(id){return $(id+"Zero").checked?"0":$(id).value;}
+function setMaritalZero(){
+  const missing=$("personMaritalStatusZero").checked;
+  $("personMaritalStatus").disabled=missing;$("personMaritalStatus").required=!missing;
+}
 function resetPersonZero(){
-  $("personGender").selectedIndex=-1;
+  $("personGender").selectedIndex=-1;$("personMaritalStatus").selectedIndex=-1;
+  $("personMaritalStatusZero").checked=false;setMaritalZero();
   PERSON_DATE_IDS.forEach(id=>{$(id+"Zero").checked=false;setDateZero(id);});
   PERSON_PHOTO_INPUTS.forEach(id=>{$(id+"Zero").checked=false;$(id+"Zero").disabled=false;});
 }
@@ -1802,9 +1806,10 @@ function setPhotoStatus(type,has){
 function fillEmptyPersonZero(){
   const form=$("personForm");
   for(const el of form.querySelectorAll("input[required],select[required],textarea[required]")){
-    if(["personName","personNip","personGender"].includes(el.id)||el.type==="date"||el.disabled)continue;
+    if(["personName","personNip","personGender","personMaritalStatus"].includes(el.id)||el.type==="date"||el.disabled)continue;
     if(!el.value.trim())el.value="0";
   }
+  if(!$("personMaritalStatus").value){$("personMaritalStatusZero").checked=true;setMaritalZero();}
   PERSON_DATE_IDS.forEach(id=>{if(!$(id).value){$(id+"Zero").checked=true;setDateZero(id);}});
   PERSON_PHOTO_INPUTS.forEach(id=>{
     if(!$(id+"ZeroWrap").classList.contains("hidden")&&!selectedPhoto(id))$(id+"Zero").checked=true;
@@ -1859,7 +1864,7 @@ async function savePerson(event){
     location:$("personLocation").value,regu:$("personRegu").value,license:$("personLicense").value,position:$("personPosition").value,
     address:$("personAddress").value.trim(),religion:$("personReligion").value.trim(),
     birthDate:personDateValue("personBirthDate"),phone:$("personPhone").value.trim(),
-    maritalStatus:normalizeMaritalStatus($("personMaritalStatus").value),education:$("personEducation").value.trim(),
+    maritalStatus:$("personMaritalStatusZero").checked?"0":normalizeMaritalStatus($("personMaritalStatus").value),education:$("personEducation").value.trim(),
     ...Object.fromEntries(EXTRA_PERSON_FIELDS.map(f=>[f[0],$(extraPersonInputId(f[0])).value.trim()])),
     skpNo:$("personSkpNo").value.trim(),skpIssued:personDateValue("personSkpIssued"),skpExpiry:personDateValue("personSkpExpiry"),
     pasNo:$("personPasNo").value.trim(),pasExpiry:personDateValue("personPasExpiry"),
@@ -2431,11 +2436,11 @@ async function handleGoogleLogin(){
 // V1.7 — XLSX import. File parsing and compression are local; no external parsing service.
 const EXTRA_PERSON_FIELDS=[["birthPlace","TEMPAT_LAHIR","Tempat lahir",120],["motherName","NAMA_IBU_KANDUNG","Nama ibu kandung",120],["fatherName","NAMA_AYAH_KANDUNG","Nama ayah kandung",120],["familyCardNo","NO_KK","Nomor KK",16],["schoolName","NAMA_SEKOLAH_AKHIR","Nama sekolah terakhir",160],["major","JURUSAN","Jurusan",120],["graduationYear","TAHUN_LULUS","Tahun lulus",4],["trainingInstitution","LEMBAGA_DIKLAT","Lembaga diklat",160],["bpjsNo","NO_BPJS","Nomor BPJS",40],["jmoNo","NO_JMO","Nomor JMO",40],["npwpNo","NO_NPWP","Nomor NPWP",40],["personalEmail","ALAMAT_EMAIL","Alamat email",160],["gender","JENIS_KELAMIN","Jenis kelamin",20]];
 const GENDER_OPTIONS=["Pria","Wanita"];
-const MARITAL_OPTIONS=["Menikah","Belum Menikah","Cerai Hidup","Cerai Mati"];
+const MARITAL_OPTIONS=["Belum Menikah","Menikah","Bercerai Hidup","Bercerai Mati"];
 function extraPersonInputId(key){return "person"+key[0].toUpperCase()+key.slice(1)}
 function normalizeMaritalStatus(value){
   const raw=String(value??"").trim(),key=raw.toLowerCase().replace(/\s+/g," ");
-  const map={"kawin":"Menikah","menikah":"Menikah","belum kawin":"Belum Menikah","belum menikah":"Belum Menikah","cerai hidup":"Cerai Hidup","ceria hidup":"Cerai Hidup","cerai mati":"Cerai Mati"};
+  const map={"kawin":"Menikah","menikah":"Menikah","belum kawin":"Belum Menikah","belum menikah":"Belum Menikah","cerai hidup":"Bercerai Hidup","ceria hidup":"Bercerai Hidup","bercerai hidup":"Bercerai Hidup","cerai mati":"Bercerai Mati","bercerai mati":"Bercerai Mati"};
   return Object.prototype.hasOwnProperty.call(map,key)?map[key]:raw;
 }
 function normalizeGender(value){
@@ -2463,6 +2468,50 @@ function bulkMissingValue(key,value){
  if(v==="0"||v==="-"||v==="")return "";
  if(["nip","nik","familyCardNo","phone","bpjsNo","jmoNo","npwpNo","skpNo","pasNo"].includes(key)&&/^0+$/.test(v))return "";
  return v;
+}
+function normalizeBulkValue(key,value){
+  const v=String(value==null?'':value).trim();
+  if(!v)return '';
+  if(key==='maritalStatus')return normalizeMaritalStatus(v);
+  if(key==='gender')return normalizeGender(v);
+  if(['name','motherName','fatherName','birthPlace','address','schoolName','major','trainingInstitution'].includes(key))return v.replace(/[ \t]+/g,' ').toUpperCase();
+  if(key==='personalEmail'){
+    const at=v.lastIndexOf('@');return at<0?v:v.slice(0,at+1)+v.slice(at+1).toLowerCase();
+  }
+  const canonical={
+    location:['Terminal 1','Terminal 2','Terminal 3 Domestik','Terminal 3 Internasional','Perimeter','Cargo','Personel dalam Pembinaan','Personel Buffer'],
+    regu:['Regu 1','Regu 2','Regu 3','Regu 4'],
+    license:['Basic Avsec','Junior Avsec','Senior Avsec'],
+    position:['Anggota Avsec','Komandan Regu'],
+    religion:['Islam','Kristen Protestan','Katolik','Hindu','Buddha','Konghucu','Kepercayaan terhadap Tuhan YME','Lainnya'],
+    education:['SD','SMP','SMA','SMK','SMA/SMK','D1','D2','D3','D4','S1','D4/S1','S2','S3','Lainnya']
+  };
+  const k=v.toLowerCase().replace(/\s+/g,' ');
+  const options=canonical[key];
+  if(options){const exact=options.find(x=>x.toLowerCase()===k);if(exact)return exact;}
+  if(key==='regu'){const m=k.match(/^(?:regu[ -]*)?0?([1-4])$/);if(m)return 'Regu '+m[1];}
+  if(key==='location'){
+    const compact=k.replace(/\s+/g,'');
+    const aliases={'t1':'Terminal 1','terminal1':'Terminal 1','t2':'Terminal 2','terminal2':'Terminal 2',
+      't3domestik':'Terminal 3 Domestik','terminal3domestik':'Terminal 3 Domestik','t3domestic':'Terminal 3 Domestik','terminal3domestic':'Terminal 3 Domestik',
+      't3internasional':'Terminal 3 Internasional','terminal3internasional':'Terminal 3 Internasional','t3international':'Terminal 3 Internasional','terminal3international':'Terminal 3 Internasional','kargo':'Cargo'};
+    if(Object.prototype.hasOwnProperty.call(aliases,compact))return aliases[compact];
+  }
+  if(key==='license'){const m=k.match(/^(basic|junior|senior)(?:[ -]*avsec)?$/);if(m)return m[1][0].toUpperCase()+m[1].slice(1)+' Avsec';}
+  if(key==='position'){
+    if(['anggota','anggota avsec','anggota keamanan penerbangan'].includes(k))return 'Anggota Avsec';
+    if(['danru','komandan regu'].includes(k))return 'Komandan Regu';
+  }
+  if(key==='religion'){
+    const aliases={'katholik':'Katolik','budha':'Buddha','khonghucu':'Konghucu','kristen protestan':'Kristen Protestan'};
+    if(Object.prototype.hasOwnProperty.call(aliases,k))return aliases[k];
+  }
+  if(key==='education'){
+    const token=k.replace(/[ -]+/g,'').toUpperCase();
+    if(options.includes(token))return token;
+    return v.toUpperCase();
+  }
+  return v;
 }
 const BULK_DATE_KEYS=new Set(["tmt","birthDate","skpIssued","skpExpiry","pasExpiry"]);
 const BULK_TEXT_IDS=new Set(["nip","nik","phone","skpNo","pasNo","familyCardNo","bpjsNo","jmoNo","npwpNo"]);
@@ -2601,8 +2650,8 @@ async function bxRead(file){
    if(c.formula||c.error)errors.push(label+": rumus/tipe sel tidak diizinkan");
    if(value&&BULK_TEXT_IDS.has(key)&&c.numeric)errors.push(label+": gunakan format Teks, isi ulang dari sumber asli");
    if(BULK_DATE_KEYS.has(key)&&value){value=bxDate(value,c.numeric,date1904);if(!value)errors.push(label+": tanggal tidak valid")}
-   if(key==="maritalStatus")value=normalizeMaritalStatus(value);
-   if(key==="gender")value=normalizeGender(value);
+   if(value.length>max||/^=/.test(value)||/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/.test(value))errors.push(label+": nilai asli tidak valid");
+   value=normalizeBulkValue(key,value);
    if(!value&&BULK_REQUIRED_KEYS.has(key))errors.push(label+": wajib diisi");
    else if(value.length>max||/^=/.test(value)||/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/.test(value))errors.push(label+": nilai tidak valid");
    record[key]=value;
@@ -2676,7 +2725,7 @@ async function bulkReadExcel(){
  const ticket=++bulkGeneration,file=$("bulkExcel").files[0];bulkRows=[];bulkHalted=false;
  $("bulkNotice").textContent=file?"Membaca Excel di perangkat...":"";bulkRender();
  if(!file)return;
- try{const rows=await bxRead(file);if(ticket!==bulkGeneration||!isPrimaryAdmin())return;bulkRows=rows;bulkRecheck();$("bulkNotice").textContent="Cek preview. Hanya baris siap yang akan diimport."}
+ try{const rows=await bxRead(file);if(ticket!==bulkGeneration||!isPrimaryAdmin())return;bulkRows=rows;bulkRecheck();$("bulkNotice").textContent="Kapitalisasi dan pilihan kategori telah disesuaikan. Cek preview; hanya baris siap yang akan diimport."}
  catch(error){if(ticket!==bulkGeneration||!isPrimaryAdmin())return;$("bulkNotice").textContent=error.message||"Excel gagal dibaca."}
  finally{if(ticket===bulkGeneration&&isPrimaryAdmin())bulkRender()}
 }
@@ -2809,6 +2858,7 @@ $("exitFilter").addEventListener("change",()=>{exitHistoryPage=1;renderExitHisto
 $("exitPrev").addEventListener("click",()=>{exitHistoryPage--;renderExitHistory()});
 $("exitNext").addEventListener("click",()=>{exitHistoryPage++;renderExitHistory()});
 $("fillPersonZero").addEventListener("click",fillEmptyPersonZero);
+$("personMaritalStatusZero").addEventListener("change",setMaritalZero);
 PERSON_DATE_IDS.forEach(id=>$(id+"Zero").addEventListener("change",()=>setDateZero(id)));
 PERSON_PHOTO_INPUTS.forEach(id=>$(id+"Zero").addEventListener("change",()=>{if($(id+"Zero").checked&&selectedPhoto(id)){$(id+"Zero").checked=false;toast("Batalkan pilihan foto terlebih dahulu jika ingin menggunakan 0.");}}));
 $("addPersonBtn").addEventListener("click",openAdd);$("personForm").addEventListener("submit",savePerson);
