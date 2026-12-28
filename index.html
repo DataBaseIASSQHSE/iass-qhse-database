@@ -654,15 +654,15 @@ tbody tr:focus-within .name-link{color:#11234D}
   <div class="modal bulk-modal">
     <div class="modal-head"><h3 id="bulkTitle">Import Massal Personel</h3><button class="btn light" type="button" id="bulkClose" aria-label="Tutup import">Tutup</button></div>
     <div class="modal-body">
-      <p class="bulk-note">Tambahkan personel baru beserta FOTO, SKP dan PAS. Data lama tidak akan ditimpa. Maksimal 500 personel per file.</p>
+      <p class="bulk-note">Nama dan NIP wajib. Data lain dan foto boleh dilengkapi nanti. Data lama tidak akan ditimpa. Maksimal 500 personel per file.</p>
       <button class="btn light" id="bulkTemplateModal" type="button">↓ Unduh Template Excel (.xlsx)</button>
       <div class="bulk-upload-grid">
-        <label class="bulk-upload-box"><b>1. Pilih Excel</b><input type="file" id="bulkExcel" accept=".xlsx"><small>Gunakan template. NIP, NIK, nomor HP, KK, BPJS, JMO, NPWP, SKP dan PAS gunakan format Teks. Kolom tambahan boleh kosong. Tanggal YYYY-MM-DD atau DD/MM/YYYY. Gunakan pilihan kategori sesuai kolom.</small></label>
-        <label class="bulk-upload-box"><b>2. Pilih semua foto sekaligus</b><input type="file" id="bulkPhotos" multiple accept="image/*,.jpg,.jpeg,.png,.webp,.heic,.heif"><small>Gunakan NIP (bukan NIK): <b>00125_FOTO.jpg</b>, <b>00125_SKP.jpg</b>, <b>00125_PAS.jpg</b>. Foto otomatis dikompres di bawah 1 MB.</small><small id="bulkPhotoInfo"></small></label>
+        <label class="bulk-upload-box"><b>1. Pilih Excel</b><input type="file" id="bulkExcel" accept=".xlsx"><small>Gunakan template. NIP, NIK, nomor HP, KK, BPJS, JMO, NPWP, SKP dan PAS gunakan format Teks. Selain nama dan NIP, sel boleh kosong atau berisi 0 / -. Nilai tersebut disimpan sebagai kosong. Tanggal YYYY-MM-DD atau DD/MM/YYYY. Gunakan pilihan kategori sesuai kolom.</small></label>
+        <label class="bulk-upload-box"><b>2. Pilih foto yang tersedia (opsional)</b><input type="file" id="bulkPhotos" multiple accept="image/*,.jpg,.jpeg,.png,.webp,.heic,.heif"><small>Gunakan NIP (bukan NIK): <b>00125_FOTO.jpg</b>, <b>00125_SKP.jpg</b>, <b>00125_PAS.jpg</b>. Foto otomatis dikompres di bawah 1 MB.</small><small id="bulkPhotoInfo"></small></label>
       </div>
       <div id="bulkSummary" class="bulk-summary" aria-live="polite"></div>
       <div class="table-wrap"><table><thead><tr><th>Baris</th><th>Nama / NIP</th><th>Foto</th><th>Validasi</th></tr></thead><tbody id="bulkTableBody"></tbody></table></div>
-      <p class="bulk-note">Baris tidak valid dilewati. Perbaiki Excel atau pilih ulang foto sebelum import. Jangan tutup tab selama menyimpan.</p>
+      <p class="bulk-note">Baris dengan format salah atau NIP/NIK ganda dilewati. Data belum lengkap tetap dapat diimport. Jangan tutup tab selama menyimpan.</p>
       <progress id="bulkProgress" max="1" value="0" aria-label="Progres import"></progress>
       <p id="bulkNotice" role="status"></p>
       <div class="modal-actions"><button class="btn light hidden" type="button" id="bulkStop">Berhenti setelah proses aktif</button><button class="btn primary" type="button" id="bulkStart" disabled>Import anggota siap</button></div>
@@ -680,23 +680,23 @@ tbody tr:focus-within .name-link{color:#11234D}
           <div class="section-label">Identitas Personel</div>
           <label>Nama lengkap *<input id="personName" required maxlength="120" placeholder="Nama sesuai identitas"></label>
           <label>NIP *<input id="personNip" required maxlength="30" placeholder="Nomor Induk Pegawai"></label>
-          <label>NIK *<input id="personNik" required maxlength="16" inputmode="numeric" pattern="[0-9]{16}" placeholder="16 digit NIK"><span class="form-hint">NIP dan NIK ditampilkan sesuai data yang tersimpan.</span></label>
+          <label>NIK *<input id="personNik" required data-original-required="true" maxlength="16" inputmode="numeric" pattern="[0-9]{16}" placeholder="16 digit NIK"><span class="form-hint">NIP dan NIK ditampilkan sesuai data yang tersimpan.</span></label>
           <label>Tempat lahir<input id="personBirthPlace" maxlength="120"></label>
-          <label>Tanggal lahir *<input id="personBirthDate" type="date" required></label>
-          <label>Agama *<input id="personReligion" required list="religionOptions" maxlength="60" placeholder="Pilih atau ketik agama">
+          <label>Tanggal lahir *<input id="personBirthDate" type="date" required data-original-required="true"></label>
+          <label>Agama *<input id="personReligion" required data-original-required="true" list="religionOptions" maxlength="60" placeholder="Pilih atau ketik agama">
             <datalist id="religionOptions">
               <option value="Islam"><option value="Kristen Protestan"><option value="Katolik">
               <option value="Hindu"><option value="Buddha"><option value="Konghucu">
               <option value="Kepercayaan terhadap Tuhan YME"><option value="Lainnya">
             </datalist>
           </label>
-          <label class="full">Alamat lengkap *<textarea id="personAddress" required maxlength="500" placeholder="Alamat domisili sesuai data personel"></textarea></label>
-          <label>Nomor HP *<input id="personPhone" type="tel" required inputmode="tel" pattern="[0-9+() .-]{8,20}" maxlength="20" placeholder="08xxxxxxxxxx"></label>
+          <label class="full">Alamat lengkap *<textarea id="personAddress" required data-original-required="true" maxlength="500" placeholder="Alamat domisili sesuai data personel"></textarea></label>
+          <label>Nomor HP *<input id="personPhone" type="tel" required data-original-required="true" inputmode="tel" pattern="[0-9+() .-]{8,20}" maxlength="20" placeholder="08xxxxxxxxxx"></label>
           <label>Alamat email<input id="personPersonalEmail" maxlength="160" type="email" autocomplete="off" placeholder="nama@contoh.com"><span class="form-hint">Email kontak, bukan pengaturan akun login.</span></label>
 
           <div class="section-label">Data Keluarga</div>
           <label>Status perkawinan *
-            <select id="personMaritalStatus" required>
+            <select id="personMaritalStatus" required data-original-required="true">
               <option value="">Pilih status perkawinan</option>
               <option value="Menikah">Menikah</option>
               <option value="Belum Menikah">Belum Menikah</option>
@@ -709,7 +709,7 @@ tbody tr:focus-within .name-link{color:#11234D}
           <label>Nama ayah kandung<input id="personFatherName" maxlength="120"></label>
 
           <div class="section-label">Pendidikan dan Diklat</div>
-          <label>Pendidikan terakhir *<input id="personEducation" required list="educationOptions" maxlength="80" placeholder="Contoh: SMA/SMK, D3, S1">
+          <label>Pendidikan terakhir *<input id="personEducation" required data-original-required="true" list="educationOptions" maxlength="80" placeholder="Contoh: SMA/SMK, D3, S1">
             <datalist id="educationOptions">
               <option value="SD"><option value="SMP"><option value="SMA/SMK">
               <option value="D1"><option value="D2"><option value="D3">
@@ -725,11 +725,11 @@ tbody tr:focus-within .name-link{color:#11234D}
           <label>Nomor BPJS<input id="personBpjsNo" maxlength="40" inputmode="text"></label>
           <label>Nomor JMO<input id="personJmoNo" maxlength="40" inputmode="text"></label>
           <label>Nomor NPWP<input id="personNpwpNo" maxlength="40" inputmode="text"></label>
-          <label>TMT masuk *<input id="personTmt" type="date" required></label>
+          <label>TMT masuk *<input id="personTmt" type="date" required data-original-required="true"></label>
 
           <div class="section-label">Penempatan Personel</div>
           <label>Lokasi / Kategori Penempatan *
-            <select id="personLocation" required>
+            <select id="personLocation" required data-original-required="true">
               <option value="">Pilih lokasi penempatan</option>
               <option value="Terminal 1">Terminal 1</option>
 <option value="Terminal 2">Terminal 2</option>
@@ -742,7 +742,7 @@ tbody tr:focus-within .name-link{color:#11234D}
             </select>
           </label>
           <label>Regu *
-            <select id="personRegu" required>
+            <select id="personRegu" required data-original-required="true">
               <option value="">Pilih regu</option>
               <option value="Regu 1">Regu 1</option>
               <option value="Regu 2">Regu 2</option>
@@ -753,7 +753,7 @@ tbody tr:focus-within .name-link{color:#11234D}
 
           <div class="section-label">Kategori Lisensi & Jabatan</div>
           <label>Lisensi *
-            <select id="personLicense" required>
+            <select id="personLicense" required data-original-required="true">
               <option value="">Pilih kategori lisensi</option>
               <option value="Basic Avsec">Basic Avsec</option>
               <option value="Junior Avsec">Junior Avsec</option>
@@ -761,7 +761,7 @@ tbody tr:focus-within .name-link{color:#11234D}
             </select>
           </label>
           <label>Jabatan *
-            <select id="personPosition" required>
+            <select id="personPosition" required data-original-required="true">
               <option value="">Pilih kategori jabatan</option>
               <option value="Anggota Avsec">Anggota Avsec</option>
               <option value="Komandan Regu">Komandan Regu</option>
@@ -777,9 +777,9 @@ tbody tr:focus-within .name-link{color:#11234D}
           </div>
 
           <div class="section-label">Dokumen SKP</div>
-          <label>Nomor SKP *<input id="personSkpNo" required maxlength="80" placeholder="Nomor SKP"></label>
-          <label>Tanggal terbit SKP *<input id="personSkpIssued" type="date" required></label>
-          <label>Tanggal akhir SKP *<input id="personSkpExpiry" type="date" required></label>
+          <label>Nomor SKP *<input id="personSkpNo" required data-original-required="true" maxlength="80" placeholder="Nomor SKP"></label>
+          <label>Tanggal terbit SKP *<input id="personSkpIssued" type="date" required data-original-required="true"></label>
+          <label>Tanggal akhir SKP *<input id="personSkpExpiry" type="date" required data-original-required="true"></label>
           <div class="photo-field">
             <label for="personSkpFile">Upload foto / scan SKP *</label>
             <input id="personSkpFile" type="file" accept="image/*" aria-describedby="skpPhotoStatus">
@@ -789,8 +789,8 @@ tbody tr:focus-within .name-link{color:#11234D}
           </div>
 
           <div class="section-label">Dokumen PAS Bandara</div>
-          <label>Nomor PAS Bandara *<input id="personPasNo" required maxlength="80" placeholder="Nomor PAS Bandara"></label>
-          <label>Masa berlaku PAS Bandara *<input id="personPasExpiry" type="date" required></label>
+          <label>Nomor PAS Bandara *<input id="personPasNo" required data-original-required="true" maxlength="80" placeholder="Nomor PAS Bandara"></label>
+          <label>Masa berlaku PAS Bandara *<input id="personPasExpiry" type="date" required data-original-required="true"></label>
           <div class="photo-field">
             <label for="personPasFile">Upload foto / scan PAS *</label>
             <input id="personPasFile" type="file" accept="image/*" aria-describedby="pasPhotoStatus">
@@ -805,7 +805,7 @@ tbody tr:focus-within .name-link{color:#11234D}
             <label class="full">Pelanggaran<textarea id="personViolations" placeholder="Satu catatan per baris"></textarea></label>
           </div>
         </div>
-        <p class="hint">Data bertanda * wajib diisi. Kolom tambahan tanpa * bersifat opsional dan dapat dilengkapi kemudian. Ketiga foto wajib tersedia; saat edit, foto lama tetap digunakan jika tidak diganti. Catatan penghargaan dan pelanggaran bersifat opsional. Gunakan Putar / potong pada foto yang dipilih jika perlu. Foto dikompres otomatis hingga maksimal 950 KB per file.</p>
+        <p id="personRequirementHint" class="hint">Data bertanda * wajib diisi. Kolom tambahan tanpa * bersifat opsional dan dapat dilengkapi kemudian. Ketiga foto wajib tersedia; saat edit, foto lama tetap digunakan jika tidak diganti. Catatan penghargaan dan pelanggaran bersifat opsional. Gunakan Putar / potong pada foto yang dipilih jika perlu. Foto dikompres otomatis hingga maksimal 950 KB per file.</p>
         <div class="modal-actions"><button class="btn light" id="cancelModalBtn" type="button">Batal</button><button class="btn primary" type="submit">Simpan Data</button></div>
       </form>
     </div>
@@ -1229,7 +1229,7 @@ function viewerSafeRecord(p){
 }
 function applyPrivacyData(result){
   if(!result?.user)throw new Error("Server belum mengembalikan data akun.");
-  if(result.personnelSchemaVersion!==18)throw new Error("Backend V1.8 belum aktif. Hubungi Admin Utama untuk memperbarui Code.gs dan migrasi database.");
+  if(result.personnelSchemaVersion!==18||result.partialBulkImportVersion!==1)throw new Error("Backend V1.8.1 belum aktif. Hubungi Admin Utama untuk memperbarui dan deploy Code.gs.");
   const viewer=result.user.role==="pengguna";
   if(viewer&&result.privacyVersion!==2)throw new Error("Versi keamanan backend belum diperbarui. Hubungi Admin Utama.");
   const records=Array.isArray(result.people)?result.people:[];
@@ -1743,13 +1743,18 @@ function runSearchNow(id, renderFn) {
   renderFn();
 }
 function setFormValue(id,value){$(id).value=value||""}
-function setPhotoStatus(type,has){
+function setPhotoStatus(type,has,partial=false){
   const id=type==="person"?"personPhotoFile":type==="skp"?"personSkpFile":"personPasFile";
   const label=type==="person"?"personel":type.toUpperCase();
-  setPhotoBase(id,has?`Foto ${label} sudah tersimpan. Pilih file baru untuk mengganti.`:`Belum ada foto ${label}. Foto wajib diunggah.`);
+  setPhotoBase(id,has?`Foto ${label} sudah tersimpan. Pilih file baru untuk mengganti.`:`Belum ada foto ${label}. ${partial?"Dapat dilengkapi nanti.":"Foto wajib diunggah."}`);
+}
+function setPartialPersonForm(partial){
+ const form=$("personForm");
+ for(const el of form.querySelectorAll("[data-original-required]"))el.required=!partial;
+ $("personRequirementHint").textContent=partial?"Nama dan NIP wajib diisi. Data lainnya yang belum lengkap bisa diisi bertahap. Foto lama tetap digunakan.":"Data bertanda * wajib diisi. Kolom tambahan tanpa * bersifat opsional. Ketiga foto wajib tersedia; foto lama tetap digunakan jika tidak diganti.";
 }
 function openAdd(){
-  $("personForm").reset();$("personId").value="";
+  $("personForm").reset();$("personId").value="";setPartialPersonForm(false);
   $("personKpiFields").classList.toggle("hidden",!isPrimaryAdmin());
   ["person","skp","pas"].forEach(t=>setPhotoStatus(t,false));
   $("modalTitle").textContent="Tambah Personel";$("personModal").classList.remove("hidden");
@@ -1758,6 +1763,7 @@ function openEdit(id){
   if(!canManageData())return;
   const p=people.find(x=>x.id===id);if(!p)return;
   $("personId").value=p.id;
+  const partial=!isCompletePerson(p);setPartialPersonForm(partial);
   setFormValue("personName",p.name);setFormValue("personNip",p.nip);setFormValue("personNik",p.nik);setFormValue("personTmt",p.tmt);
   setFormValue("personLocation",p.location);setFormValue("personRegu",p.regu);
   setFormValue("personLicense",p.license);setFormValue("personPosition",p.position);
@@ -1772,7 +1778,7 @@ function openEdit(id){
   setFormValue("personAwards",canEditKpi?(p.awards||[]).join("\n"):"");
   setFormValue("personViolations",canEditKpi?(p.violations||[]).join("\n"):"");
   $("personPhotoFile").value="";$("personSkpFile").value="";$("personPasFile").value="";
-  setPhotoStatus("person",p.personPhoto);setPhotoStatus("skp",p.skpPhoto);setPhotoStatus("pas",p.pasPhoto);
+  setPhotoStatus("person",p.personPhoto,partial);setPhotoStatus("skp",p.skpPhoto,partial);setPhotoStatus("pas",p.pasPhoto,partial);
   $("modalTitle").textContent="Edit Data Personel";$("personModal").classList.remove("hidden");
 }
 function closePersonModal(force=false){
@@ -1792,6 +1798,7 @@ async function savePerson(event){
   const submitSession=sessionVersion;
   const id=$("personId").value||"";
   const old=people.find(p=>p.id===id)||{};
+  const partial=!!id&&!isCompletePerson(old);
   const record={
     id,name:$("personName").value.trim(),nip:$("personNip").value.trim(),nik:$("personNik").value.trim(),tmt:$("personTmt").value,
     location:$("personLocation").value,regu:$("personRegu").value,license:$("personLicense").value,position:$("personPosition").value,
@@ -1828,24 +1835,24 @@ async function savePerson(event){
     ["Masa berlaku PAS Bandara",record.pasExpiry,"personPasExpiry"]
   ];
   for(const[label,value,inputId]of requiredFields){
-    if(!String(value||"").trim()){toast(label+" wajib diisi.");$(inputId).focus();return}
+    if((!partial||["personName","personNip"].includes(inputId))&&!String(value||"").trim()){toast(label+" wajib diisi.");$(inputId).focus();return}
   }
   for(const field of EXTRA_PERSON_FIELDS){const error=extraPersonError(field,record[field[0]]);if(error){toast(error);$(extraPersonInputId(field[0])).focus();return}}
-  if(!PLACEMENT_LOCATIONS.includes(record.location)){toast("Pilih lokasi / kategori penempatan yang tersedia.");$("personLocation").focus();return}
-  if(!REGU_OPTIONS.includes(record.regu)){toast("Pilih Regu 1–4.");$("personRegu").focus();return}
-  if(!["Basic Avsec","Junior Avsec","Senior Avsec"].includes(record.license)){toast("Pilih kategori lisensi yang tersedia.");$("personLicense").focus();return}
-  if(!["Anggota Avsec","Komandan Regu"].includes(record.position)){toast("Pilih kategori jabatan yang tersedia.");$("personPosition").focus();return}
-  if(!/^\d{16}$/.test(record.nik)){toast("NIK harus tepat 16 digit angka.");$("personNik").focus();return}
-  if(!/^[0-9+() .-]{8,20}$/.test(record.phone)){toast("Nomor HP tidak valid.");$("personPhone").focus();return}
+  if(record.location&&!PLACEMENT_LOCATIONS.includes(record.location)){toast("Pilih lokasi / kategori penempatan yang tersedia.");$("personLocation").focus();return}
+  if(record.regu&&!REGU_OPTIONS.includes(record.regu)){toast("Pilih Regu 1–4.");$("personRegu").focus();return}
+  if(record.license&&!["Basic Avsec","Junior Avsec","Senior Avsec"].includes(record.license)){toast("Pilih kategori lisensi yang tersedia.");$("personLicense").focus();return}
+  if(record.position&&!["Anggota Avsec","Komandan Regu"].includes(record.position)){toast("Pilih kategori jabatan yang tersedia.");$("personPosition").focus();return}
+  if(record.nik&&!/^\d{16}$/.test(record.nik)){toast("NIK harus tepat 16 digit angka.");$("personNik").focus();return}
+  if(record.phone&&!/^[0-9+() .-]{8,20}$/.test(record.phone)){toast("Nomor HP tidak valid.");$("personPhone").focus();return}
   if(people.some(p=>p.nip===record.nip&&p.id!==id)){toast("NIP tersebut sudah terdaftar.");$("personNip").focus();return}
-  if(people.some(p=>p.nik===record.nik&&p.id!==id)){toast("NIK tersebut sudah terdaftar.");$("personNik").focus();return}
-  if(record.skpIssued>record.skpExpiry){toast("Tanggal terbit SKP tidak boleh melewati tanggal akhir SKP.");$("personSkpIssued").focus();return}
+  if(record.nik&&people.some(p=>p.nik===record.nik&&p.id!==id)){toast("NIK tersebut sudah terdaftar.");$("personNik").focus();return}
+  if(record.skpIssued&&record.skpExpiry&&record.skpIssued>record.skpExpiry){toast("Tanggal terbit SKP tidak boleh melewati tanggal akhir SKP.");$("personSkpIssued").focus();return}
   const files=[["person","personPhotoFile","Foto personel"],["skp","personSkpFile","Foto / scan SKP"],["pas","personPasFile","Foto / scan PAS"]];
   const photos={},selected=[];
   for(const[type,inputId,label]of files){
     const file=selectedPhoto(inputId);
     if(!validImage(file))return;
-    if(!file&&!record[type+"Photo"]){toast(label+" wajib diunggah.");$(inputId).focus();return}
+    if(!partial&&!file&&!record[type+"Photo"]){toast(label+" wajib diunggah.");$(inputId).focus();return}
     if(file)selected.push({type,inputId,label,file});
   }
   button.disabled=true;setPhotoControls(PERSON_PHOTO_INPUTS,true);
@@ -2297,6 +2304,13 @@ function extraPersonError(field,value){
 }
 const BULK_FIELDS=[["name","NAMA_LENGKAP",120],["nip","NIP",30],["nik","NIK",16],["birthPlace","TEMPAT_LAHIR",120],["birthDate","TANGGAL_LAHIR",10],["religion","AGAMA",60],["address","ALAMAT",500],["phone","NO_HP",20],["personalEmail","ALAMAT_EMAIL",160],["maritalStatus","STATUS_PERKAWINAN",30],["familyCardNo","NO_KK",16],["motherName","NAMA_IBU_KANDUNG",120],["fatherName","NAMA_AYAH_KANDUNG",120],["education","PENDIDIKAN_TERAKHIR",80],["schoolName","NAMA_SEKOLAH_AKHIR",160],["major","JURUSAN",120],["graduationYear","TAHUN_LULUS",4],["trainingInstitution","LEMBAGA_DIKLAT",160],["bpjsNo","NO_BPJS",40],["jmoNo","NO_JMO",40],["npwpNo","NO_NPWP",40],["tmt","TMT_MASUK",10],["location","LOKASI_PENEMPATAN",80],["regu","REGU",20],["license","LISENSI",30],["position","JABATAN",30],["skpNo","NO_SKP",80],["skpIssued","TANGGAL_TERBIT_SKP",10],["skpExpiry","TANGGAL_AKHIR_SKP",10],["pasNo","NO_PAS",80],["pasExpiry","MASA_BERLAKU_PAS",10]];
 const BULK_OPTIONAL_KEYS=new Set(EXTRA_PERSON_FIELDS.map(f=>f[0]));
+const BULK_REQUIRED_KEYS=new Set(["name","nip"]);
+function bulkMissingValue(key,value){
+ const v=String(value??"").trim();
+ if(v==="0"||v==="-"||v==="")return "";
+ if(["nip","nik","familyCardNo","phone","bpjsNo","jmoNo","npwpNo","skpNo","pasNo"].includes(key)&&/^0+$/.test(v))return "";
+ return v;
+}
 const BULK_DATE_KEYS=new Set(["tmt","birthDate","skpIssued","skpExpiry","pasExpiry"]);
 const BULK_TEXT_IDS=new Set(["nip","nik","phone","skpNo","pasNo","familyCardNo","bpjsNo","jmoNo","npwpNo"]);
 const BULK_MAX=500;
@@ -2430,12 +2444,12 @@ async function bxRead(file){
   const record={},errors=[];
   for(const [key,label,max] of BULK_FIELDS){
    const c=cells.get(map.get(label))||{value:""};
-   let value=c.value;
+   let value=bulkMissingValue(key,c.value);
    if(c.formula||c.error)errors.push(label+": rumus/tipe sel tidak diizinkan");
-   if(BULK_TEXT_IDS.has(key)&&c.numeric)errors.push(label+": gunakan format Teks, isi ulang dari sumber asli");
+   if(value&&BULK_TEXT_IDS.has(key)&&c.numeric)errors.push(label+": gunakan format Teks, isi ulang dari sumber asli");
    if(BULK_DATE_KEYS.has(key)&&value){value=bxDate(value,c.numeric,date1904);if(!value)errors.push(label+": tanggal tidak valid")}
    if(key==="maritalStatus")value=normalizeMaritalStatus(value);
-   if(!value&&!BULK_OPTIONAL_KEYS.has(key))errors.push(label+": wajib diisi");
+   if(!value&&BULK_REQUIRED_KEYS.has(key))errors.push(label+": wajib diisi");
    else if(value.length>max||/^=/.test(value)||/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/.test(value))errors.push(label+": nilai tidak valid");
    record[key]=value;
   }
@@ -2469,24 +2483,26 @@ function bulkRecheck(){
   if(p.nip&&dupNip.get(nip)>1)e.push("NIP ganda dalam Excel");
   if(p.nik&&dupNik.get(p.nik)>1)e.push("NIK ganda dalam Excel");
   if(liveNips.has(nip))e.push("NIP sudah terdaftar");
-  if(liveNiks.has(p.nik))e.push("NIK sudah terdaftar");
-  if(!/^\d{16}$/.test(p.nik))e.push("NIK harus 16 digit");
+  if(p.nik&&liveNiks.has(p.nik))e.push("NIK sudah terdaftar");
+  if(p.nik&&!/^\d{16}$/.test(p.nik))e.push("NIK harus 16 digit");
   if(!/^[^\/\\:*?"<>|]+$/.test(p.nip))e.push("NIP tidak valid untuk nama file");
-  if(!/^[0-9+() .-]{8,20}$/.test(p.phone))e.push("Nomor HP tidak valid");
-  if(!PLACEMENT_LOCATIONS.includes(p.location))e.push("Lokasi tidak sesuai pilihan");
-  if(!REGU_OPTIONS.includes(p.regu))e.push("Regu tidak sesuai pilihan");
-  if(!["Basic Avsec","Junior Avsec","Senior Avsec"].includes(p.license))e.push("Lisensi tidak sesuai pilihan");
-  if(!["Anggota Avsec","Komandan Regu"].includes(p.position))e.push("Jabatan tidak sesuai pilihan");
-  if(!MARITAL_OPTIONS.includes(p.maritalStatus))e.push("Status perkawinan tidak sesuai pilihan");
+  if(p.phone&&!/^[0-9+() .-]{8,20}$/.test(p.phone))e.push("Nomor HP tidak valid");
+  if(p.location&&!PLACEMENT_LOCATIONS.includes(p.location))e.push("Lokasi tidak sesuai pilihan");
+  if(p.regu&&!REGU_OPTIONS.includes(p.regu))e.push("Regu tidak sesuai pilihan");
+  if(p.license&&!["Basic Avsec","Junior Avsec","Senior Avsec"].includes(p.license))e.push("Lisensi tidak sesuai pilihan");
+  if(p.position&&!["Anggota Avsec","Komandan Regu"].includes(p.position))e.push("Jabatan tidak sesuai pilihan");
+  if(p.maritalStatus&&!MARITAL_OPTIONS.includes(p.maritalStatus))e.push("Status perkawinan tidak sesuai pilihan");
   for(const field of EXTRA_PERSON_FIELDS){const error=extraPersonError(field,p[field[0]]);if(error)e.push(error)}
   if(p.birthDate>new Date().toLocaleDateString("sv-SE",{timeZone:"Asia/Jakarta"}))e.push("Tanggal lahir melewati hari ini");
-  if(p.skpIssued>p.skpExpiry)e.push("Masa berlaku SKP tidak valid");
+  if(p.skpIssued&&p.skpExpiry&&p.skpIssued>p.skpExpiry)e.push("Masa berlaku SKP tidak valid");
   for(const [type,label] of [["person","FOTO"],["skp","SKP"],["pas","PAS"]]){
    const k=nip+"|"+type,found=photos.get(k)||[];if(found.length)used.add(k);
-   if(found.length!==1)e.push(found.length?"Foto "+label+" ganda":"Foto "+label+" belum dipilih");
+   if(!found.length)continue;
+   if(found.length>1)e.push("Foto "+label+" ganda");
    else{const err=photoInputError(found[0]);if(err)e.push(label+": "+err);else r.files[type]=found[0]}
   }
-  r.status=e.length?"invalid":"ready";r.detail=[...new Set(e)].join("; ")||"Data dan 3 foto siap";
+  const missing=BULK_FIELDS.filter(f=>!p[f[0]]).length,missingPhotos=3-Object.keys(r.files).length;
+  r.status=e.length?"invalid":"ready";r.detail=[...new Set(e)].join("; ")||(missing||missingPhotos?"Siap — "+missing+" kolom kosong, "+missingPhotos+" foto belum ada":"Data dan 3 foto siap");
  }
  bulkFileNotice=unknown+" file tidak sesuai pola nama; "+[...photos.keys()].filter(k=>!used.has(k)).length+" pasangan foto tidak digunakan.";
 }
@@ -2519,7 +2535,7 @@ function bulkReadPhotos(){
 async function bulkStartImport(){
  if(!isPrimaryAdmin()||bulkBusy||bulkHalted)return;
  bulkRecheck();const queue=bulkRows.filter(r=>r.status==="ready");if(!queue.length){bulkRender();return}
- if(!confirm("Import "+queue.length+" anggota baru beserta tiga foto masing-masing? Baris lain tidak akan diimport."))return;
+ if(!confirm("Import "+queue.length+" anggota baru beserta foto yang tersedia? Data yang kosong dapat dilengkapi nanti. Baris lain tidak akan diimport."))return;
  const ticket=bulkGeneration,session=sessionVersion;const live=()=>ticket===bulkGeneration&&session===sessionVersion&&isPrimaryAdmin()&&!!auth.currentUser;
  bulkBusy=true;bulkStop=false;$("bulkProgress").max=queue.length;$("bulkProgress").value=0;bulkRender();let done=0;
  try{
@@ -2530,6 +2546,7 @@ async function bulkStartImport(){
     for(const [type,id] of [["person","personPhotoFile"],["skp","personSkpFile"],["pas","personPasFile"]]){
      if(!live()||bulkStop)break;
      $("bulkNotice").textContent="Memproses "+(done+1)+"/"+queue.length+" · baris "+r.rowNo+" · "+type;
+     if(!r.files[type])continue;
      const blob=await compressPhoto(r.files[type],id);
      if(!blob.size||blob.size>PHOTO_TARGET_BYTES||!PHOTO_STORED_TYPES.includes(blob.type))throw new Error("Hasil kompresi tidak valid.");
      photos[type]=await fileToDataUrl(blob);
