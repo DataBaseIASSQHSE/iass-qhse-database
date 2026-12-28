@@ -713,7 +713,7 @@ tbody tr:focus-within .name-link{color:#11234D}
           <label>Nama lengkap *<input id="personName" required maxlength="120" placeholder="Nama sesuai identitas"></label>
           <label>NIP *<input id="personNip" required maxlength="30" placeholder="Nomor Induk Pegawai"></label>
           <label>NIK *<input id="personNik" required maxlength="16" inputmode="numeric" pattern="0|[0-9]{16}" placeholder="16 digit NIK"><span class="form-hint">NIP dan NIK ditampilkan sesuai data yang tersimpan.</span></label>
-          <label>Jenis kelamin *<select id="personGender" required><option value="">Belum diisi</option><option value="0">0 — Belum tersedia</option><option value="Pria">Pria</option><option value="Wanita">Wanita</option></select></label>
+          <label>Jenis kelamin *<select id="personGender" required><option value="Pria">Pria</option><option value="Wanita">Wanita</option></select></label>
           <label>Tempat lahir *<input id="personBirthPlace" maxlength="120" required></label>
           <div class="manual-date-field"><label>Tanggal lahir *<input id="personBirthDate" type="date" required></label><label class="manual-zero-option"><input type="checkbox" id="personBirthDateZero" data-zero-date="personBirthDate"> 0 — Belum tersedia</label></div>
           <label>Agama *<input id="personReligion" required list="religionOptions" maxlength="60" placeholder="Pilih atau ketik agama">
@@ -841,7 +841,7 @@ tbody tr:focus-within .name-link{color:#11234D}
             <label class="full">Pelanggaran<textarea id="personViolations" placeholder="Satu catatan per baris"></textarea></label>
           </div>
         </div>
-        <p id="personRequirementHint" class="hint">Semua kolom wajib diisi. Nama dan NIP harus asli; gunakan 0 untuk data yang belum tersedia. Catatan Personil boleh kosong.</p>
+        <p id="personRequirementHint" class="hint">Semua kolom wajib diisi. Nama dan NIP harus asli, jenis kelamin wajib Pria atau Wanita; gunakan 0 untuk data lain yang belum tersedia. Catatan Personil boleh kosong.</p>
         <div class="modal-actions"><button class="btn light" id="cancelModalBtn" type="button">Batal</button><button class="btn primary" type="submit">Simpan Data</button></div>
       </form>
     </div>
@@ -1266,7 +1266,7 @@ function viewerSafeRecord(p){
 }
 function applyPrivacyData(result){
   if(!result?.user)throw new Error("Server belum mengembalikan data akun.");
-  if(result.personnelSchemaVersion!==183||result.partialBulkImportVersion!==1||result.exitHistoryVersion!==1||result.manualRequiredVersion!==1)throw new Error("Backend V1.8.4 belum aktif. Hubungi Admin Utama untuk migrasi dan deploy Code.gs.");
+  if(result.personnelSchemaVersion!==183||result.partialBulkImportVersion!==1||result.exitHistoryVersion!==1||result.manualRequiredVersion!==1||result.genderOptionsVersion!==1)throw new Error("Backend V1.8.5 belum aktif. Hubungi Admin Utama untuk migrasi dan deploy Code.gs.");
   const viewer=result.user.role==="pengguna";
   if(viewer&&result.privacyVersion!==2)throw new Error("Versi keamanan backend belum diperbarui. Hubungi Admin Utama.");
   const records=Array.isArray(result.people)?result.people:[];
@@ -1659,7 +1659,7 @@ function analyticsDateValid(value){
 function isCompletePerson(p){
   if(typeof p.dataComplete==="boolean")return p.dataComplete;
   return [...ANALYTICS_REQUIRED,...EXTRA_PERSON_FIELDS.map(f=>f[0])].every(k=>{const v=String(p[k]??"").trim();return v!==""&&v!=="0";})&&
-    ANALYTICS_DATES.every(k=>analyticsDateValid(p[k]))&&/^\d{16}$/.test(String(p.nik||""))&&
+    ANALYTICS_DATES.every(k=>analyticsDateValid(p[k]))&&GENDER_OPTIONS.includes(normalizeGender(p.gender))&&/^\d{16}$/.test(String(p.nik||""))&&
     p.skpIssued<=p.skpExpiry&&!!p.personPhoto&&!!p.skpPhoto&&!!p.pasPhoto;
 }
 function analyticsCounts(rows,key){
@@ -1789,6 +1789,7 @@ function setDateZero(id){
 }
 function personDateValue(id){return $(id+"Zero").checked?"0":$(id).value;}
 function resetPersonZero(){
+  $("personGender").selectedIndex=-1;
   PERSON_DATE_IDS.forEach(id=>{$(id+"Zero").checked=false;setDateZero(id);});
   PERSON_PHOTO_INPUTS.forEach(id=>{$(id+"Zero").checked=false;$(id+"Zero").disabled=false;});
 }
@@ -1801,7 +1802,7 @@ function setPhotoStatus(type,has){
 function fillEmptyPersonZero(){
   const form=$("personForm");
   for(const el of form.querySelectorAll("input[required],select[required],textarea[required]")){
-    if(["personName","personNip"].includes(el.id)||el.type==="date"||el.disabled)continue;
+    if(["personName","personNip","personGender"].includes(el.id)||el.type==="date"||el.disabled)continue;
     if(!el.value.trim())el.value="0";
   }
   PERSON_DATE_IDS.forEach(id=>{if(!$(id).value){$(id+"Zero").checked=true;setDateZero(id);}});
@@ -1894,6 +1895,7 @@ async function savePerson(event){
   if(/^0+$/.test(record.name)||/^0+$/.test(record.nip)||record.name==="-"||record.nip==="-"){toast("Nama lengkap dan NIP harus menggunakan data asli.");return}
   for(const field of EXTRA_PERSON_FIELDS){
     const raw=record[field[0]],inputId=extraPersonInputId(field[0]);
+    if(field[0]==="gender"&&!GENDER_OPTIONS.includes(raw)){toast("Pilih jenis kelamin Pria atau Wanita.");$(inputId).focus();return}
     if(!String(raw||"").trim()){toast(field[2]+" wajib diisi atau isi 0.");$(inputId).focus();return}
     if(raw!=="0"){const error=extraPersonError(field,raw);if(error){toast(error);$(inputId).focus();return}}
   }
@@ -2428,7 +2430,7 @@ async function handleGoogleLogin(){
 }
 // V1.7 — XLSX import. File parsing and compression are local; no external parsing service.
 const EXTRA_PERSON_FIELDS=[["birthPlace","TEMPAT_LAHIR","Tempat lahir",120],["motherName","NAMA_IBU_KANDUNG","Nama ibu kandung",120],["fatherName","NAMA_AYAH_KANDUNG","Nama ayah kandung",120],["familyCardNo","NO_KK","Nomor KK",16],["schoolName","NAMA_SEKOLAH_AKHIR","Nama sekolah terakhir",160],["major","JURUSAN","Jurusan",120],["graduationYear","TAHUN_LULUS","Tahun lulus",4],["trainingInstitution","LEMBAGA_DIKLAT","Lembaga diklat",160],["bpjsNo","NO_BPJS","Nomor BPJS",40],["jmoNo","NO_JMO","Nomor JMO",40],["npwpNo","NO_NPWP","Nomor NPWP",40],["personalEmail","ALAMAT_EMAIL","Alamat email",160],["gender","JENIS_KELAMIN","Jenis kelamin",20]];
-const GENDER_OPTIONS=["Laki-laki","Perempuan"];
+const GENDER_OPTIONS=["Pria","Wanita"];
 const MARITAL_OPTIONS=["Menikah","Belum Menikah","Cerai Hidup","Cerai Mati"];
 function extraPersonInputId(key){return "person"+key[0].toUpperCase()+key.slice(1)}
 function normalizeMaritalStatus(value){
@@ -2438,15 +2440,15 @@ function normalizeMaritalStatus(value){
 }
 function normalizeGender(value){
   const raw=String(value??"").trim(),key=raw.toLowerCase().replace(/\s+/g," ");
-  if(["l","laki-laki","laki laki","laki","pria"].includes(key))return "Laki-laki";
-  if(["p","perempuan","wanita"].includes(key))return "Perempuan";
+  if(["l","laki-laki","laki laki","laki","pria"].includes(key))return "Pria";
+  if(["p","perempuan","wanita"].includes(key))return "Wanita";
   return raw;
 }
 function extraPersonError(field,value){
   const [key,header,label,max]=field,v=String(value??"").trim();
   if(!v)return "";
   if(v.length>max||/^=/.test(v)||/[\u0000-\u001f\u007f]/.test(v))return label+" tidak valid.";
-  if(key==="gender"&&!GENDER_OPTIONS.includes(normalizeGender(v)))return "Jenis kelamin harus Laki-laki atau Perempuan.";
+  if(key==="gender"&&!GENDER_OPTIONS.includes(normalizeGender(v)))return "Jenis kelamin harus Pria atau Wanita.";
   if(key==="familyCardNo"&&!/^\d{16}$/.test(v))return "Nomor KK harus tepat 16 digit.";
   const currentYear=Number(new Intl.DateTimeFormat("en",{year:"numeric",timeZone:"Asia/Jakarta"}).format(new Date()));
   if(key==="graduationYear"&&(!/^\d{4}$/.test(v)||Number(v)<1900||Number(v)>currentYear))return "Tahun lulus harus 4 digit dan tidak melebihi tahun berjalan.";
