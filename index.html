@@ -555,7 +555,7 @@ tbody tr:focus-within .name-link{color:#11234D}
 <option value="Personel dalam Pembinaan">Personel dalam Pembinaan</option>
 <option value="Personel Buffer">Personel Buffer</option></select>
           <select id="peopleReguFilter"><option value="all">Semua regu</option><option value="Regu 1">Regu 1</option><option value="Regu 2">Regu 2</option><option value="Regu 3">Regu 3</option><option value="Regu 4">Regu 4</option><option value="empty">Belum ditentukan</option></select>
-          <select id="peopleStatus"><option value="all">Semua status dokumen</option><option value="attention">Ada dokumen perlu perhatian</option><option value="safe">Semua dokumen Aktiv</option><option value="missing">Ada tanggal belum diisi</option></select>
+          <select id="peopleStatus"><option value="all">Semua status dokumen</option><option value="attention">Ada dokumen perlu perhatian</option><option value="safe">Semua dokumen Aktif</option><option value="missing">Ada tanggal belum diisi</option></select>
           <button type="button" class="btn light reset-filter-btn" data-reset-filters="people" aria-label="Reset pencarian dan filter Data Personel">↺ Reset</button></div>
         <article class="panel"><div class="panel-head"><h3>Daftar Personel</h3><span id="peopleCount">0 personel</span></div><div class="table-wrap"><table><thead><tr><th>Nama Personel</th><th>Lokasi Penempatan</th><th>Regu</th><th>Lisensi</th><th>Jabatan</th><th>NIP</th><th class="manager-only hidden">NIK</th><th>TMT Masuk</th><th>No. SKP</th><th>Akhir SKP</th><th>No. PAS</th><th>Akhir PAS</th><th>Catatan Personil</th><th class="manager-only">Aksi</th></tr></thead><tbody id="peopleRows"></tbody></table></div><div class="table-pager hidden" id="peoplePager"><span data-range aria-live="polite"></span><div class="pager-buttons"><button type="button" class="btn light tiny" data-table-page="people" data-step="-1">‹ Sebelumnya</button><span data-page-info></span><button type="button" class="btn light tiny" data-table-page="people" data-step="1">Berikutnya ›</button></div></div></article>
       </section>
@@ -682,8 +682,8 @@ tbody tr:focus-within .name-link{color:#11234D}
           <label>Dari tanggal<input id="auditFrom" type="date"></label><label>Sampai tanggal<input id="auditTo" type="date"></label>
           <button type="submit" class="btn light">Terapkan</button>
         </form>
-        <article class="panel"><div class="panel-head"><h3>Aktivitas terbaru</h3><span id="auditCount">Belum dimuat</span></div>
-          <div id="auditMessage" class="audit-status" role="status" aria-live="polite">Memuat aktivitas...</div>
+        <article class="panel"><div class="panel-head"><h3>Aktifitas terbaru</h3><span id="auditCount">Belum dimuat</span></div>
+          <div id="auditMessage" class="audit-status" role="status" aria-live="polite">Memuat Aktifitas...</div>
           <div class="table-wrap"><table><thead><tr><th>Waktu mulai (WIB)</th><th>Akun</th><th>Role</th><th>Aksi</th><th>Target</th><th>Keterangan</th><th>Status</th><th>Selesai (WIB)</th></tr></thead><tbody id="auditRows"></tbody></table></div>
           <div class="audit-pager"><span id="auditPageInfo">Halaman 1</span><div class="actions"><button id="auditPrev" type="button" class="btn light tiny" disabled>‹ Sebelumnya</button><button id="auditNext" type="button" class="btn light tiny" disabled>Berikutnya ›</button></div></div>
         </article>
@@ -1034,7 +1034,7 @@ const PLACEMENT_LOCATIONS=["Terminal 1", "Terminal 2", "Terminal 3 Domestik", "T
 const REGU_OPTIONS=["Regu 1","Regu 2","Regu 3","Regu 4"];
 const SKP_REMINDER_DAYS=120;
 const PAS_REMINDER_DAYS=30;
-// Sesi otomatis berakhir setelah 30 menit tanpa aktivitas pengguna.
+// Sesi otomatis berakhir setelah 30 menit tanpa Aktifitas pengguna.
 const IDLE_TIMEOUT_MS = 30 * 60 * 1000;
 const IDLE_LAST_ACTIVITY_KEY = "iasSupportLastActivityAt";
 const IDLE_SESSION_UID_KEY = "iasSupportSessionUid";
@@ -1308,7 +1308,7 @@ function computeStatus(v,include120=false){
   if(days<=60)return{key:"d60",label:days+" hari lagi",days};
   if(days<=90)return{key:"d90",label:days+" hari lagi",days};
   if(include120&&days<=120)return{key:"d120",label:days+" hari lagi",days};
-  return{key:"safe",label:"Aktiv",days};
+  return{key:"safe",label:"Aktif",days};
 }
 function isReminderDue(status,limitDays){return status.days!==null&&status.days<=limitDays}
 function badge(s){return`<span class="status ${s.key}">${esc(s.label)}</span>`}
@@ -1444,7 +1444,7 @@ function readIdleSession(){
       timestamp:Number(localStorage.getItem(IDLE_LAST_ACTIVITY_KEY)||0)
     };
   }catch(error){
-    console.warn("Tidak dapat membaca status aktivitas sesi:",error);
+    console.warn("Tidak dapat membaca status Aktifitas sesi:",error);
     return {uid:"",timestamp:0};
   }
 }
@@ -1454,7 +1454,7 @@ function saveIdleSession(){
     localStorage.setItem(IDLE_SESSION_UID_KEY,auth.currentUser.uid);
     localStorage.setItem(IDLE_LAST_ACTIVITY_KEY,String(lastActivityAt||Date.now()));
   }catch(error){
-    console.warn("Tidak dapat menyimpan status aktivitas sesi:",error);
+    console.warn("Tidak dapat menyimpan status Aktifitas sesi:",error);
   }
 }
 function clearIdleSessionStorage(){
@@ -1462,7 +1462,7 @@ function clearIdleSessionStorage(){
     localStorage.removeItem(IDLE_LAST_ACTIVITY_KEY);
     localStorage.removeItem(IDLE_SESSION_UID_KEY);
   }catch(error){
-    console.warn("Tidak dapat membersihkan status aktivitas sesi:",error);
+    console.warn("Tidak dapat membersihkan status Aktifitas sesi:",error);
   }
 }
 function stopIdleTimer(){
@@ -1499,7 +1499,7 @@ async function expireIdleSession(){
   idleLogoutInProgress=true;
   stopIdleTimer();
   clearIdleSessionStorage();
-  $("loginMessage").textContent="Sesi berakhir otomatis karena tidak ada aktivitas selama 30 menit. Silakan masuk kembali.";
+  $("loginMessage").textContent="Sesi berakhir otomatis karena tidak ada Aktifitas selama 30 menit. Silakan masuk kembali.";
   try{
     await signOut(auth);
   }catch(error){
@@ -1566,7 +1566,7 @@ function showApp(){
   document.querySelectorAll(".superadmin-only").forEach(x=>x.classList.toggle("hidden",!isPrimaryAdmin()));
   // Kembali ke menu terakhir yang dibuka sebelum browser di-refresh.
   setPage(readSavedPage());
-  // Pertahankan waktu aktivitas sebelumnya jika halaman baru saja di-refresh.
+  // Pertahankan waktu Aktifitas sebelumnya jika halaman baru saja di-refresh.
   startIdleTimer({preserveLastActivity:true});
 }
 function renderAccounts(){
@@ -1799,7 +1799,7 @@ async function loadAuditPage(cursor){
   if(filters.from&&filters.to&&filters.from>filters.to){$("auditMessage").textContent="Tanggal awal tidak boleh melebihi tanggal akhir.";return}
   const ticket=++auditRequest,session=sessionVersion;
   $("auditPrev").disabled=true;$("auditNext").disabled=true;$("auditRefresh").disabled=true;
-  $("auditMessage").textContent="Memuat aktivitas...";$("auditRows").replaceChildren();
+  $("auditMessage").textContent="Memuat Aktifitas...";$("auditRows").replaceChildren();
   try{
     const result=await backendCall("getActivityLog",{...filters,cursor});
     if(ticket!==auditRequest||session!==sessionVersion||!isPrimaryAdmin()||activePage!=="activity")return;
@@ -1808,8 +1808,8 @@ async function loadAuditPage(cursor){
     $("auditRows").innerHTML=entries.length?entries.map(r=>{
       const cls=r.status==="BERHASIL"?"safe":r.status==="DIPROSES"?"d30":"expired";
       return `<tr><td>${esc(r.time)}</td><td><strong>${esc(r.name)}</strong><br>${esc(r.email)}</td><td>${esc(roleLabel(r.role))}</td><td>${esc(AUDIT_ACTION_LABELS[r.action]||r.action)}</td><td>${esc(r.target||"—")}</td><td>${esc(r.detail||"—")}</td><td><span class="status ${cls}">${esc(r.status)}</span></td><td>${esc(r.finishedAt||"—")}</td></tr>`;
-    }).join(""):emptyRow(8,"Tidak ada aktivitas yang sesuai pada bagian ini.");
-    $("auditCount").textContent=entries.length+" aktivitas";
+    }).join(""):emptyRow(8,"Tidak ada Aktifitas yang sesuai pada bagian ini.");
+    $("auditCount").textContent=entries.length+" Aktifitas";
     $("auditMessage").textContent=entries.length?"":auditNextCursor!==null?"Tidak ditemukan di bagian ini. Lanjutkan ke halaman berikutnya untuk mencari lebih jauh.":"Belum ada log sesuai filter.";
     $("auditPageInfo").textContent="Halaman "+(auditPage+1);
     $("auditPrev").disabled=auditPage===0;$("auditNext").disabled=auditNextCursor===null;
@@ -3306,11 +3306,11 @@ async function restoreAuthenticatedUser(firebaseUser){
   showAuthLoading("Memeriksa sesi login dan hak akses. Mohon tunggu sebentar.");
 
   // Refresh halaman tidak menghapus sesi. Namun, batas idle 30 menit tetap dihitung
-  // dari aktivitas terakhir sebelum refresh, bukan dimulai ulang dari nol.
+  // dari Aktifitas terakhir sebelum refresh, bukan dimulai ulang dari nol.
   const saved=readIdleSession();
   if(saved.uid===firebaseUser.uid && saved.timestamp>0 && Date.now()-saved.timestamp>=IDLE_TIMEOUT_MS){
     clearIdleSessionStorage();
-    $("loginMessage").textContent="Sesi berakhir otomatis karena tidak ada aktivitas selama 30 menit. Silakan masuk kembali.";
+    $("loginMessage").textContent="Sesi berakhir otomatis karena tidak ada Aktifitas selama 30 menit. Silakan masuk kembali.";
     try{await signOut(auth)}catch(error){console.error("Sign out expired session:",error);showLogin()}
     return;
   }
@@ -3367,7 +3367,7 @@ onAuthStateChanged(auth,async firebaseUser=>{
   await restoreAuthenticatedUser(firebaseUser);
 });
 
-// Aktivitas pada tab lain ikut memperbarui timer. Kembali setelah 30 menit idle akan logout.
+// Aktifitas pada tab lain ikut memperbarui timer. Kembali setelah 30 menit idle akan logout.
 window.addEventListener("storage",event=>{
   if(event.key===IDLE_LAST_ACTIVITY_KEY && currentUser && auth.currentUser){
     startIdleTimer({preserveLastActivity:true});
