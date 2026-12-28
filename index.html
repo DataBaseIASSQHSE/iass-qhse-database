@@ -477,6 +477,7 @@ tbody tr:focus-within .name-link{color:#11234D}
       <button class="nav-btn" data-page="skp"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg> Monitoring SKP</button>
       <button class="nav-btn" data-page="pas"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="15" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M5 17a3 3 0 0 1 6 0m3-7h5m-5 4h5"/></svg> Monitoring PAS</button>
       <button class="nav-btn" data-page="kpi"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="m12 12 8-8m0 0V1m0 3h3"/></svg> Catatan Personil</button>
+      <button class="nav-btn superadmin-only hidden" data-page="exit-history"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.5-6.2L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg><span>Riwayat Personel</span></button>
       <button class="nav-btn superadmin-only hidden" data-page="accounts"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M10 2h4l1 3 3 1 3-1 2 4-2 3 1 3-2 4-3-1-3 2-1 2H9l-1-3-3-1-3 1-2-4 2-3-1-3 2-4 3 1 3-2z" transform="translate(1 1) scale(.92)"/></svg> Manajemen Akun</button>
       <button class="nav-btn superadmin-only hidden" data-page="activity"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8m-8 4h8m-8 4h5"/></svg> Activity Log</button>
       <button id="installAppBtn" class="nav-btn install-btn hidden" type="button"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></svg> Pasang aplikasi</button>
@@ -605,11 +606,20 @@ tbody tr:focus-within .name-link{color:#11234D}
         </div>
         <p class="hint">Data lengkap berarti seluruh kolom identitas wajib, nomor dan tanggal dokumen valid, serta tiga foto tersedia. Masa berlaku dokumen dipantau terpisah.</p>
       </section>
+      <section id="page-exit-history" class="page">
+        <div class="page-heading"><div><h1>Riwayat Personel</h1><p>Riwayat personel keluar karena Resign dan BKK.</p></div><button id="exitRefresh" type="button" class="btn primary">↺ Perbarui</button></div>
+        <div class="toolbar"><input id="exitSearch" type="search" placeholder="Cari nama atau NIK..." maxlength="160" aria-label="Cari nama atau NIK"><select id="exitFilter" aria-label="Jenis keluar"><option value="">Semua jenis</option><option value="Resign">Resign</option><option value="BKK">BKK</option></select></div>
+        <article class="panel"><div class="panel-head"><h3>Daftar personel keluar</h3><span id="exitCount">Belum dimuat</span></div>
+          <p id="exitMessage" class="audit-status" role="status" aria-live="polite"></p>
+          <div class="table-wrap"><table><thead><tr><th>Nama</th><th>NIK</th><th>TMT Masuk</th><th>TMT Keluar</th><th>Jenis Keluar</th><th>Keterangan</th></tr></thead><tbody id="exitRows"></tbody></table></div>
+          <div class="audit-pager"><span id="exitPageInfo">Halaman 1</span><div class="actions"><button id="exitPrev" type="button" class="btn light tiny" disabled>‹ Sebelumnya</button><button id="exitNext" type="button" class="btn light tiny" disabled>Berikutnya ›</button></div></div>
+        </article>
+      </section>
       <section id="page-activity" class="page">
         <div class="page-heading"><div><h1>Activity Log</h1><p>Riwayat akses sesi dan transaksi API. Khusus Admin Utama · waktu WIB.</p></div><button id="auditRefresh" type="button" class="btn primary">↺ Perbarui</button></div>
         <form id="auditFilterForm" class="audit-toolbar">
           <label>Pencarian<input id="auditSearch" placeholder="Nama, email, NIP atau target" maxlength="160"></label>
-          <label>Aksi<select id="auditAction"><option value="">Semua aksi</option><option value="AKSES_SESI">Akses sesi</option><option value="TAMBAH_PERSONEL">Tambah personel</option><option value="IMPORT_PERSONEL">Import personel</option><option value="EDIT_PERSONEL">Edit personel</option><option value="UPDATE_SKP">Update SKP</option><option value="UPDATE_PAS">Update PAS</option><option value="EDIT_FOTO">Edit foto</option><option value="HAPUS_PERSONEL">Hapus personel</option><option value="TAMBAH_AKUN">Tambah akun</option><option value="STATUS_AKUN">Status akun</option></select></label>
+          <label>Aksi<select id="auditAction"><option value="">Semua aksi</option><option value="AKSES_SESI">Akses sesi</option><option value="TAMBAH_PERSONEL">Tambah personel</option><option value="IMPORT_PERSONEL">Import personel</option><option value="EDIT_PERSONEL">Edit personel</option><option value="UPDATE_SKP">Update SKP</option><option value="UPDATE_PAS">Update PAS</option><option value="EDIT_FOTO">Edit foto</option><option value="HAPUS_PERSONEL">Personel keluar / hapus</option><option value="TAMBAH_AKUN">Tambah akun</option><option value="STATUS_AKUN">Status akun</option></select></label>
           <label>Status<select id="auditStatus"><option value="">Semua status</option><option value="BERHASIL">Berhasil</option><option value="DIPROSES">Diproses</option><option value="GAGAL/PERIKSA">Gagal / periksa</option></select></label>
           <label>Dari tanggal<input id="auditFrom" type="date"></label><label>Sampai tanggal<input id="auditTo" type="date"></label>
           <button type="submit" class="btn light">Terapkan</button>
@@ -649,6 +659,25 @@ tbody tr:focus-within .name-link{color:#11234D}
   </main>
 </div>
 
+
+<div id="exitModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="exitTitle">
+  <div class="modal" style="max-width:530px">
+    <div class="modal-head"><h3 id="exitTitle">Personel Keluar</h3><button id="exitClose" type="button" class="icon-btn" aria-label="Tutup">✕</button></div>
+    <div class="modal-body">
+      <p id="exitPersonSummary" class="hint"></p>
+      <form id="exitForm">
+        <div class="form-grid">
+          <label class="full">Jenis keluar *<select id="exitType" required><option value="">Pilih Resign atau BKK</option><option value="Resign">Resign</option><option value="BKK">BKK</option></select></label>
+          <label class="full"><span id="exitDateLabel">Tanggal keluar (TMT) *</span><input id="exitDate" type="date" required></label>
+          <label class="full"><span id="exitReasonLabel">Keterangan keluar *</span><textarea id="exitReason" required maxlength="1000" rows="4" placeholder="Masukkan keterangan"></textarea></label>
+        </div>
+        <p class="hint">Riwayat dasar akan disimpan sebelum data dikeluarkan dari daftar aktif. Data lain, SKP, PAS, catatan, dan foto terkait dihapus mengikuti proses penghapusan sebelumnya.</p>
+        <p id="exitFormMessage" class="error" role="alert"></p>
+        <div class="modal-actions"><button id="exitCancel" type="button" class="btn light">Batal</button><button id="exitSubmit" type="submit" class="btn danger">Simpan &amp; keluarkan</button></div>
+      </form>
+    </div>
+  </div>
+</div>
 
 <div id="bulkModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="bulkTitle">
   <div class="modal bulk-modal">
@@ -1229,7 +1258,7 @@ function viewerSafeRecord(p){
 }
 function applyPrivacyData(result){
   if(!result?.user)throw new Error("Server belum mengembalikan data akun.");
-  if(result.personnelSchemaVersion!==18||result.partialBulkImportVersion!==1)throw new Error("Backend V1.8.1 belum aktif. Hubungi Admin Utama untuk memperbarui dan deploy Code.gs.");
+  if(result.personnelSchemaVersion!==18||result.partialBulkImportVersion!==1||result.exitHistoryVersion!==1)throw new Error("Backend V1.8.2 belum aktif. Hubungi Admin Utama untuk memperbarui dan deploy Code.gs.");
   const viewer=result.user.role==="pengguna";
   if(viewer&&result.privacyVersion!==2)throw new Error("Versi keamanan backend belum diperbarui. Hubungi Admin Utama.");
   const records=Array.isArray(result.people)?result.people:[];
@@ -1237,7 +1266,7 @@ function applyPrivacyData(result){
   accounts=result.user.role==="admin_utama"&&Array.isArray(result.accounts)?result.accounts:[];
 }
 function clearPrivateUi(){
-  bulkClose(true);closeProfile();closeImageLightbox(true);closePersonModal(true);closeDocumentUpdate(true);
+  bulkClose(true);closeExitModal(true);clearExitHistory();closeProfile();closeImageLightbox(true);closePersonModal(true);closeDocumentUpdate(true);
   ["personForm","docUpdateForm","accountForm"].forEach(id=>$(id).reset());
   ["peopleRows","skpRows","pasRows","kpiRows","accountRows","dashboardSkpRows","dashboardPasRows","profileContent"].forEach(id=>$(id).replaceChildren());
   ["analyticsLocations","skpStatusLegend","pasStatusLegend"].forEach(id=>$(id).replaceChildren());
@@ -1260,8 +1289,9 @@ function placementMatches(p,location,regu){
 }
 function emptyRow(n,msg="Belum ada data."){return`<tr><td colspan="${n}"><div class="empty"><strong>${esc(msg)}</strong>Data akan tampil setelah tersedia.</div></td></tr>`}
 function setPage(page){
-  if(["accounts","activity"].includes(page)&&!isPrimaryAdmin())page="dashboard";
+  if(["accounts","activity","exit-history"].includes(page)&&!isPrimaryAdmin())page="dashboard";
   if(activePage==="activity"&&page!=="activity")clearAuditView();
+  if(activePage==="exit-history"&&page!=="exit-history")clearExitHistory();
   activePage=page;
   try{sessionStorage.setItem(ACTIVE_PAGE_KEY,page)}catch(error){console.warn("Tidak dapat menyimpan menu aktif:",error)}
 
@@ -1280,6 +1310,7 @@ function setPage(page){
 
   $("dashboardDate").textContent=new Intl.DateTimeFormat("id-ID",{weekday:"short",day:"numeric",month:"short",year:"numeric",timeZone:"Asia/Jakarta"}).format(new Date());
   if(page==="activity"){resetAuditPage();loadAuditPage(null);}
+  else if(page==="exit-history")loadExitHistory();
   else renderAll();
 }
 function canManageData(){return currentUser?.role==="admin_utama"||currentUser?.role==="admin_2"}
@@ -1288,7 +1319,7 @@ function roleLabel(role){return role==="admin_utama"?"Admin Utama":role==="admin
 function readSavedPage(){
   try{
     const page=sessionStorage.getItem(ACTIVE_PAGE_KEY)||"dashboard";
-    return ["dashboard","analytics","personel","skp","pas","kpi","accounts","activity"].includes(page)?page:"dashboard";
+    return ["dashboard","analytics","personel","skp","pas","kpi","accounts","activity","exit-history"].includes(page)?page:"dashboard";
   }catch(error){
     console.warn("Tidak dapat membaca menu terakhir:",error);
     return "dashboard";
@@ -1439,7 +1470,7 @@ async function refreshAppData({automatic=false}={}){
   setRoleViewLabels();
   document.querySelectorAll(".manager-only").forEach(x=>x.classList.toggle("hidden",!canManageData()));
   document.querySelectorAll(".superadmin-only").forEach(x=>x.classList.toggle("hidden",!isPrimaryAdmin()));
-  if(["accounts","activity"].includes(activePage)&&!isPrimaryAdmin()){
+  if(["accounts","activity","exit-history"].includes(activePage)&&!isPrimaryAdmin()){
     clearAuditView();setPage("dashboard");
   }else renderAll();
   return result;
@@ -1671,7 +1702,7 @@ function renderAnalytics(){
   const awards=rows.reduce((n,p)=>n+(p.awards||[]).length,0),violations=rows.reduce((n,p)=>n+(p.violations||[]).length,0);
   renderAnalyticsBars("analyticsKpi",[{label:"Penghargaan",count:awards,color:"blue"},{label:"Pelanggaran",count:violations,color:"danger"}],awards+violations);
 }
-const AUDIT_ACTION_LABELS={AKSES_SESI:"Akses sesi",TAMBAH_PERSONEL:"Tambah personel",IMPORT_PERSONEL:"Import personel",EDIT_PERSONEL:"Edit personel",UPDATE_SKP:"Update SKP",UPDATE_PAS:"Update PAS",EDIT_FOTO:"Edit foto",HAPUS_PERSONEL:"Hapus personel",TAMBAH_AKUN:"Tambah akun",STATUS_AKUN:"Status akun"};
+const AUDIT_ACTION_LABELS={AKSES_SESI:"Akses sesi",TAMBAH_PERSONEL:"Tambah personel",IMPORT_PERSONEL:"Import personel",EDIT_PERSONEL:"Edit personel",UPDATE_SKP:"Update SKP",UPDATE_PAS:"Update PAS",EDIT_FOTO:"Edit foto",HAPUS_PERSONEL:"Personel keluar / hapus",TAMBAH_AKUN:"Tambah akun",STATUS_AKUN:"Status akun"};
 let auditRequest=0,auditCursors=[null],auditPage=0,auditNextCursor=null,auditActiveFilters=null;
 function clearAuditView(){
   auditRequest++;auditCursors=[null];auditPage=0;auditNextCursor=null;auditActiveFilters=null;
@@ -1720,7 +1751,7 @@ function renderAll(){
   if(activePage==="dashboard")renderDashboard();
   else if(activePage==="accounts")renderAccounts();
   else if(activePage==="analytics")renderAnalytics();
-  else if(activePage==="activity")return;
+  else if(activePage==="activity"||activePage==="exit-history")return;
   else renderTable(activePage==="personel"?"people":activePage);
   console.info("[IAS render]",activePage,Math.round(performance.now()-started)+" ms");
 }
@@ -1959,16 +1990,98 @@ async function saveDocumentUpdate(event){
   }
 }
 
-async function deletePerson(id){
-  if(!isPrimaryAdmin())return;
-  const p=people.find(x=>x.id===id);if(!p||!confirm(`Hapus data ${p.name}? Data personel, catatan personil, dan foto terkait di Google Drive akan dihapus.`))return;
-  try{
-    await backendCall("deletePerson",{id});
-    people=people.filter(x=>x.id!==id);renderAll();toast("Data personel berhasil dihapus.");
-  }catch(error){
-    console.error(error);
-    toast(error.message||"Gagal menghapus data personel.");
+let exitingId="",exitBusy=false,exitModalSession=0;
+function todayJakarta(){return new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Jakarta",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}
+function updateExitLabels(){
+  const type=$("exitType").value||"keluar";
+  $("exitDateLabel").textContent="Tanggal "+type+" (TMT) *";
+  $("exitReasonLabel").textContent="Keterangan "+type+" *";
+}
+function closeExitModal(force=false){
+  if(exitBusy&&force!==true)return;
+  exitingId="";exitBusy=false;exitModalSession++;
+  $("exitModal").classList.add("hidden");$("exitForm").reset();
+  $("exitPersonSummary").textContent="";$("exitFormMessage").textContent="";
+  $("exitSubmit").disabled=false;$("exitSubmit").textContent="Simpan & keluarkan";
+  $("exitClose").disabled=false;$("exitCancel").disabled=false;
+  ["exitType","exitDate","exitReason"].forEach(id=>$(id).disabled=false);
+  updateExitLabels();
+}
+function deletePerson(id){
+  if(!isPrimaryAdmin()||exitBusy)return;
+  const p=people.find(x=>x.id===id);if(!p)return;
+  closeExitModal(true);exitingId=id;
+  $("exitPersonSummary").textContent=p.name+" · NIP "+p.nip+" · TMT masuk "+formatDate(p.tmt);
+  $("exitDate").max=todayJakarta();$("exitDate").min=analyticsDateValid(p.tmt)?p.tmt:"1900-01-01";
+  $("exitDate").value=todayJakarta();
+  $("exitModal").classList.remove("hidden");$("exitType").focus();
+}
+async function submitExit(event){
+  event.preventDefault();if(!isPrimaryAdmin()||exitBusy||!exitingId)return;
+  const id=exitingId,p=people.find(x=>x.id===id);if(!p)return;
+  const exitType=$("exitType").value,exitDate=$("exitDate").value,reason=$("exitReason").value.trim();
+  if(!["Resign","BKK"].includes(exitType)||!analyticsDateValid(exitDate)||exitDate>todayJakarta()||(analyticsDateValid(p.tmt)&&exitDate<p.tmt)||!reason){
+    $("exitFormMessage").textContent="Pilih jenis keluar, isi tanggal yang valid dan keterangan.";return;
   }
+  if(!confirm("Keluarkan "+p.name+" sebagai "+exitType+"? Riwayat disimpan dan data aktif dihapus."))return;
+  const ticket=exitModalSession,session=sessionVersion;
+  exitBusy=true;$("exitSubmit").disabled=true;$("exitSubmit").textContent="Menyimpan riwayat...";
+  $("exitClose").disabled=true;$("exitCancel").disabled=true;["exitType","exitDate","exitReason"].forEach(id=>$(id).disabled=true);
+  $("exitFormMessage").textContent="";
+  try{
+    const result=await backendCall("deletePerson",{id,exitType,exitDate,reason});
+    if(ticket!==exitModalSession||session!==sessionVersion||!isPrimaryAdmin())return;
+    if(!result?.deleted||!result.historyId)throw new Error("Respons belum terkonfirmasi. Periksa Riwayat Personel dan database.");
+    people=people.filter(x=>x.id!==id);
+    closeExitModal(true);renderAll();toast("Personel "+exitType+" berhasil dicatat.");
+  }catch(error){
+    if(ticket===exitModalSession&&session===sessionVersion&&isPrimaryAdmin()){
+      $("exitFormMessage").textContent=(error.message||"Gagal memproses personel keluar.")+" Periksa riwayat sebelum mencoba ulang.";
+    }
+  }finally{
+    if(ticket===exitModalSession&&session===sessionVersion){
+      exitBusy=false;$("exitSubmit").disabled=false;$("exitSubmit").textContent="Simpan & keluarkan";
+      $("exitClose").disabled=false;$("exitCancel").disabled=false;["exitType","exitDate","exitReason"].forEach(id=>$(id).disabled=false);
+    }
+  }
+}
+let exitHistory=[],exitHistoryRequest=0,exitHistoryPage=1;
+function clearExitHistory(){
+  exitHistoryRequest++;exitHistory=[];exitHistoryPage=1;
+  $("exitRows").replaceChildren();$("exitCount").textContent="Belum dimuat";
+  $("exitMessage").textContent="";$("exitSearch").value="";$("exitFilter").value="";
+  $("exitPageInfo").textContent="Halaman 1";$("exitPrev").disabled=true;$("exitNext").disabled=true;
+  $("exitRefresh").disabled=false;
+}
+function renderExitHistory(){
+  if(!isPrimaryAdmin()||activePage!=="exit-history")return;
+  const q=$("exitSearch").value.trim().toLowerCase(),f=$("exitFilter").value;
+  const rows=exitHistory.filter(r=>(!f||r.exitType===f)&&(!q||[r.name,r.nik].some(v=>String(v||"").toLowerCase().includes(q))));
+  const pages=Math.max(1,Math.ceil(rows.length/TABLE_PAGE_SIZE));
+  exitHistoryPage=Math.max(1,Math.min(pages,exitHistoryPage));
+  const shown=rows.slice((exitHistoryPage-1)*TABLE_PAGE_SIZE,exitHistoryPage*TABLE_PAGE_SIZE);
+  $("exitCount").textContent=rows.length+" personel";
+  $("exitRows").innerHTML=shown.length?shown.map(r=>`<tr><td><strong>${esc(r.name||"—")}</strong></td><td>${esc(r.nik||"—")}</td><td>${formatDate(r.tmt)}</td><td>${formatDate(r.exitDate)}</td><td><span class="status ${r.exitType==="BKK"?"expired":"d30"}">${esc(r.exitType)}</span>${r.process!=="SELESAI"?'<br><span class="status expired">Periksa proses</span>':""}</td><td style="white-space:pre-wrap;overflow-wrap:anywhere;min-width:200px">${esc(r.reason||"—")}</td></tr>`).join(""):emptyRow(6,"Belum ada riwayat sesuai filter.");
+  $("exitPageInfo").textContent="Halaman "+exitHistoryPage+" / "+pages;
+  $("exitPrev").disabled=exitHistoryPage===1;$("exitNext").disabled=exitHistoryPage===pages;
+}
+async function loadExitHistory(){
+  if(!isPrimaryAdmin()||activePage!=="exit-history")return;
+  const ticket=++exitHistoryRequest,session=sessionVersion;
+  exitHistory=[];exitHistoryPage=1;$("exitRows").replaceChildren();$("exitCount").textContent="Memuat...";
+  $("exitMessage").textContent="Memuat riwayat...";$("exitRefresh").disabled=true;
+  $("exitPrev").disabled=true;$("exitNext").disabled=true;
+  try{
+    const result=await backendCall("getExitHistory");
+    if(ticket!==exitHistoryRequest||session!==sessionVersion||!isPrimaryAdmin()||activePage!=="exit-history")return;
+    exitHistory=Array.isArray(result.entries)?result.entries:[];
+    $("exitMessage").textContent=exitHistory.some(r=>r.process!=="SELESAI")?"Ada proses keluar yang perlu diperiksa di Google Sheet dan Activity Log.":"";
+    renderExitHistory();
+  }catch(error){
+    if(ticket===exitHistoryRequest&&session===sessionVersion&&isPrimaryAdmin()&&activePage==="exit-history"){
+      $("exitMessage").textContent=error.message||"Gagal memuat riwayat.";$("exitCount").textContent="Gagal dimuat";
+    }
+  }finally{if(ticket===exitHistoryRequest)$("exitRefresh").disabled=false;}
 }
 let profileRequestVersion=0;
 function closeProfile(){
@@ -2644,6 +2757,16 @@ $("auditFilterForm").addEventListener("submit",e=>{e.preventDefault();resetAudit
 $("auditRefresh").addEventListener("click",()=>{resetAuditPage();loadAuditPage(null)});
 $("auditPrev").addEventListener("click",()=>{if(auditPage>0){auditPage--;loadAuditPage(auditCursors[auditPage])}});
 $("auditNext").addEventListener("click",()=>{if(auditNextCursor!==null){auditPage++;auditCursors[auditPage]=auditNextCursor;loadAuditPage(auditNextCursor)}});
+$("exitForm").addEventListener("submit",submitExit);
+$("exitType").addEventListener("change",updateExitLabels);
+$("exitClose").addEventListener("click",()=>closeExitModal());
+$("exitCancel").addEventListener("click",()=>closeExitModal());
+$("exitModal").addEventListener("click",e=>{if(e.target.id==="exitModal")closeExitModal()});
+$("exitRefresh").addEventListener("click",loadExitHistory);
+$("exitSearch").addEventListener("input",()=>{exitHistoryPage=1;renderExitHistory()});
+$("exitFilter").addEventListener("change",()=>{exitHistoryPage=1;renderExitHistory()});
+$("exitPrev").addEventListener("click",()=>{exitHistoryPage--;renderExitHistory()});
+$("exitNext").addEventListener("click",()=>{exitHistoryPage++;renderExitHistory()});
 $("addPersonBtn").addEventListener("click",openAdd);$("personForm").addEventListener("submit",savePerson);
 $("docUpdateForm").addEventListener("submit",saveDocumentUpdate);
 Object.keys(PHOTO_FIELDS).forEach(id=>{
@@ -2915,7 +3038,7 @@ window.addEventListener("focus",async()=>{
     handleUserActivity({type:"focus"});
     if(!currentUser||!auth.currentUser||idleLogoutInProgress||focusRefreshPending||pendingMutations)return;
     if(Date.now()-lastDataRequestAt<FOCUS_REFRESH_MS)return;
-    if(["bulkModal","personModal","docUpdateModal","profileModal"].some(id=>!$(id).classList.contains("hidden")))return;
+    if(["bulkModal","personModal","docUpdateModal","profileModal","exitModal"].some(id=>!$(id).classList.contains("hidden")))return;
     const session=sessionVersion;
     focusRefreshPending=true;
     try{await refreshAppData({automatic:true})}
