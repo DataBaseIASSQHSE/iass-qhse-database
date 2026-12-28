@@ -657,7 +657,7 @@ tbody tr:focus-within .name-link{color:#11234D}
       <p class="bulk-note">Tambahkan personel baru beserta FOTO, SKP dan PAS. Data lama tidak akan ditimpa. Maksimal 500 personel per file.</p>
       <button class="btn light" id="bulkTemplateModal" type="button">↓ Unduh Template Excel (.xlsx)</button>
       <div class="bulk-upload-grid">
-        <label class="bulk-upload-box"><b>1. Pilih Excel</b><input type="file" id="bulkExcel" accept=".xlsx"><small>Gunakan template. NIP, NIK, nomor HP, nomor SKP dan PAS wajib dalam format Teks. Tanggal YYYY-MM-DD atau DD/MM/YYYY. Gunakan pilihan kategori sesuai kolom.</small></label>
+        <label class="bulk-upload-box"><b>1. Pilih Excel</b><input type="file" id="bulkExcel" accept=".xlsx"><small>Gunakan template. NIP, NIK, nomor HP, KK, BPJS, JMO, NPWP, SKP dan PAS gunakan format Teks. Kolom tambahan boleh kosong. Tanggal YYYY-MM-DD atau DD/MM/YYYY. Gunakan pilihan kategori sesuai kolom.</small></label>
         <label class="bulk-upload-box"><b>2. Pilih semua foto sekaligus</b><input type="file" id="bulkPhotos" multiple accept="image/*,.jpg,.jpeg,.png,.webp,.heic,.heif"><small>Gunakan NIP (bukan NIK): <b>00125_FOTO.jpg</b>, <b>00125_SKP.jpg</b>, <b>00125_PAS.jpg</b>. Foto otomatis dikompres di bawah 1 MB.</small><small id="bulkPhotoInfo"></small></label>
       </div>
       <div id="bulkSummary" class="bulk-summary" aria-live="polite"></div>
@@ -681,10 +681,8 @@ tbody tr:focus-within .name-link{color:#11234D}
           <label>Nama lengkap *<input id="personName" required maxlength="120" placeholder="Nama sesuai identitas"></label>
           <label>NIP *<input id="personNip" required maxlength="30" placeholder="Nomor Induk Pegawai"></label>
           <label>NIK *<input id="personNik" required maxlength="16" inputmode="numeric" pattern="[0-9]{16}" placeholder="16 digit NIK"><span class="form-hint">NIP dan NIK ditampilkan sesuai data yang tersimpan.</span></label>
-          <label>TMT masuk *<input id="personTmt" type="date" required></label>
-
-          <div class="section-label">Data Pribadi Tambahan</div>
-          <label class="full">Alamat lengkap *<textarea id="personAddress" required maxlength="500" placeholder="Alamat domisili sesuai data personel"></textarea></label>
+          <label>Tempat lahir<input id="personBirthPlace" maxlength="120"></label>
+          <label>Tanggal lahir *<input id="personBirthDate" type="date" required></label>
           <label>Agama *<input id="personReligion" required list="religionOptions" maxlength="60" placeholder="Pilih atau ketik agama">
             <datalist id="religionOptions">
               <option value="Islam"><option value="Kristen Protestan"><option value="Katolik">
@@ -692,17 +690,25 @@ tbody tr:focus-within .name-link{color:#11234D}
               <option value="Kepercayaan terhadap Tuhan YME"><option value="Lainnya">
             </datalist>
           </label>
-          <label>Tanggal lahir *<input id="personBirthDate" type="date" required></label>
+          <label class="full">Alamat lengkap *<textarea id="personAddress" required maxlength="500" placeholder="Alamat domisili sesuai data personel"></textarea></label>
           <label>Nomor HP *<input id="personPhone" type="tel" required inputmode="tel" pattern="[0-9+() .-]{8,20}" maxlength="20" placeholder="08xxxxxxxxxx"></label>
+          <label>Alamat email<input id="personPersonalEmail" maxlength="160" type="email" autocomplete="off" placeholder="nama@contoh.com"><span class="form-hint">Email kontak, bukan pengaturan akun login.</span></label>
+
+          <div class="section-label">Data Keluarga</div>
           <label>Status perkawinan *
             <select id="personMaritalStatus" required>
               <option value="">Pilih status perkawinan</option>
-              <option value="Belum Kawin">Belum Kawin</option>
-              <option value="Kawin">Kawin</option>
+              <option value="Menikah">Menikah</option>
+              <option value="Belum Menikah">Belum Menikah</option>
               <option value="Cerai Hidup">Cerai Hidup</option>
               <option value="Cerai Mati">Cerai Mati</option>
             </select>
           </label>
+          <label>Nomor KK<input id="personFamilyCardNo" maxlength="16" inputmode="numeric" pattern="[0-9]{16}" placeholder="16 digit jika tersedia"></label>
+          <label>Nama ibu kandung<input id="personMotherName" maxlength="120"></label>
+          <label>Nama ayah kandung<input id="personFatherName" maxlength="120"></label>
+
+          <div class="section-label">Pendidikan dan Diklat</div>
           <label>Pendidikan terakhir *<input id="personEducation" required list="educationOptions" maxlength="80" placeholder="Contoh: SMA/SMK, D3, S1">
             <datalist id="educationOptions">
               <option value="SD"><option value="SMP"><option value="SMA/SMK">
@@ -710,6 +716,16 @@ tbody tr:focus-within .name-link{color:#11234D}
               <option value="D4/S1"><option value="S2"><option value="S3"><option value="Lainnya">
             </datalist>
           </label>
+          <label>Nama sekolah terakhir<input id="personSchoolName" maxlength="160"></label>
+          <label>Jurusan<input id="personMajor" maxlength="120"></label>
+          <label>Tahun lulus<input id="personGraduationYear" maxlength="4" inputmode="numeric" pattern="[0-9]{4}" placeholder="YYYY"></label>
+          <label>Lembaga diklat<input id="personTrainingInstitution" maxlength="160"></label>
+
+          <div class="section-label">Administrasi Personel</div>
+          <label>Nomor BPJS<input id="personBpjsNo" maxlength="40" inputmode="text"></label>
+          <label>Nomor JMO<input id="personJmoNo" maxlength="40" inputmode="text"></label>
+          <label>Nomor NPWP<input id="personNpwpNo" maxlength="40" inputmode="text"></label>
+          <label>TMT masuk *<input id="personTmt" type="date" required></label>
 
           <div class="section-label">Penempatan Personel</div>
           <label>Lokasi / Kategori Penempatan *
@@ -789,7 +805,7 @@ tbody tr:focus-within .name-link{color:#11234D}
             <label class="full">Pelanggaran<textarea id="personViolations" placeholder="Satu catatan per baris"></textarea></label>
           </div>
         </div>
-        <p class="hint">Semua data identitas, data pribadi, penempatan, kategori lisensi, jabatan, serta data SKP dan PAS wajib diisi. Ketiga foto wajib tersedia; saat edit, foto lama tetap digunakan jika tidak diganti. Catatan penghargaan dan pelanggaran bersifat opsional. Gunakan Putar / potong pada foto yang dipilih jika perlu. Foto dikompres otomatis hingga maksimal 950 KB per file.</p>
+        <p class="hint">Data bertanda * wajib diisi. Kolom tambahan tanpa * bersifat opsional dan dapat dilengkapi kemudian. Ketiga foto wajib tersedia; saat edit, foto lama tetap digunakan jika tidak diganti. Catatan penghargaan dan pelanggaran bersifat opsional. Gunakan Putar / potong pada foto yang dipilih jika perlu. Foto dikompres otomatis hingga maksimal 950 KB per file.</p>
         <div class="modal-actions"><button class="btn light" id="cancelModalBtn" type="button">Batal</button><button class="btn primary" type="submit">Simpan Data</button></div>
       </form>
     </div>
@@ -1213,6 +1229,7 @@ function viewerSafeRecord(p){
 }
 function applyPrivacyData(result){
   if(!result?.user)throw new Error("Server belum mengembalikan data akun.");
+  if(result.personnelSchemaVersion!==18)throw new Error("Backend V1.8 belum aktif. Hubungi Admin Utama untuk memperbarui Code.gs dan migrasi database.");
   const viewer=result.user.role==="pengguna";
   if(viewer&&result.privacyVersion!==2)throw new Error("Versi keamanan backend belum diperbarui. Hubungi Admin Utama.");
   const records=Array.isArray(result.people)?result.people:[];
@@ -1746,7 +1763,8 @@ function openEdit(id){
   setFormValue("personLicense",p.license);setFormValue("personPosition",p.position);
   setFormValue("personAddress",p.address);setFormValue("personReligion",p.religion);
   setFormValue("personBirthDate",p.birthDate);setFormValue("personPhone",p.phone);
-  setFormValue("personMaritalStatus",p.maritalStatus);setFormValue("personEducation",p.education);
+  setFormValue("personMaritalStatus",normalizeMaritalStatus(p.maritalStatus));setFormValue("personEducation",p.education);
+  EXTRA_PERSON_FIELDS.forEach(f=>setFormValue(extraPersonInputId(f[0]),p[f[0]]));
   setFormValue("personSkpNo",p.skpNo);setFormValue("personSkpIssued",p.skpIssued);setFormValue("personSkpExpiry",p.skpExpiry);
   setFormValue("personPasNo",p.pasNo);setFormValue("personPasExpiry",p.pasExpiry);
   const canEditKpi=isPrimaryAdmin();
@@ -1779,7 +1797,8 @@ async function savePerson(event){
     location:$("personLocation").value,regu:$("personRegu").value,license:$("personLicense").value,position:$("personPosition").value,
     address:$("personAddress").value.trim(),religion:$("personReligion").value.trim(),
     birthDate:$("personBirthDate").value,phone:$("personPhone").value.trim(),
-    maritalStatus:$("personMaritalStatus").value,education:$("personEducation").value.trim(),
+    maritalStatus:normalizeMaritalStatus($("personMaritalStatus").value),education:$("personEducation").value.trim(),
+    ...Object.fromEntries(EXTRA_PERSON_FIELDS.map(f=>[f[0],$(extraPersonInputId(f[0])).value.trim()])),
     skpNo:$("personSkpNo").value.trim(),skpIssued:$("personSkpIssued").value,skpExpiry:$("personSkpExpiry").value,
     pasNo:$("personPasNo").value.trim(),pasExpiry:$("personPasExpiry").value,
     // Catatan personil hanya boleh diubah Admin Utama. Role lain selalu mempertahankan catatan lama.
@@ -1811,6 +1830,7 @@ async function savePerson(event){
   for(const[label,value,inputId]of requiredFields){
     if(!String(value||"").trim()){toast(label+" wajib diisi.");$(inputId).focus();return}
   }
+  for(const field of EXTRA_PERSON_FIELDS){const error=extraPersonError(field,record[field[0]]);if(error){toast(error);$(extraPersonInputId(field[0])).focus();return}}
   if(!PLACEMENT_LOCATIONS.includes(record.location)){toast("Pilih lokasi / kategori penempatan yang tersedia.");$("personLocation").focus();return}
   if(!REGU_OPTIONS.includes(record.regu)){toast("Pilih Regu 1–4.");$("personRegu").focus();return}
   if(!["Basic Avsec","Junior Avsec","Senior Avsec"].includes(record.license)){toast("Pilih kategori lisensi yang tersedia.");$("personLicense").focus();return}
@@ -2187,12 +2207,39 @@ async function openProfile(id){
       ${canManageData()?`<section class="profile-personal-card">
         <h4>INFORMASI PRIBADI</h4>
         <div class="profile-personal-grid">
-          <div class="meta-item"><small>Alamat</small><strong>${esc(p.address||"—")}</strong></div>
-          <div class="meta-item"><small>Agama</small><strong>${esc(p.religion||"—")}</strong></div>
+          <div class="meta-item"><small>Tempat lahir</small><strong>${esc(p.birthPlace||"—")}</strong></div>
           <div class="meta-item"><small>Tanggal lahir</small><strong>${formatDate(p.birthDate)}</strong></div>
+          <div class="meta-item"><small>Agama</small><strong>${esc(p.religion||"—")}</strong></div>
+          <div class="meta-item"><small>Alamat</small><strong>${esc(p.address||"—")}</strong></div>
           <div class="meta-item"><small>Nomor HP</small><strong>${esc(p.phone||"—")}</strong></div>
-          <div class="meta-item"><small>Status perkawinan</small><strong>${esc(p.maritalStatus||"—")}</strong></div>
+          <div class="meta-item"><small>Alamat email</small><strong>${esc(p.personalEmail||"—")}</strong></div>
+        </div>
+      </section>
+      <section class="profile-personal-card">
+        <h4>DATA KELUARGA</h4>
+        <div class="profile-personal-grid">
+          <div class="meta-item"><small>Status perkawinan</small><strong>${esc(normalizeMaritalStatus(p.maritalStatus)||"—")}</strong></div>
+          <div class="meta-item"><small>Nomor KK</small><strong>${esc(p.familyCardNo||"—")}</strong></div>
+          <div class="meta-item"><small>Nama ibu kandung</small><strong>${esc(p.motherName||"—")}</strong></div>
+          <div class="meta-item"><small>Nama ayah kandung</small><strong>${esc(p.fatherName||"—")}</strong></div>
+        </div>
+      </section>
+      <section class="profile-personal-card">
+        <h4>PENDIDIKAN DAN DIKLAT</h4>
+        <div class="profile-personal-grid">
           <div class="meta-item"><small>Pendidikan terakhir</small><strong>${esc(p.education||"—")}</strong></div>
+          <div class="meta-item"><small>Nama sekolah terakhir</small><strong>${esc(p.schoolName||"—")}</strong></div>
+          <div class="meta-item"><small>Jurusan</small><strong>${esc(p.major||"—")}</strong></div>
+          <div class="meta-item"><small>Tahun lulus</small><strong>${esc(p.graduationYear||"—")}</strong></div>
+          <div class="meta-item"><small>Lembaga diklat</small><strong>${esc(p.trainingInstitution||"—")}</strong></div>
+        </div>
+      </section>
+      <section class="profile-personal-card">
+        <h4>ADMINISTRASI PERSONEL</h4>
+        <div class="profile-personal-grid">
+          <div class="meta-item"><small>Nomor BPJS</small><strong>${esc(p.bpjsNo||"—")}</strong></div>
+          <div class="meta-item"><small>Nomor JMO</small><strong>${esc(p.jmoNo||"—")}</strong></div>
+          <div class="meta-item"><small>Nomor NPWP</small><strong>${esc(p.npwpNo||"—")}</strong></div>
         </div>
       </section>`:""}
       <div class="profile-grid">
@@ -2230,16 +2277,28 @@ async function handleGoogleLogin(){
   }
 }
 // V1.7 — XLSX import. File parsing and compression are local; no external parsing service.
-const BULK_FIELDS=[
- ["name","NAMA_LENGKAP",120],["nip","NIP",30],["nik","NIK",16],["tmt","TMT_MASUK",10],
- ["location","LOKASI_PENEMPATAN",80],["regu","REGU",20],["address","ALAMAT",500],["religion","AGAMA",60],
- ["birthDate","TANGGAL_LAHIR",10],["phone","NO_HP",20],["maritalStatus","STATUS_PERKAWINAN",30],
- ["education","PENDIDIKAN_TERAKHIR",80],["license","LISENSI",30],["position","JABATAN",30],
- ["skpNo","NO_SKP",80],["skpIssued","TANGGAL_TERBIT_SKP",10],["skpExpiry","TANGGAL_AKHIR_SKP",10],
- ["pasNo","NO_PAS",80],["pasExpiry","MASA_BERLAKU_PAS",10]
-];
+const EXTRA_PERSON_FIELDS=[["birthPlace","TEMPAT_LAHIR","Tempat lahir",120],["motherName","NAMA_IBU_KANDUNG","Nama ibu kandung",120],["fatherName","NAMA_AYAH_KANDUNG","Nama ayah kandung",120],["familyCardNo","NO_KK","Nomor KK",16],["schoolName","NAMA_SEKOLAH_AKHIR","Nama sekolah terakhir",160],["major","JURUSAN","Jurusan",120],["graduationYear","TAHUN_LULUS","Tahun lulus",4],["trainingInstitution","LEMBAGA_DIKLAT","Lembaga diklat",160],["bpjsNo","NO_BPJS","Nomor BPJS",40],["jmoNo","NO_JMO","Nomor JMO",40],["npwpNo","NO_NPWP","Nomor NPWP",40],["personalEmail","ALAMAT_EMAIL","Alamat email",160]];
+const MARITAL_OPTIONS=["Menikah","Belum Menikah","Cerai Hidup","Cerai Mati"];
+function extraPersonInputId(key){return "person"+key[0].toUpperCase()+key.slice(1)}
+function normalizeMaritalStatus(value){
+  const raw=String(value??"").trim(),key=raw.toLowerCase().replace(/\s+/g," ");
+  const map={"kawin":"Menikah","menikah":"Menikah","belum kawin":"Belum Menikah","belum menikah":"Belum Menikah","cerai hidup":"Cerai Hidup","ceria hidup":"Cerai Hidup","cerai mati":"Cerai Mati"};
+  return Object.prototype.hasOwnProperty.call(map,key)?map[key]:raw;
+}
+function extraPersonError(field,value){
+  const [key,header,label,max]=field,v=String(value??"").trim();
+  if(!v)return "";
+  if(v.length>max||/^=/.test(v)||/[\u0000-\u001f\u007f]/.test(v))return label+" tidak valid.";
+  if(key==="familyCardNo"&&!/^\d{16}$/.test(v))return "Nomor KK harus tepat 16 digit.";
+  const currentYear=Number(new Intl.DateTimeFormat("en",{year:"numeric",timeZone:"Asia/Jakarta"}).format(new Date()));
+  if(key==="graduationYear"&&(!/^\d{4}$/.test(v)||Number(v)<1900||Number(v)>currentYear))return "Tahun lulus harus 4 digit dan tidak melebihi tahun berjalan.";
+  if(key==="personalEmail"&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))return "Format alamat email tidak valid.";
+  return "";
+}
+const BULK_FIELDS=[["name","NAMA_LENGKAP",120],["nip","NIP",30],["nik","NIK",16],["birthPlace","TEMPAT_LAHIR",120],["birthDate","TANGGAL_LAHIR",10],["religion","AGAMA",60],["address","ALAMAT",500],["phone","NO_HP",20],["personalEmail","ALAMAT_EMAIL",160],["maritalStatus","STATUS_PERKAWINAN",30],["familyCardNo","NO_KK",16],["motherName","NAMA_IBU_KANDUNG",120],["fatherName","NAMA_AYAH_KANDUNG",120],["education","PENDIDIKAN_TERAKHIR",80],["schoolName","NAMA_SEKOLAH_AKHIR",160],["major","JURUSAN",120],["graduationYear","TAHUN_LULUS",4],["trainingInstitution","LEMBAGA_DIKLAT",160],["bpjsNo","NO_BPJS",40],["jmoNo","NO_JMO",40],["npwpNo","NO_NPWP",40],["tmt","TMT_MASUK",10],["location","LOKASI_PENEMPATAN",80],["regu","REGU",20],["license","LISENSI",30],["position","JABATAN",30],["skpNo","NO_SKP",80],["skpIssued","TANGGAL_TERBIT_SKP",10],["skpExpiry","TANGGAL_AKHIR_SKP",10],["pasNo","NO_PAS",80],["pasExpiry","MASA_BERLAKU_PAS",10]];
+const BULK_OPTIONAL_KEYS=new Set(EXTRA_PERSON_FIELDS.map(f=>f[0]));
 const BULK_DATE_KEYS=new Set(["tmt","birthDate","skpIssued","skpExpiry","pasExpiry"]);
-const BULK_TEXT_IDS=new Set(["nip","nik","phone","skpNo","pasNo"]);
+const BULK_TEXT_IDS=new Set(["nip","nik","phone","skpNo","pasNo","familyCardNo","bpjsNo","jmoNo","npwpNo"]);
 const BULK_MAX=500;
 let bulkRows=[],bulkFiles=[],bulkBusy=false,bulkGeneration=0,bulkStop=false,bulkHalted=false;
 let bulkFileNotice="";
@@ -2263,9 +2322,9 @@ function bxTemplate(){
  const head=BULK_FIELDS.map((f,i)=>'<c r="'+bxCol(i)+'1" s="2" t="inlineStr"><is><t>'+bxXml(f[1])+'</t></is></c>').join("");
  const cols=BULK_FIELDS.map((f,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+(f[0]==="address"?44:Math.max(19,f[1].length+3))+'" style="1" customWidth="1"/>').join("");
  const rules=[
-  ["E",PLACEMENT_LOCATIONS],["F",REGU_OPTIONS],["K",["Belum Kawin","Kawin","Cerai Hidup","Cerai Mati"]],
-  ["M",["Basic Avsec","Junior Avsec","Senior Avsec"]],["N",["Anggota Avsec","Komandan Regu"]]
- ];
+  ["location",PLACEMENT_LOCATIONS],["regu",REGU_OPTIONS],["maritalStatus",MARITAL_OPTIONS],
+  ["license",["Basic Avsec","Junior Avsec","Senior Avsec"]],["position",["Anggota Avsec","Komandan Regu"]]
+ ].map(([key,opts])=>[bxCol(BULK_FIELDS.findIndex(f=>f[0]===key)),opts]);
  const validations=rules.map(([col,opts])=>'<dataValidation type="list" allowBlank="1" showErrorMessage="1" sqref="'+col+'2:'+col+'501"><formula1>'+bxXml('"'+opts.join(",")+'"')+'</formula1></dataValidation>').join("");
  const a='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
  return bxZip({
@@ -2274,7 +2333,7 @@ function bxTemplate(){
   "xl/workbook.xml":a+'<workbook xmlns="'+ns+'" xmlns:r="'+rel+'"><sheets><sheet name="PERSONEL" sheetId="1" r:id="rId1"/></sheets></workbook>',
   "xl/_rels/workbook.xml.rels":a+'<Relationships xmlns="'+p+'"><Relationship Id="rId1" Type="'+rel+'/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="'+rel+'/styles" Target="styles.xml"/></Relationships>',
   "xl/styles.xml":a+'<styleSheet xmlns="'+ns+'"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF11234D"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="49" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="49" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>',
-  "xl/worksheets/sheet1.xml":a+'<worksheet xmlns="'+ns+'"><dimension ref="A1:S501"/><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="15"/><cols>'+cols+'</cols><sheetData><row r="1" ht="22" customHeight="1">'+head+'</row></sheetData><autoFilter ref="A1:S501"/><dataValidations count="'+rules.length+'">'+validations+'</dataValidations></worksheet>'
+  "xl/worksheets/sheet1.xml":a+'<worksheet xmlns="'+ns+'"><dimension ref="A1:'+bxCol(BULK_FIELDS.length-1)+'501"/><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="15"/><cols>'+cols+'</cols><sheetData><row r="1" ht="22" customHeight="1">'+head+'</row></sheetData><autoFilter ref="A1:'+bxCol(BULK_FIELDS.length-1)+'501"/><dataValidations count="'+rules.length+'">'+validations+'</dataValidations></worksheet>'
  });
 }
 function bulkDownload(){
@@ -2362,7 +2421,7 @@ async function bxRead(file){
  const header=rows.find(x=>x.getAttribute("r")==="1");if(!header)throw new Error("Header harus berada di baris 1 template.");
  const headers=rowCells(header),map=new Map();
  for(const [col,c] of headers){if(c.formula||c.error)throw new Error("Header tidak boleh berisi rumus.");const key=c.value.toUpperCase();if(!key)continue;if(map.has(key))throw new Error("Header ganda: "+key);map.set(key,col)}
- const missing=BULK_FIELDS.filter(f=>!map.has(f[1])).map(f=>f[1]);if(missing.length)throw new Error("Kolom belum sesuai template: "+missing.join(", "));
+ const missing=BULK_FIELDS.filter(f=>!BULK_OPTIONAL_KEYS.has(f[0])&&!map.has(f[1])).map(f=>f[1]);if(missing.length)throw new Error("Kolom belum sesuai template: "+missing.join(", "));
  const parsed=[];
  for(const row of rows){
   const rowNo=Number(row.getAttribute("r"));if(rowNo===1)continue;if(!Number.isInteger(rowNo)||rowNo<2)throw new Error("Nomor baris tidak valid.");
@@ -2375,7 +2434,8 @@ async function bxRead(file){
    if(c.formula||c.error)errors.push(label+": rumus/tipe sel tidak diizinkan");
    if(BULK_TEXT_IDS.has(key)&&c.numeric)errors.push(label+": gunakan format Teks, isi ulang dari sumber asli");
    if(BULK_DATE_KEYS.has(key)&&value){value=bxDate(value,c.numeric,date1904);if(!value)errors.push(label+": tanggal tidak valid")}
-   if(!value)errors.push(label+": wajib diisi");
+   if(key==="maritalStatus")value=normalizeMaritalStatus(value);
+   if(!value&&!BULK_OPTIONAL_KEYS.has(key))errors.push(label+": wajib diisi");
    else if(value.length>max||/^=/.test(value)||/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/.test(value))errors.push(label+": nilai tidak valid");
    record[key]=value;
   }
@@ -2417,7 +2477,8 @@ function bulkRecheck(){
   if(!REGU_OPTIONS.includes(p.regu))e.push("Regu tidak sesuai pilihan");
   if(!["Basic Avsec","Junior Avsec","Senior Avsec"].includes(p.license))e.push("Lisensi tidak sesuai pilihan");
   if(!["Anggota Avsec","Komandan Regu"].includes(p.position))e.push("Jabatan tidak sesuai pilihan");
-  if(!["Belum Kawin","Kawin","Cerai Hidup","Cerai Mati"].includes(p.maritalStatus))e.push("Status perkawinan tidak sesuai pilihan");
+  if(!MARITAL_OPTIONS.includes(p.maritalStatus))e.push("Status perkawinan tidak sesuai pilihan");
+  for(const field of EXTRA_PERSON_FIELDS){const error=extraPersonError(field,p[field[0]]);if(error)e.push(error)}
   if(p.birthDate>new Date().toLocaleDateString("sv-SE",{timeZone:"Asia/Jakarta"}))e.push("Tanggal lahir melewati hari ini");
   if(p.skpIssued>p.skpExpiry)e.push("Masa berlaku SKP tidak valid");
   for(const [type,label] of [["person","FOTO"],["skp","SKP"],["pas","PAS"]]){
