@@ -439,6 +439,33 @@ tbody tr:focus-within .name-link{color:#11234D}
 @media(prefers-reduced-motion:reduce){tbody tr>td{transition:none}}
 
 .manual-date-field{display:flex;flex-direction:column;gap:5px}.manual-zero-option{display:flex!important;align-items:center;gap:7px;font-size:12px!important;font-weight:500!important;margin-top:5px}.manual-zero-option input[type="checkbox"]{width:16px!important;height:16px!important;min-height:0!important;padding:0!important;margin:0;accent-color:#008398;flex-shrink:0}.manual-zero-option.hidden{display:none!important}
+
+/* V1.8.7 compact grouped navigation */
+.sidebar{width:248px;flex-basis:248px;overflow-y:auto;overflow-x:hidden;z-index:10}
+.sidebar nav{display:flex;flex-direction:column;gap:7px;flex:none}
+.nav-group{min-width:0}
+.nav-group-trigger{width:100%;white-space:normal;line-height:1.2}
+.nav-group-trigger>span:first-of-type{flex:1}
+.nav-chevron{margin-left:auto;font-size:25px;line-height:1;transition:transform .14s}
+.nav-group.open>.nav-group-trigger{background:#ffffff12}
+.nav-group.open>.nav-group-trigger.active{background:linear-gradient(105deg,#00a5b5,#008398)}
+.nav-group.open .nav-chevron{transform:rotate(90deg)}
+.nav-submenu{display:none;background:#11234d;border:1px solid #ffffff35;border-radius:12px;padding:6px;box-shadow:0 12px 30px #07122b55;z-index:1000;width:224px}
+.nav-group.open>.nav-submenu{display:flex;flex-direction:column;gap:2px;position:fixed}
+.nav-submenu .nav-btn{font-size:14px;min-height:40px;padding:9px 10px;white-space:normal;width:100%;gap:9px}
+.nav-submenu .ui-icon{width:18px;height:18px;flex-shrink:0}
+.nav-install{margin-top:auto;padding-top:18px}.nav-install .nav-btn{width:100%}.side-bottom{margin-top:0}
+.rotation-tabs{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}
+.rotation-form{padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:15px;align-items:start}
+.rotation-form label{display:flex;flex-direction:column;gap:6px;font-weight:650}
+.rotation-form .full{grid-column:1/-1}
+.rotation-upload{border:1px dashed #9bafc5;border-radius:12px;background:#eef3f8;padding:18px}
+.rotation-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.rotation-summary>div{background:#fff;border:1px solid #dfe5ec;border-radius:12px;padding:13px;color:#172644}
+.rotation-summary strong{display:block;font-size:28px;color:#11234d}.rotation-summary .valid strong{color:#008b9f}.rotation-summary .invalid strong{color:#c94c4c}
+.rotation-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+@media(max-width:760px){.sidebar{width:100%;flex-basis:auto;overflow:visible}.sidebar nav{display:grid;grid-template-columns:1fr 1fr;overflow:visible;gap:5px}.nav-group{display:contents}.nav-group-trigger{width:100%;font-size:13px;min-height:42px;padding:8px}.nav-group.open>.nav-submenu{position:static;grid-column:1/-1;width:100%;padding:5px;box-shadow:none}.sidebar nav>.nav-btn{width:100%;white-space:normal}.nav-install{margin:0;padding:3px 0 0}.nav-install .nav-btn{width:auto}.rotation-form{grid-template-columns:1fr}.rotation-summary{grid-template-columns:1fr 1fr}}
+
 </style>
 </head>
 <body>
@@ -472,18 +499,8 @@ tbody tr:focus-within .name-link{color:#11234D}
   <aside class="sidebar">
     <div class="brand"><div class="brand-logo"><span class="ias-logo-image" role="img" aria-label="IAS Support"></span></div></div>
     <div class="nav-caption">MENU UTAMA</div>
-    <nav>
-      <button class="nav-btn active" data-page="dashboard"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-7h6v7"/></svg> Dashboard</button>
-      <button class="nav-btn" data-page="analytics"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V13M9 20V9M14 20V5M19 20V2"/></svg> Analitik Personel</button>
-      <button class="nav-btn" data-page="personel"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M2 21v-3a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v3M16 5a3 3 0 0 1 0 6m3 3a5 5 0 0 1 3 4v3"/></svg> Data Personel</button>
-      <button class="nav-btn" data-page="skp"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg> Monitoring SKP</button>
-      <button class="nav-btn" data-page="pas"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="15" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M5 17a3 3 0 0 1 6 0m3-7h5m-5 4h5"/></svg> Monitoring PAS</button>
-      <button class="nav-btn" data-page="kpi"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="m12 12 8-8m0 0V1m0 3h3"/></svg> Catatan Personil</button>
-      <button class="nav-btn superadmin-only hidden" data-page="exit-history"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.5-6.2L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg><span>Riwayat Personel</span></button>
-      <button class="nav-btn superadmin-only hidden" data-page="accounts"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M10 2h4l1 3 3 1 3-1 2 4-2 3 1 3-2 4-3-1-3 2-1 2H9l-1-3-3-1-3 1-2-4 2-3-1-3 2-4 3 1 3-2z" transform="translate(1 1) scale(.92)"/></svg> Manajemen Akun</button>
-      <button class="nav-btn superadmin-only hidden" data-page="activity"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8m-8 4h8m-8 4h5"/></svg> Activity Log</button>
-      <button id="installAppBtn" class="nav-btn install-btn hidden" type="button"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></svg> Pasang aplikasi</button>
-    </nav>
+    <nav aria-label="Menu utama"><button class="nav-btn active" data-page="dashboard"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-7h6v7"/></svg> Dashboard</button><div class="nav-group"><button type="button" class="nav-btn nav-group-trigger" aria-expanded="false" aria-controls="nav-personel"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M2 21v-3a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v3M16 5a3 3 0 0 1 0 6m3 3a5 5 0 0 1 3 4v3"/></svg><span>Personel</span><span class="nav-chevron" aria-hidden="true">›</span></button><div class="nav-submenu" id="nav-personel"><button class="nav-btn" data-page="personel"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M2 21v-3a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v3M16 5a3 3 0 0 1 0 6m3 3a5 5 0 0 1 3 4v3"/></svg> Data Personel</button><button class="nav-btn" data-page="analytics"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V13M9 20V9M14 20V5M19 20V2"/></svg> Analitik Personel</button><button class="nav-btn" data-page="kpi"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="m12 12 8-8m0 0V1m0 3h3"/></svg> Catatan Personil</button><button type="button" class="nav-btn superadmin-only hidden" data-page="rotation"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h15l-4-4m4 4-4 4M20 17H5l4 4m-4-4 4-4"/></svg> Rotasi Personil</button><button class="nav-btn superadmin-only hidden" data-page="exit-history"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.5-6.2L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg><span>Riwayat Resign / BKK</span></button></div></div><div class="nav-group"><button type="button" class="nav-btn nav-group-trigger" aria-expanded="false" aria-controls="nav-dokumen"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg><span>Monitoring Dokumen</span><span class="nav-chevron" aria-hidden="true">›</span></button><div class="nav-submenu" id="nav-dokumen"><button class="nav-btn" data-page="skp"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg> Monitoring SKP</button><button class="nav-btn" data-page="pas"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="15" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M5 17a3 3 0 0 1 6 0m3-7h5m-5 4h5"/></svg> Monitoring PAS</button></div></div><div class="nav-group superadmin-only hidden"><button type="button" class="nav-btn nav-group-trigger" aria-expanded="false" aria-controls="nav-admin"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M10 2h4l1 3 3 1 3-1 2 4-2 3 1 3-2 4-3-1-3 2-1 2H9l-1-3-3-1-3 1-2-4 2-3-1-3 2-4 3 1 3-2z" transform="translate(1 1) scale(.92)"/></svg><span>Administrasi</span><span class="nav-chevron" aria-hidden="true">›</span></button><div class="nav-submenu" id="nav-admin"><button class="nav-btn superadmin-only hidden" data-page="accounts"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M10 2h4l1 3 3 1 3-1 2 4-2 3 1 3-2 4-3-1-3 2-1 2H9l-1-3-3-1-3 1-2-4 2-3-1-3 2-4 3 1 3-2z" transform="translate(1 1) scale(.92)"/></svg> Manajemen Akun</button><button class="nav-btn superadmin-only hidden" data-page="activity"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8m-8 4h8m-8 4h5"/></svg> Activity Log</button></div></div>    </nav>
+    <div class="nav-install"><button id="installAppBtn" class="nav-btn install-btn hidden" type="button"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></svg> Pasang aplikasi</button></div>
     <div class="side-bottom"><span>Prepared by</span><strong>QC HSE Licensed</strong></div>
     <div class="account"><div class="avatar" id="userAvatar">AD</div><div class="account-meta"><strong id="userName">Administrator</strong><small id="userRole">Administrator</small></div><button class="btn light" id="logoutBtn">Keluar</button></div>
   </aside>
@@ -608,6 +625,22 @@ tbody tr:focus-within .name-link{color:#11234D}
         </div>
         <p class="hint">Data lengkap berarti seluruh data personel terisi dengan nilai asli, nomor dan tanggal dokumen valid, serta tiga foto tersedia. Nilai 0 dihitung sebagai belum lengkap. Masa berlaku dokumen dipantau terpisah.</p>
       </section>
+      <section id="page-rotation" class="page">
+        <div class="page-heading"><div><h1>Rotasi Personil Massal</h1><p>Perbarui penempatan melalui Excel · khusus Admin Utama.</p></div></div>
+        <div class="rotation-tabs"><button id="rotationTabImport" class="btn primary" type="button">Import Rotasi</button><button id="rotationTabHistory" class="btn light" type="button">Riwayat Rotasi</button></div>
+        <div id="rotationImportPanel">
+          <article class="panel"><div class="panel-head"><h3>Import Excel</h3><button type="button" id="rotationTemplate" class="btn light">Unduh Template Excel</button></div>
+          <div class="rotation-form"><label class="rotation-upload full">Pilih Excel (.xlsx)<input type="file" id="rotationFile" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"><span class="hint">Kolom: NIP, NAMA PERSONIL, PENEMPATAN BARU. NIP dalam format teks. Maksimal 2.000 personil per file.</span></label><label>TMT Rotasi *<input type="date" id="rotationDate" required></label><label>Keterangan Rotasi<input id="rotationReason" maxlength="500" placeholder="Keterangan (opsional)"></label><div class="rotation-actions full"><button type="button" id="rotationValidate" class="btn primary" disabled>Validasi Data</button></div></div>
+          </article>
+          <p id="rotationMessage" class="audit-status" role="status" aria-live="polite"></p>
+          <div class="rotation-summary"><div>Total data<strong id="rotationTotal">0</strong></div><div class="valid">Siap<strong id="rotationValid">0</strong></div><div class="invalid">Perlu diperbaiki<strong id="rotationInvalid">0</strong></div><div>Tidak berubah<strong id="rotationUnchanged">0</strong></div></div>
+          <article class="panel"><div class="panel-head"><h3>Preview Rotasi</h3><button type="button" class="btn primary" id="rotationCommit" disabled>Proses rotasi 0 personil</button></div><div class="table-wrap" style="max-height:540px;overflow:auto"><table><thead><tr><th>Baris Excel</th><th>NIP</th><th>Nama</th><th>Penempatan Lama</th><th>Penempatan Baru</th><th>Validasi</th></tr></thead><tbody id="rotationPreviewRows"></tbody></table></div></article>
+        </div>
+        <div id="rotationHistoryPanel" class="hidden">
+          <div class="toolbar"><input type="search" id="rotationSearch" maxlength="120" placeholder="Cari NIP, nama, penempatan atau batch"><button id="rotationHistoryFind" class="btn light" type="button">Cari / Perbarui</button></div>
+          <article class="panel"><div class="panel-head"><h3>Riwayat Rotasi</h3></div><p id="rotationHistoryMessage" class="audit-status" role="status"></p><div class="table-wrap"><table><thead><tr><th>NIP</th><th>Nama</th><th>Lama</th><th>Baru</th><th>TMT</th><th>Keterangan</th><th>Admin</th><th>Waktu WIB</th><th>Status</th><th>ID Batch</th></tr></thead><tbody id="rotationHistoryRows"></tbody></table></div><div class="audit-pager"><button type="button" id="rotationMore" class="btn light" disabled>Muat lebih banyak</button></div></article>
+        </div>
+      </section>
       <section id="page-exit-history" class="page">
         <div class="page-heading"><div><h1>Riwayat Personel</h1><p>Riwayat personel keluar karena Resign dan BKK.</p></div><button id="exitRefresh" type="button" class="btn primary">↺ Perbarui</button></div>
         <div class="toolbar"><input id="exitSearch" type="search" placeholder="Cari nama atau NIK..." maxlength="160" aria-label="Cari nama atau NIK"><select id="exitFilter" aria-label="Jenis keluar"><option value="">Semua jenis</option><option value="Resign">Resign</option><option value="BKK">BKK</option></select></div>
@@ -621,7 +654,7 @@ tbody tr:focus-within .name-link{color:#11234D}
         <div class="page-heading"><div><h1>Activity Log</h1><p>Riwayat akses sesi dan transaksi API. Khusus Admin Utama · waktu WIB.</p></div><button id="auditRefresh" type="button" class="btn primary">↺ Perbarui</button></div>
         <form id="auditFilterForm" class="audit-toolbar">
           <label>Pencarian<input id="auditSearch" placeholder="Nama, email, NIP atau target" maxlength="160"></label>
-          <label>Aksi<select id="auditAction"><option value="">Semua aksi</option><option value="AKSES_SESI">Akses sesi</option><option value="TAMBAH_PERSONEL">Tambah personel</option><option value="IMPORT_PERSONEL">Import personel</option><option value="EDIT_PERSONEL">Edit personel</option><option value="UPDATE_SKP">Update SKP</option><option value="UPDATE_PAS">Update PAS</option><option value="EDIT_FOTO">Edit foto</option><option value="HAPUS_PERSONEL">Personel keluar / hapus</option><option value="TAMBAH_AKUN">Tambah akun</option><option value="STATUS_AKUN">Status akun</option></select></label>
+          <label>Aksi<select id="auditAction"><option value="">Semua aksi</option><option value="AKSES_SESI">Akses sesi</option><option value="TAMBAH_PERSONEL">Tambah personel</option><option value="IMPORT_PERSONEL">Import personel</option><option value="ROTASI_MASSAL">Rotasi massal</option><option value="EDIT_PERSONEL">Edit personel</option><option value="UPDATE_SKP">Update SKP</option><option value="UPDATE_PAS">Update PAS</option><option value="EDIT_FOTO">Edit foto</option><option value="HAPUS_PERSONEL">Personel keluar / hapus</option><option value="TAMBAH_AKUN">Tambah akun</option><option value="STATUS_AKUN">Status akun</option></select></label>
           <label>Status<select id="auditStatus"><option value="">Semua status</option><option value="BERHASIL">Berhasil</option><option value="DIPROSES">Diproses</option><option value="GAGAL/PERIKSA">Gagal / periksa</option></select></label>
           <label>Dari tanggal<input id="auditFrom" type="date"></label><label>Sampai tanggal<input id="auditTo" type="date"></label>
           <button type="submit" class="btn light">Terapkan</button>
@@ -1015,7 +1048,7 @@ function resetAllTablePages(){Object.keys(tablePages).forEach(resetTablePage)}
 async function backendCall(action,payload={}){
   const session=sessionVersion;
   const started=performance.now();
-  const write=["bulkImportPerson","savePerson","updateSkp","updatePas","updatePhoto","deletePerson","createAccount","toggleAccount"].includes(action);
+  const write=["bulkImportPerson","importRotation","savePerson","updateSkp","updatePas","updatePhoto","deletePerson","createAccount","toggleAccount"].includes(action);
   if(write){dataMutationVersion++;pendingMutations++}
   try{
     const result=await requestBackend(action,payload);
@@ -1265,7 +1298,7 @@ function viewerSafeRecord(p){
 }
 function applyPrivacyData(result){
   if(!result?.user)throw new Error("Server belum mengembalikan data akun.");
-  if(result.personnelSchemaVersion!==183||result.partialBulkImportVersion!==1||result.exitHistoryVersion!==1||result.manualRequiredVersion!==1||result.genderOptionsVersion!==1||result.bulkNormalizationVersion!==1)throw new Error("Backend V1.8.6 belum aktif. Hubungi Admin Utama untuk migrasi dan deploy Code.gs.");
+  if(result.personnelSchemaVersion!==183||result.partialBulkImportVersion!==1||result.exitHistoryVersion!==1||result.manualRequiredVersion!==1||result.genderOptionsVersion!==1||result.bulkNormalizationVersion!==1||result.rotationVersion!==1)throw new Error("Backend V1.8.7 belum aktif. Hubungi Admin Utama untuk migrasi dan deploy Code.gs.");
   const viewer=result.user.role==="pengguna";
   if(viewer&&result.privacyVersion!==2)throw new Error("Versi keamanan backend belum diperbarui. Hubungi Admin Utama.");
   const records=Array.isArray(result.people)?result.people:[];
@@ -1273,7 +1306,7 @@ function applyPrivacyData(result){
   accounts=result.user.role==="admin_utama"&&Array.isArray(result.accounts)?result.accounts:[];
 }
 function clearPrivateUi(){
-  bulkClose(true);closeExitModal(true);clearExitHistory();closeProfile();closeImageLightbox(true);closePersonModal(true);closeDocumentUpdate(true);
+  rotationReset();closeNavGroups();bulkClose(true);closeExitModal(true);clearExitHistory();closeProfile();closeImageLightbox(true);closePersonModal(true);closeDocumentUpdate(true);
   ["personForm","docUpdateForm","accountForm"].forEach(id=>$(id).reset());
   ["peopleRows","skpRows","pasRows","kpiRows","accountRows","dashboardSkpRows","dashboardPasRows","profileContent"].forEach(id=>$(id).replaceChildren());
   ["analyticsLocations","skpStatusLegend","pasStatusLegend"].forEach(id=>$(id).replaceChildren());
@@ -1296,7 +1329,9 @@ function placementMatches(p,location,regu){
 }
 function emptyRow(n,msg="Belum ada data."){return`<tr><td colspan="${n}"><div class="empty"><strong>${esc(msg)}</strong>Data akan tampil setelah tersedia.</div></td></tr>`}
 function setPage(page){
-  if(["accounts","activity","exit-history"].includes(page)&&!isPrimaryAdmin())page="dashboard";
+  if(["accounts","activity","exit-history","rotation"].includes(page)&&!isPrimaryAdmin())page="dashboard";
+  if(activePage==="rotation"&&page!=="rotation"&&rotationBusy&&isPrimaryAdmin()){toast("Tunggu proses rotasi selesai.");return;}
+  if(activePage==="rotation"&&page!=="rotation")rotationReset();
   if(activePage==="activity"&&page!=="activity")clearAuditView();
   if(activePage==="exit-history"&&page!=="exit-history")clearExitHistory();
   activePage=page;
@@ -1310,6 +1345,7 @@ function setPage(page){
     x.classList.toggle("active",x.dataset.page===page)
   );
 
+  syncNavGroup(page);
   const dashboardHeader=page==="dashboard";
   $("topTitle").textContent=dashboardHeader?"Dashboard":"DATABASE SCREENING SECURITY";
   $("topTitle").classList.toggle("database-header-title",!dashboardHeader);
@@ -1318,6 +1354,7 @@ function setPage(page){
   $("dashboardDate").textContent=new Intl.DateTimeFormat("id-ID",{weekday:"short",day:"numeric",month:"short",year:"numeric",timeZone:"Asia/Jakarta"}).format(new Date());
   if(page==="activity"){resetAuditPage();loadAuditPage(null);}
   else if(page==="exit-history")loadExitHistory();
+  else if(page==="rotation"){if(!$("rotationDate").value)rotationReset();else rotationRender();}
   else renderAll();
 }
 function canManageData(){return currentUser?.role==="admin_utama"||currentUser?.role==="admin_2"}
@@ -1326,7 +1363,7 @@ function roleLabel(role){return role==="admin_utama"?"Admin Utama":role==="admin
 function readSavedPage(){
   try{
     const page=sessionStorage.getItem(ACTIVE_PAGE_KEY)||"dashboard";
-    return ["dashboard","analytics","personel","skp","pas","kpi","accounts","activity","exit-history"].includes(page)?page:"dashboard";
+    return ["dashboard","analytics","personel","skp","pas","kpi","accounts","activity","exit-history","rotation"].includes(page)?page:"dashboard";
   }catch(error){
     console.warn("Tidak dapat membaca menu terakhir:",error);
     return "dashboard";
@@ -1477,7 +1514,7 @@ async function refreshAppData({automatic=false}={}){
   setRoleViewLabels();
   document.querySelectorAll(".manager-only").forEach(x=>x.classList.toggle("hidden",!canManageData()));
   document.querySelectorAll(".superadmin-only").forEach(x=>x.classList.toggle("hidden",!isPrimaryAdmin()));
-  if(["accounts","activity","exit-history"].includes(activePage)&&!isPrimaryAdmin()){
+  if(["accounts","activity","exit-history","rotation"].includes(activePage)&&!isPrimaryAdmin()){
     clearAuditView();setPage("dashboard");
   }else renderAll();
   return result;
@@ -1709,7 +1746,7 @@ function renderAnalytics(){
   const awards=rows.reduce((n,p)=>n+(p.awards||[]).length,0),violations=rows.reduce((n,p)=>n+(p.violations||[]).length,0);
   renderAnalyticsBars("analyticsKpi",[{label:"Penghargaan",count:awards,color:"blue"},{label:"Pelanggaran",count:violations,color:"danger"}],awards+violations);
 }
-const AUDIT_ACTION_LABELS={AKSES_SESI:"Akses sesi",TAMBAH_PERSONEL:"Tambah personel",IMPORT_PERSONEL:"Import personel",EDIT_PERSONEL:"Edit personel",UPDATE_SKP:"Update SKP",UPDATE_PAS:"Update PAS",EDIT_FOTO:"Edit foto",HAPUS_PERSONEL:"Personel keluar / hapus",TAMBAH_AKUN:"Tambah akun",STATUS_AKUN:"Status akun"};
+const AUDIT_ACTION_LABELS={AKSES_SESI:"Akses sesi",TAMBAH_PERSONEL:"Tambah personel",IMPORT_PERSONEL:"Import personel",ROTASI_MASSAL:"Rotasi massal",EDIT_PERSONEL:"Edit personel",UPDATE_SKP:"Update SKP",UPDATE_PAS:"Update PAS",EDIT_FOTO:"Edit foto",HAPUS_PERSONEL:"Personel keluar / hapus",TAMBAH_AKUN:"Tambah akun",STATUS_AKUN:"Status akun"};
 let auditRequest=0,auditCursors=[null],auditPage=0,auditNextCursor=null,auditActiveFilters=null;
 function clearAuditView(){
   auditRequest++;auditCursors=[null];auditPage=0;auditNextCursor=null;auditActiveFilters=null;
@@ -1758,7 +1795,7 @@ function renderAll(){
   if(activePage==="dashboard")renderDashboard();
   else if(activePage==="accounts")renderAccounts();
   else if(activePage==="analytics")renderAnalytics();
-  else if(activePage==="activity"||activePage==="exit-history")return;
+  else if(activePage==="activity"||activePage==="exit-history"||activePage==="rotation")return;
   else renderTable(activePage==="personel"?"people":activePage);
   console.info("[IAS render]",activePage,Math.round(performance.now()-started)+" ms");
 }
@@ -2533,23 +2570,24 @@ function bxZip(files){
  }
  const e=new Uint8Array(22),v=new DataView(e.buffer);v.setUint32(0,0x06054b50,true);v.setUint16(8,centers.length,true);v.setUint16(10,centers.length,true);v.setUint32(12,centerLength,true);v.setUint32(16,pos,true);return new Blob([...chunks,...centers,e],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
 }
-function bxTemplate(){
+function bxTemplate(rotation=false){
+ const fields=rotation?ROTATION_FIELDS:BULK_FIELDS, last=rotation?2001:501;
  const ns="http://schemas.openxmlformats.org/spreadsheetml/2006/main",rel="http://schemas.openxmlformats.org/officeDocument/2006/relationships",p="http://schemas.openxmlformats.org/package/2006/relationships";
- const head=BULK_FIELDS.map((f,i)=>'<c r="'+bxCol(i)+'1" s="2" t="inlineStr"><is><t>'+bxXml(f[1])+'</t></is></c>').join("");
- const cols=BULK_FIELDS.map((f,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+(f[0]==="address"?44:Math.max(19,f[1].length+3))+'" style="1" customWidth="1"/>').join("");
- const rules=[
+ const head=fields.map((f,i)=>'<c r="'+bxCol(i)+'1" s="2" t="inlineStr"><is><t>'+bxXml(rotation?f[1].replace(/_/g," "):f[1])+'</t></is></c>').join("");
+ const cols=fields.map((f,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+(f[0]==="address"?44:Math.max(19,f[1].length+3))+'" style="1" customWidth="1"/>').join("");
+ const rules=(rotation?[["location",PLACEMENT_LOCATIONS]]:[
   ["location",PLACEMENT_LOCATIONS],["regu",REGU_OPTIONS],["maritalStatus",MARITAL_OPTIONS],["gender",GENDER_OPTIONS],
   ["license",["Basic Avsec","Junior Avsec","Senior Avsec"]],["position",["Anggota Avsec","Komandan Regu"]]
- ].map(([key,opts])=>[bxCol(BULK_FIELDS.findIndex(f=>f[0]===key)),opts]);
- const validations=rules.map(([col,opts])=>'<dataValidation type="list" allowBlank="1" showErrorMessage="1" sqref="'+col+'2:'+col+'501"><formula1>'+bxXml('"'+opts.join(",")+'"')+'</formula1></dataValidation>').join("");
+ ]).map(([key,opts])=>[bxCol(fields.findIndex(f=>f[0]===key)),opts]);
+ const validations=rules.map(([col,opts])=>'<dataValidation type="list" allowBlank="1" showErrorMessage="1" sqref="'+col+'2:'+col+last+'"><formula1>'+bxXml('"'+opts.join(",")+'"')+'</formula1></dataValidation>').join("");
  const a='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
  return bxZip({
   "[Content_Types].xml":a+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>',
   "_rels/.rels":a+'<Relationships xmlns="'+p+'"><Relationship Id="rId1" Type="'+rel+'/officeDocument" Target="xl/workbook.xml"/></Relationships>',
-  "xl/workbook.xml":a+'<workbook xmlns="'+ns+'" xmlns:r="'+rel+'"><sheets><sheet name="PERSONEL" sheetId="1" r:id="rId1"/></sheets></workbook>',
+  "xl/workbook.xml":a+'<workbook xmlns="'+ns+'" xmlns:r="'+rel+'"><sheets><sheet name="'+(rotation?"ROTASI":"PERSONEL")+'" sheetId="1" r:id="rId1"/></sheets></workbook>',
   "xl/_rels/workbook.xml.rels":a+'<Relationships xmlns="'+p+'"><Relationship Id="rId1" Type="'+rel+'/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="'+rel+'/styles" Target="styles.xml"/></Relationships>',
   "xl/styles.xml":a+'<styleSheet xmlns="'+ns+'"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF11234D"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="49" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="49" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>',
-  "xl/worksheets/sheet1.xml":a+'<worksheet xmlns="'+ns+'"><dimension ref="A1:'+bxCol(BULK_FIELDS.length-1)+'501"/><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="15"/><cols>'+cols+'</cols><sheetData><row r="1" ht="22" customHeight="1">'+head+'</row></sheetData><autoFilter ref="A1:'+bxCol(BULK_FIELDS.length-1)+'501"/><dataValidations count="'+rules.length+'">'+validations+'</dataValidations></worksheet>'
+  "xl/worksheets/sheet1.xml":a+'<worksheet xmlns="'+ns+'"><dimension ref="A1:'+bxCol(fields.length-1)+last+'"/><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="15"/><cols>'+cols+'</cols><sheetData><row r="1" ht="22" customHeight="1">'+head+'</row></sheetData><autoFilter ref="A1:'+bxCol(fields.length-1)+last+'"/><dataValidations count="'+rules.length+'">'+validations+'</dataValidations></worksheet>'
  });
 }
 function bulkDownload(){
@@ -2609,9 +2647,10 @@ function bxDate(v,numeric,date1904){
  const m=String(v).match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!m||+m[1]<1900)return "";
  const d=new Date(v+"T00:00:00Z");return !Number.isNaN(+d)&&d.toISOString().slice(0,10)===v?v:"";
 }
-async function bxRead(file){
+async function bxRead(file,rotation=false){
+ const fields=rotation?ROTATION_FIELDS:BULK_FIELDS,max=rotation?2000:BULK_MAX,required=rotation?new Set(["nip","name","location"]):BULK_REQUIRED_KEYS;
  const read=await bxOpenZip(file),book=bxDoc(await read("xl/workbook.xml")),rels=bxDoc(await read("xl/_rels/workbook.xml.rels"));
- const sheets=bxElements(book,"sheet"),sheet=sheets.find(x=>x.getAttribute("name").toUpperCase()==="PERSONEL")||sheets[0];
+ const sheets=bxElements(book,"sheet"),sheet=sheets.find(x=>x.getAttribute("name").toUpperCase()===(rotation?"ROTASI":"PERSONEL"))||sheets[0];
  if(!sheet)throw new Error("Sheet PERSONEL tidak ditemukan.");
  const rid=sheet.getAttributeNS("http://schemas.openxmlformats.org/officeDocument/2006/relationships","id")||sheet.getAttribute("r:id");
  const ref=bxElements(rels,"Relationship").find(x=>x.getAttribute("Id")===rid&&x.getAttribute("Type").endsWith("/worksheet")&&x.getAttribute("TargetMode")!=="External");
@@ -2636,15 +2675,15 @@ async function bxRead(file){
  }
  const header=rows.find(x=>x.getAttribute("r")==="1");if(!header)throw new Error("Header harus berada di baris 1 template.");
  const headers=rowCells(header),map=new Map();
- for(const [col,c] of headers){if(c.formula||c.error)throw new Error("Header tidak boleh berisi rumus.");const key=c.value.toUpperCase();if(!key)continue;if(map.has(key))throw new Error("Header ganda: "+key);map.set(key,col)}
- const missing=BULK_FIELDS.filter(f=>!BULK_OPTIONAL_KEYS.has(f[0])&&!map.has(f[1])).map(f=>f[1]);if(missing.length)throw new Error("Kolom belum sesuai template: "+missing.join(", "));
+ for(const [col,c] of headers){if(c.formula||c.error)throw new Error("Header tidak boleh berisi rumus.");let key=c.value.toUpperCase();if(rotation){key=key.replace(/\s+/g,"_");if(["NAMA","NAMA_LENGKAP","NAMA_PERSONEL"].includes(key))key="NAMA_PERSONIL";if(["LOKASI_PENEMPATAN","PENEMPATAN","LOKASI_BARU"].includes(key))key="PENEMPATAN_BARU";}if(!key)continue;if(map.has(key))throw new Error("Header ganda: "+key);map.set(key,col)}
+ const missing=fields.filter(f=>!BULK_OPTIONAL_KEYS.has(f[0])&&!map.has(f[1])).map(f=>f[1]);if(missing.length)throw new Error("Kolom belum sesuai template: "+missing.join(", "));
  const parsed=[];
  for(const row of rows){
   const rowNo=Number(row.getAttribute("r"));if(rowNo===1)continue;if(!Number.isInteger(rowNo)||rowNo<2)throw new Error("Nomor baris tidak valid.");
-  const cells=rowCells(row);if(!BULK_FIELDS.some(f=>{const c=cells.get(map.get(f[1]));return c&&(c.value||c.formula||c.error)}))continue;
-  if(parsed.length>=BULK_MAX)throw new Error("Maksimal 500 anggota per file. Pisahkan file Excel.");
+  const cells=rowCells(row);if(!fields.some(f=>{const c=cells.get(map.get(f[1]));return c&&(c.value||c.formula||c.error)}))continue;
+  if(parsed.length>=max)throw new Error("Maksimal "+max+" anggota per file. Pisahkan file Excel.");
   const record={},errors=[];
-  for(const [key,label,max] of BULK_FIELDS){
+  for(const [key,label,max] of fields){
    const c=cells.get(map.get(label))||{value:""};
    let value=bulkMissingValue(key,c.value);
    if(c.formula||c.error)errors.push(label+": rumus/tipe sel tidak diizinkan");
@@ -2652,7 +2691,7 @@ async function bxRead(file){
    if(BULK_DATE_KEYS.has(key)&&value){value=bxDate(value,c.numeric,date1904);if(!value)errors.push(label+": tanggal tidak valid")}
    if(value.length>max||/^=/.test(value)||/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/.test(value))errors.push(label+": nilai asli tidak valid");
    value=normalizeBulkValue(key,value);
-   if(!value&&BULK_REQUIRED_KEYS.has(key))errors.push(label+": wajib diisi");
+   if(!value&&required.has(key))errors.push(label+": wajib diisi");
    else if(value.length>max||/^=/.test(value)||/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/.test(value))errors.push(label+": nilai tidak valid");
    record[key]=value;
   }
@@ -2773,6 +2812,114 @@ async function bulkStartImport(){
   if(live()){bulkBusy=false;bulkStop=false;bulkRecheck();bulkRender();renderAll()}
  }
 }
+// V1.8.7 — navigation and Excel rotation.
+function closeNavGroups(except){
+ document.querySelectorAll('.nav-group').forEach(g=>{if(g!==except){g.classList.remove('open');g.querySelector('.nav-group-trigger').setAttribute('aria-expanded','false')}});
+}
+function syncNavGroup(page){
+ closeNavGroups();
+ document.querySelectorAll('.nav-group').forEach(g=>g.querySelector('.nav-group-trigger').classList.toggle('active',!!g.querySelector('[data-page="'+page+'"]')));
+}
+function positionNavGroup(g){
+ if(matchMedia('(max-width: 760px)').matches)return;
+ const menu=g.querySelector('.nav-submenu'),rect=g.getBoundingClientRect();
+ menu.style.left=(rect.right+12)+'px';menu.style.top=Math.max(8,Math.min(rect.top,innerHeight-menu.offsetHeight-12))+'px';
+}
+document.querySelectorAll('.nav-group-trigger').forEach(b=>b.addEventListener('click',()=>{
+ const g=b.closest('.nav-group'),opening=!g.classList.contains('open');closeNavGroups(g);g.classList.toggle('open',opening);b.setAttribute('aria-expanded',String(opening));if(opening)positionNavGroup(g);
+}));
+document.addEventListener('click',e=>{if(!e.target.closest('.nav-group'))closeNavGroups()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNavGroups()});
+window.addEventListener('resize',()=>closeNavGroups());
+document.querySelector('.sidebar').addEventListener('scroll',()=>closeNavGroups());
+
+const ROTATION_FIELDS=[['nip','NIP',30],['name','NAMA_PERSONIL',120],['location','PENEMPATAN_BARU',80]];
+let rotationRows=[],rotationPreview=[],rotationBusy=false,rotationGeneration=0,rotationHistoryCursor=null,rotationHistoryGeneration=0,rotationTab='import';
+function rotationToday(){return new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Jakarta',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
+function rotationReset(){
+ rotationGeneration++;rotationHistoryGeneration++;rotationRows=[];rotationPreview=[];rotationBusy=false;rotationHistoryCursor=null;rotationTab='import';
+ $('rotationFile').value='';$('rotationDate').value=rotationToday();$('rotationDate').max=rotationToday();$('rotationReason').value='';$('rotationSearch').value='';$('rotationHistoryRows').replaceChildren();$('rotationHistoryMessage').textContent='';$('rotationMore').disabled=true;$('rotationMessage').textContent='';
+ rotationShowTab('import',false);rotationRender();
+}
+function rotationShowTab(tab,load=true){
+ rotationTab=tab;$('rotationImportPanel').classList.toggle('hidden',tab!=='import');$('rotationHistoryPanel').classList.toggle('hidden',tab!=='history');
+ $('rotationTabImport').classList.toggle('primary',tab==='import');$('rotationTabImport').classList.toggle('light',tab!=='import');$('rotationTabHistory').classList.toggle('primary',tab==='history');$('rotationTabHistory').classList.toggle('light',tab!=='history');
+ if(tab==='history'&&load&&isPrimaryAdmin())rotationLoadHistory(true);
+}
+function rotationDownload(){
+ if(!isPrimaryAdmin())return;
+ const url=URL.createObjectURL(bxTemplate(true)),a=document.createElement('a');a.href=url;a.download='Template_Rotasi_Personil_IAS.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);
+}
+function rotationRender(){
+ const counts={ready:0,invalid:0,unchanged:0};rotationPreview.forEach(r=>counts[r.status]=(counts[r.status]||0)+1);
+ $('rotationTotal').textContent=rotationRows.length;$('rotationValid').textContent=counts.ready;$('rotationInvalid').textContent=counts.invalid;$('rotationUnchanged').textContent=counts.unchanged;
+ $('rotationPreviewRows').innerHTML=rotationPreview.length?rotationPreview.map(r=>'<tr><td>'+esc(String(r.rowNo))+'</td><td>'+esc(r.nip)+'</td><td>'+esc(r.name)+'</td><td>'+esc(r.old||'—')+'</td><td>'+esc(r.location||'—')+'</td><td><strong class="bulk-'+(r.status==='ready'?'ready':r.status==='invalid'?'invalid':'saved')+'">'+esc(r.detail)+'</strong></td></tr>').join(''):'<tr><td colspan="6">Upload Excel dan klik Validasi Data.</td></tr>';
+ $('rotationCommit').disabled=rotationBusy||!counts.ready;$('rotationCommit').textContent='Proses rotasi '+counts.ready+' personil';
+ $('rotationValidate').disabled=rotationBusy||!rotationRows.length;
+ ['rotationFile','rotationDate','rotationReason','rotationTemplate'].forEach(id=>$(id).disabled=rotationBusy);
+}
+function rotationInvalidate(){rotationPreview=[];rotationGeneration++;$('rotationMessage').textContent='Validasi ulang setelah mengubah TMT atau keterangan.';rotationRender()}
+async function rotationRead(){
+ if(!isPrimaryAdmin()||rotationBusy)return;
+ const ticket=++rotationGeneration,file=$('rotationFile').files[0];rotationRows=[];rotationPreview=[];rotationBusy=true;$('rotationMessage').textContent='Membaca Excel...';rotationRender();
+ try{if(file){const rows=await bxRead(file,true);if(ticket!==rotationGeneration||!isPrimaryAdmin())return;rotationRows=rows;$('rotationMessage').textContent='File siap. Pilih TMT dan klik Validasi Data.'}else $('rotationMessage').textContent=''}
+ catch(e){if(ticket===rotationGeneration)$('rotationMessage').textContent=e.message}
+ finally{if(ticket===rotationGeneration){rotationBusy=false;rotationRender()}}
+}
+async function rotationValidate(){
+ if(!isPrimaryAdmin()||rotationBusy||!rotationRows.length)return;
+ const date=$('rotationDate').value,reason=$('rotationReason').value.trim();
+ if(!date||date>rotationToday()){toast('TMT rotasi harus diisi dan tidak melebihi hari ini.');return}
+ const ticket=++rotationGeneration,session=sessionVersion;rotationBusy=true;rotationPreview=[];rotationRender();$('rotationMessage').textContent='Memvalidasi terhadap database aktif...';
+ try{
+  const dup=bulkCounts(rotationRows,r=>r.record.nip.toLowerCase()),eligible=[],local=[];
+  for(const r of rotationRows){const errors=[...r.errors];if(dup.get(r.record.nip.toLowerCase())>1)errors.push('NIP duplikat dalam Excel');if(errors.length)local.push({...r.record,rowNo:r.rowNo,old:'',status:'invalid',detail:errors.join('; ')});else eligible.push(r)}
+  const result=eligible.length?await backendCall('previewRotation',{rows:eligible.map(r=>r.record),date,reason}):{rows:[]};
+  if(ticket!==rotationGeneration||session!==sessionVersion||!isPrimaryAdmin())return;
+  if(!Array.isArray(result.rows)||result.rows.length!==eligible.length)throw new Error('Respons validasi tidak sesuai.');
+  rotationPreview=[...local,...result.rows.map(r=>({...r,rowNo:eligible[r.index].rowNo}))].sort((a,b)=>a.rowNo-b.rowNo);
+  $('rotationMessage').textContent='Validasi selesai. Hanya baris Siap akan diproses; baris lainnya tidak diubah.';
+ }catch(e){if(ticket===rotationGeneration)$('rotationMessage').textContent=e.message}
+ finally{if(ticket===rotationGeneration){rotationBusy=false;rotationRender()}}
+}
+async function rotationCommit(){
+ if(!isPrimaryAdmin()||rotationBusy)return;
+ const rows=rotationPreview.filter(r=>r.status==='ready');if(!rows.length)return;
+ if(!confirm('Rotasi '+rows.length+' personil siap sekarang? Hanya penempatan yang diubah.'))return;
+ const ticket=++rotationGeneration,session=sessionVersion;rotationBusy=true;rotationRender();$('rotationMessage').textContent='Menyimpan rotasi dan riwayat...';
+ try{
+  const result=await backendCall('importRotation',{rows:rows.map(r=>({nip:r.nip,name:r.name,location:r.location,expectedOld:r.old})),date:$('rotationDate').value,reason:$('rotationReason').value.trim()});
+  if(ticket!==rotationGeneration||session!==sessionVersion||!isPrimaryAdmin())return;
+  if(!result.success||result.count!==rows.length)throw new Error('Respons simpan tidak sesuai.');
+  const updates=new Map(result.updates.map(r=>[r.nip.toLowerCase(),r.location]));people.forEach(p=>{if(updates.has(String(p.nip).toLowerCase()))p.location=updates.get(String(p.nip).toLowerCase())});
+  rotationRows=[];rotationPreview=[];$('rotationFile').value='';$('rotationMessage').textContent=result.count+' personil berhasil dirotasi. Batch: '+result.batch;toast('Rotasi berhasil.');
+  try{await refreshAppData()}catch(e){if(ticket===rotationGeneration)$('rotationMessage').textContent+=' Muat ulang halaman untuk menyegarkan dashboard.'}
+ }catch(e){if(ticket===rotationGeneration){rotationPreview=[];$('rotationMessage').textContent=e.message+' Periksa riwayat, lalu validasi ulang sebelum mencoba kembali.'}}
+ finally{if(ticket===rotationGeneration){rotationBusy=false;rotationRender()}}
+}
+async function rotationLoadHistory(reset){
+ if(!isPrimaryAdmin())return;
+ const ticket=++rotationHistoryGeneration,session=sessionVersion;
+ if(reset){rotationHistoryCursor=null;$('rotationHistoryRows').replaceChildren()}
+ $('rotationMore').disabled=true;$('rotationHistoryMessage').textContent='Memuat riwayat...';
+ try{
+  const result=await backendCall('getRotationHistory',{cursor:rotationHistoryCursor,search:$('rotationSearch').value.trim()});
+  if(ticket!==rotationHistoryGeneration||session!==sessionVersion||!isPrimaryAdmin()||activePage!=='rotation')return;
+  for(const r of result.entries||[]){const tr=document.createElement('tr');for(const v of [r.nip,r.name,r.old,r.location,r.date,r.reason,r.admin,r.time,r.status,r.batch]){const td=document.createElement('td');td.textContent=v||'—';tr.append(td)}$('rotationHistoryRows').append(tr)}
+  rotationHistoryCursor=result.nextCursor;$('rotationMore').disabled=rotationHistoryCursor==null;$('rotationHistoryMessage').textContent=$('rotationHistoryRows').children.length+' riwayat ditampilkan.';
+ }catch(e){if(ticket===rotationHistoryGeneration){$('rotationHistoryMessage').textContent=e.message;$('rotationMore').disabled=rotationHistoryCursor==null}}
+}
+$('rotationTabImport').addEventListener('click',()=>rotationShowTab('import'));
+$('rotationTabHistory').addEventListener('click',()=>rotationShowTab('history'));
+$('rotationTemplate').addEventListener('click',rotationDownload);
+$('rotationFile').addEventListener('change',rotationRead);
+$('rotationDate').addEventListener('change',rotationInvalidate);
+$('rotationReason').addEventListener('input',rotationInvalidate);
+$('rotationValidate').addEventListener('click',rotationValidate);
+$('rotationCommit').addEventListener('click',rotationCommit);
+$('rotationHistoryFind').addEventListener('click',()=>rotationLoadHistory(true));
+$('rotationMore').addEventListener('click',()=>rotationLoadHistory(false));
+
 $("bulkTemplateBtn").addEventListener("click",bulkDownload);
 $("bulkTemplateModal").addEventListener("click",bulkDownload);
 $("bulkImportBtn").addEventListener("click",bulkOpen);
@@ -3095,7 +3242,7 @@ async function restoreAuthenticatedUser(firebaseUser){
 // Tunggu pengaturan persistensi sebelum memeriksa sesi Firebase yang tersimpan.
 await authPersistenceReady;
 onAuthStateChanged(auth,async firebaseUser=>{
-  sessionVersion++;bulkClose(true);pendingMutations=0;focusRefreshPending=false;lastDataRequestAt=0;
+  sessionVersion++;rotationReset();bulkClose(true);pendingMutations=0;focusRefreshPending=false;lastDataRequestAt=0;
   if(!firebaseUser){
     stopIdleTimer();
     clearIdleSessionStorage();
