@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#11234d">
 <title>IAS Support V 1.0.3 | DATABASE SCREENING SECURITY</title>
 <meta name="ias-build" content="1.0.3">
+<meta name="ias-profile-revision" content="fast-1">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" href="./icons/icon-192.png">
 <link rel="apple-touch-icon" href="./icons/ios-180.png">
@@ -482,6 +483,12 @@ tbody tr:focus-within .name-link{color:#11234D}
 .sidebar .nav-group-trigger>span:not(.nav-chevron),.sidebar .nav-submenu .nav-btn>span{width:auto;min-width:0;text-align:left;font-size:inherit;line-height:inherit}
 .sidebar .nav-group-trigger>span:not(.nav-chevron){flex:1 1 auto}
 .sidebar .nav-group-trigger>.nav-chevron{width:16px;flex:0 0 16px;margin-left:auto;text-align:center;font-size:25px}
+
+/* V 1.0.3 profile loading: retain stable card sizes while photos load. */
+.profile-media-slot{display:contents}
+.profile-photo-loading{color:#60758A}
+.profile-avatar .profile-photo-placeholder{height:100%;width:100%;padding:4px;font-size:10px}
+.profile-photo-placeholder [data-profile-photo-retry]{margin:3px auto;max-width:100%;white-space:normal}
 </style>
 </head>
 <body>
@@ -1070,14 +1077,14 @@ async function backendCall(action,payload={}){
   const session=sessionVersion;
   const started=performance.now();
   const write=["bulkImportPerson","importRotation","savePerson","updateSkp","updatePas","updatePhoto","deletePerson","createAccount","toggleAccount"].includes(action);
-  if(write){dataMutationVersion++;pendingMutations++}
+  if(write){clearProfileCache();dataMutationVersion++;pendingMutations++}
   try{
     const result=await requestBackend(action,payload);
     if(session!==sessionVersion)throw new Error("Sesi pengguna telah berubah.");
     if(result?.auditWarning)window.setTimeout(()=>{if(session===sessionVersion)toast("Data tersimpan, tetapi status Activity Log perlu diperiksa.")},3500);
     return result;
   }finally{
-    if(write&&session===sessionVersion){pendingMutations--;dataMutationVersion++}
+    if(write&&session===sessionVersion){clearProfileCache();pendingMutations--;dataMutationVersion++}
     console.info("[IAS API]",action,Math.round(performance.now()-started)+" ms");
   }
 }
@@ -1330,6 +1337,7 @@ function applyPrivacyData(result){
   accounts=result.user.role==="admin_utama"&&Array.isArray(result.accounts)?result.accounts:[];
 }
 function clearPrivateUi(){
+  clearProfileCache();
   $("appBuild").textContent="V 1.0.3";
   delete $("appBuild").dataset.backendVersion;
   rotationReset();closeNavGroups();bulkClose(true);closeExitModal(true);clearExitHistory();closeProfile();closeImageLightbox(true);closePersonModal(true);closeDocumentUpdate(true);
@@ -2185,15 +2193,73 @@ async function loadExitHistory(){
   }finally{if(ticket===exitHistoryRequest)$("exitRefresh").disabled=false;}
 }
 let profileRequestVersion=0;
+// V 1.0.3 — ephemeral, bounded preview cache only. Never localStorage/IndexedDB/CacheStorage.
+const PROFILE_CACHE_TTL=30000,PROFILE_CACHE_MAX=8,PROFILE_CACHE_CHARS=10*1024*1024;
+let profileCache=new Map(),profileCacheEpoch=0,profileCacheChars=0,profileCacheTimer=null,activeProfileId='',profilePhotosBusy=false;
+function clearProfileCache(){
+ profileCacheEpoch++;profileCache.clear();profileCacheChars=0;clearTimeout(profileCacheTimer);profileCacheTimer=null;
+}
+function trimProfileCache(){
+ const now=Date.now();
+ for(const [id,item] of profileCache)if(item.expires<=now){profileCache.delete(id);profileCacheChars-=item.chars;}
+ while(profileCache.size>PROFILE_CACHE_MAX||profileCacheChars>PROFILE_CACHE_CHARS){const key=profileCache.keys().next().value,item=profileCache.get(key);profileCache.delete(key);profileCacheChars-=item.chars;}
+ clearTimeout(profileCacheTimer);profileCacheTimer=null;
+ if(profileCache.size){const expiry=Math.min(...[...profileCache.values()].map(x=>x.expires));profileCacheTimer=setTimeout(trimProfileCache,Math.max(1,expiry-Date.now()));}
+}
+function getProfileCache(id){
+ trimProfileCache();const item=profileCache.get(id);
+ if(!item||item.session!==sessionVersion||!currentUser||!auth.currentUser)return null;
+ profileCache.delete(id);profileCache.set(id,item);return item.photos;
+}
+function putProfileCache(id,photos){
+ if(!currentUser||!auth.currentUser||Object.keys(photos.photoErrors||{}).length)return;
+ const chars=['person','skp','pas'].reduce((n,t)=>n+String(photos[t+'PhotoData']||'').length,0);
+ if(chars>PROFILE_CACHE_CHARS)return;
+ if(profileCache.has(id)){profileCacheChars-=profileCache.get(id).chars;profileCache.delete(id);}
+ profileCache.set(id,{photos,chars,session:sessionVersion,expires:Date.now()+PROFILE_CACHE_TTL});profileCacheChars+=chars;trimProfileCache();
+}
+const PROFILE_TYPES={person:'Personel',skp:'SKP',pas:'PAS Bandara'};
+function profileSlot(type,avatar=false){
+ return '<div class="profile-media-slot" data-profile-slot="'+type+'"'+(avatar?' data-profile-avatar':'')+'><div class="profile-photo-placeholder profile-photo-loading" role="status">Memuat foto '+esc(PROFILE_TYPES[type])+'...</div></div>';
+}
+function applyProfilePhotos(id,photos){
+ if(activeProfileId!==id||!currentUser)return;
+ for(const slot of $("profileContent").querySelectorAll("[data-profile-slot]")){
+  const type=slot.dataset.profileSlot,label=PROFILE_TYPES[type],url=photos[type+'PhotoData']||'';
+  if(photos.photoErrors?.[type]){
+   slot.innerHTML='<div class="profile-photo-placeholder"><span>'+esc(photos.photoErrors[type])+'</span><button type="button" class="btn light tiny" data-profile-photo-retry>Coba lagi</button></div>';
+  }else if(url){
+   slot.innerHTML=imageMarkup(id,type,label,url,photos.photoVersions?.[type]||'',photos.previewFlags?.[type]===true);
+  }else if(slot.hasAttribute('data-profile-avatar'))slot.innerHTML='<span>Foto personel<br>belum diunggah</span>';
+  else slot.innerHTML=imageMarkup(id,type,label,'');
+ }
+}
+async function loadProfilePhotos(id,ticket){
+ if(profilePhotosBusy||!currentUser||!auth.currentUser||activeProfileId!==id)return;
+ const session=sessionVersion,epoch=profileCacheEpoch,valid=()=>ticket===profileRequestVersion&&session===sessionVersion&&activeProfileId===id&&!!currentUser&&!!auth.currentUser;
+ const cached=getProfileCache(id);
+ if(cached){applyProfilePhotos(id,cached);return;}
+ profilePhotosBusy=true;
+ try{
+  const photos=await backendCall('getPersonPhotos',{id,mode:'preview'});
+  if(!valid())return;
+  if(epoch!==profileCacheEpoch)throw new Error('Data baru saja diperbarui. Muat ulang foto.');
+  if(!photos||typeof photos!=='object')throw new Error('Respons foto tidak valid.');
+  putProfileCache(id,photos);applyProfilePhotos(id,photos);
+ }catch(error){
+  if(valid())applyProfilePhotos(id,{photoErrors:Object.fromEntries(Object.keys(PROFILE_TYPES).map(t=>[t,error.message||'Gagal memuat foto.']))});
+ }finally{if(valid())profilePhotosBusy=false;}
+}
+
 function closeProfile(){
-  profileRequestVersion++;
+  profileRequestVersion++;activeProfileId="";profilePhotosBusy=false;
   $("profileModal").classList.add("hidden");
   $("profileContent").replaceChildren();
   activeProfileUrls=[];
 }
-function imageMarkup(id,type,label,url,version=""){
+function imageMarkup(id,type,label,url,version="",preview=false){
   if(!url)return`<div class="profile-photo-placeholder">Foto ${esc(label)}<br>Belum diunggah</div>`;
-  return`<button type="button" class="image-zoom-trigger" data-zoomable data-photo-id="${esc(id)}" data-photo-type="${esc(type)}" data-photo-version="${esc(version)}" aria-label="Perbesar atau edit foto ${esc(label)}"><img class="profile-photo" src="${esc(url)}" alt="Foto ${esc(label)}" loading="lazy"></button>`;
+  return`<button type="button" class="image-zoom-trigger" data-zoomable data-photo-id="${esc(id)}" data-photo-type="${esc(type)}" data-photo-version="${esc(version)}" data-photo-preview="${preview?"true":"false"}" aria-label="Perbesar atau edit foto ${esc(label)}"><img class="profile-photo" src="${esc(url)}" alt="Foto ${esc(label)}" loading="lazy"></button>`;
 }
 let photoEditor=null,photoEditorVersion=0;
 function photoEditorCanvas(){return $("photoEditorCanvas")}
@@ -2254,7 +2320,7 @@ async function openImageLightbox(src,alt,options={}){
   closeImageLightbox(true);
   const ticket=++photoEditorVersion;
   const state={...options,session:sessionVersion,ready:false,busy:false,dirty:false,cropping:false,crop:null,drag:null,original:null};
-  state.canSave=!!state.inputId||!!(state.id&&state.type&&state.version&&canManageData());
+  state.canSave=!!state.inputId||!!(!state.loadOriginal&&state.id&&state.type&&state.version&&canManageData());
   photoEditor=state;
   $("lightboxCaption").textContent=alt||"Pratinjau foto";
   $("imageLightbox").classList.remove("hidden");
@@ -2263,6 +2329,14 @@ async function openImageLightbox(src,alt,options={}){
   $("closeImageLightbox").focus();
   let img;
   try{
+    if(state.loadOriginal){
+      photoEditorMessage("Memuat foto asli dari Drive...");
+      const result=await backendCall("getPersonPhotos",{id:state.id,type:state.type,mode:"original"});
+      if(ticket!==photoEditorVersion||state.session!==sessionVersion||!currentUser)return;
+      if(result.photoErrors?.[state.type]||!result[state.type+"PhotoData"])throw new Error(result.photoErrors?.[state.type]||"Foto asli tidak tersedia. Tutup dan coba lagi.");
+      src=result[state.type+"PhotoData"];state.version=result.photoVersions?.[state.type]||"";
+      state.canSave=!!(state.version&&canManageData());syncPhotoEditor();
+    }
     if(typeof src==="string"){
       img=await new Promise((resolve,reject)=>{
         const image=new Image();
@@ -2394,7 +2468,7 @@ async function commitPhotoEditor(){
     // Sinkronkan foto yang sama pada avatar dan kartu profil, tanpa mengubah metadata.
     document.querySelectorAll("[data-zoomable]").forEach(button=>{
       if(button.dataset.photoId===state.id&&button.dataset.photoType===state.type){
-        button.dataset.photoVersion=result.photoVersion;
+        button.dataset.photoVersion=result.photoVersion;button.dataset.photoPreview="false";
         const image=button.querySelector("img");if(image)image.src=dataUrl;
       }
     });
@@ -2402,21 +2476,13 @@ async function commitPhotoEditor(){
   }catch(error){if(ticket===photoEditorVersion){photoEditorMessage(error.message||"Gagal menyimpan foto.");}}
   finally{if(ticket===photoEditorVersion&&photoEditor){photoEditor.busy=false;syncPhotoEditor()}}
 }
-async function openProfile(id){
-  const p=people.find(x=>x.id===id);if(!p)return;
-  closeProfile();
+function openProfile(id){
+  const p=people.find(x=>x.id===id);if(!p||!currentUser||!auth.currentUser)return;
+  closeProfile();activeProfileId=id;
   const requestVersion=profileRequestVersion;
-  $("profileContent").innerHTML=`<div class="profile-head"><div class="profile-avatar">Memuat foto...</div><div class="profile-title"><h2>${esc(p.name)}</h2><p>Memuat detail personel dan foto dokumen...</p></div></div>`;
-  $("profileModal").classList.remove("hidden");
-  try{
-    const photos=await backendCall("getPersonPhotos",{id});
-    if(requestVersion!==profileRequestVersion||!currentUser)return;
-    const personImg=imageMarkup(id,"person","Personel",photos.personPhotoData||"",photos.photoVersions?.person||"");
-    const skpImg=imageMarkup(id,"skp","SKP",photos.skpPhotoData||"",photos.photoVersions?.skp||"");
-    const pasImg=imageMarkup(id,"pas","PAS Bandara",photos.pasPhotoData||"",photos.photoVersions?.pas||"");
     $("profileContent").innerHTML=`
       <div class="profile-head">
-        <div class="profile-avatar">${photos.personPhotoData?personImg:'<span>Foto personel<br>belum diunggah</span>'}</div>
+        <div class="profile-avatar">${profileSlot('person',true)}</div>
         <div class="profile-title"><h2>${esc(p.name)}</h2>
           <p>NIP: <b>${maskId(p.nip)}</b>${canManageData()?` &nbsp; | &nbsp; NIK: <b>${maskId(p.nik)}</b>`:""}</p>
           <p>Penempatan: <b>${esc(p.location||"Belum ditentukan")} · ${esc(p.regu||"Regu belum ditentukan")}</b></p>
@@ -2465,15 +2531,18 @@ async function openProfile(id){
         </div>
       </section>`:""}
       <div class="profile-grid">
-        <section class="profile-card"><div class="profile-card-head">FOTO PERSONEL</div><div class="profile-card-body">${personImg}<div class="profile-meta"><div class="meta-item"><small>Nama</small><strong>${esc(p.name)}</strong></div><div class="meta-item"><small>NIP</small><strong>${maskId(p.nip)}</strong></div></div></div></section>
-        <section class="profile-card"><div class="profile-card-head">DOKUMEN SKP</div><div class="profile-card-body">${skpImg}<div class="profile-meta"><div class="meta-item"><small>Nomor SKP</small><strong>${esc(p.skpNo||"—")}</strong></div><div class="meta-item"><small>Tanggal terbit</small><strong>${formatDate(p.skpIssued)}</strong></div><div class="meta-item"><small>Tanggal akhir</small><strong>${formatDate(p.skpExpiry)}</strong></div><div class="meta-item"><small>Status</small><strong>${badge(getStatus(p.skpExpiry,true))}</strong></div></div></div></section>
-        <section class="profile-card"><div class="profile-card-head">PAS BANDARA</div><div class="profile-card-body">${pasImg}<div class="profile-meta"><div class="meta-item"><small>Nomor PAS Bandara</small><strong>${esc(p.pasNo||"—")}</strong></div><div class="meta-item"><small>Masa berlaku</small><strong>${formatDate(p.pasExpiry)}</strong></div><div class="meta-item"><small>Status</small><strong>${badge(getStatus(p.pasExpiry))}</strong></div></div></div></section>
+        <section class="profile-card"><div class="profile-card-head">FOTO PERSONEL</div><div class="profile-card-body">${profileSlot('person')}<div class="profile-meta"><div class="meta-item"><small>Nama</small><strong>${esc(p.name)}</strong></div><div class="meta-item"><small>NIP</small><strong>${maskId(p.nip)}</strong></div></div></div></section>
+        <section class="profile-card"><div class="profile-card-head">DOKUMEN SKP</div><div class="profile-card-body">${profileSlot('skp')}<div class="profile-meta"><div class="meta-item"><small>Nomor SKP</small><strong>${esc(p.skpNo||"—")}</strong></div><div class="meta-item"><small>Tanggal terbit</small><strong>${formatDate(p.skpIssued)}</strong></div><div class="meta-item"><small>Tanggal akhir</small><strong>${formatDate(p.skpExpiry)}</strong></div><div class="meta-item"><small>Status</small><strong>${badge(getStatus(p.skpExpiry,true))}</strong></div></div></div></section>
+        <section class="profile-card"><div class="profile-card-head">PAS BANDARA</div><div class="profile-card-body">${profileSlot('pas')}<div class="profile-meta"><div class="meta-item"><small>Nomor PAS Bandara</small><strong>${esc(p.pasNo||"—")}</strong></div><div class="meta-item"><small>Masa berlaku</small><strong>${formatDate(p.pasExpiry)}</strong></div><div class="meta-item"><small>Status</small><strong>${badge(getStatus(p.pasExpiry))}</strong></div></div></div></section>
       </div>
       <div class="profile-bottom">
         <section class="profile-kpi"><h4 style="color:#14715e">★ Penghargaan (${(p.awards||[]).length})</h4>${p.awards?.length?`<ul>${p.awards.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:'<span class="form-hint">Belum ada catatan penghargaan.</span>'}</section>
         <section class="profile-kpi"><h4 style="color:#a33e3e">! Pelanggaran (${(p.violations||[]).length})</h4>${p.violations?.length?`<ul>${p.violations.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:'<span class="form-hint">Belum ada catatan pelanggaran.</span>'}</section>
       </div>`;
-  }catch(error){if(requestVersion!==profileRequestVersion||!currentUser)return;$("profileContent").innerHTML=`<p class="error">Gagal memuat foto profil. ${esc(error.message)}</p>`}
+
+  $("profileModal").classList.remove("hidden");
+  // Do not await the network before showing identity and all document facts.
+  void loadProfilePhotos(id,requestVersion);
 }
 function exportBackup(){
   if(!isPrimaryAdmin()){toast("Ekspor database hanya untuk Admin Utama.");return}
@@ -3087,7 +3156,11 @@ cropStage.addEventListener("pointercancel",event=>{
 window.addEventListener("resize",fitPhotoEditor);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("imageLightbox").classList.contains("hidden"))closeImageLightbox()});
 $("profileModal").addEventListener("click",e=>{if(e.target.id==="profileModal")closeProfile()});
-$("profileContent").addEventListener("click",e=>{const b=e.target.closest("[data-profile-edit]");if(b){const id=b.dataset.profileEdit;closeProfile();openEdit(id)}});
+$("profileContent").addEventListener("click",e=>{
+ const retry=e.target.closest("[data-profile-photo-retry]");
+ if(retry&&activeProfileId){void loadProfilePhotos(activeProfileId,profileRequestVersion);return;}
+ const b=e.target.closest("[data-profile-edit]");if(b){const id=b.dataset.profileEdit;closeProfile();openEdit(id)}
+});
 // Pencarian menunggu 300 ms setelah ketikan terakhir.
 const searchRenderers = {
   peopleSearch: renderPeople,
@@ -3213,7 +3286,7 @@ document.addEventListener("click",e=>{
     return;
   }
   const zoom=e.target.closest("[data-zoomable]");
-  if(zoom){const img=zoom.querySelector("img");if(img)openImageLightbox(img.src,img.alt,{id:zoom.dataset.photoId,type:zoom.dataset.photoType,version:zoom.dataset.photoVersion});return}
+  if(zoom){const img=zoom.querySelector("img");if(img)openImageLightbox(img.src,img.alt,{id:zoom.dataset.photoId,type:zoom.dataset.photoType,version:zoom.dataset.photoVersion,loadOriginal:zoom.dataset.photoPreview==="true"});return}
   const updateSkp=e.target.closest("[data-update-skp]");
   if(updateSkp&&canManageData()){openDocumentUpdate("skp",updateSkp.dataset.updateSkp);return}
   const updatePas=e.target.closest("[data-update-pas]");
@@ -3270,7 +3343,7 @@ async function restoreAuthenticatedUser(firebaseUser){
 // Tunggu pengaturan persistensi sebelum memeriksa sesi Firebase yang tersimpan.
 await authPersistenceReady;
 onAuthStateChanged(auth,async firebaseUser=>{
-  sessionVersion++;rotationReset();bulkClose(true);pendingMutations=0;focusRefreshPending=false;lastDataRequestAt=0;
+  sessionVersion++;clearProfileCache();closeProfile();closeImageLightbox(true);rotationReset();bulkClose(true);pendingMutations=0;focusRefreshPending=false;lastDataRequestAt=0;
   if(!firebaseUser){
     stopIdleTimer();
     clearIdleSessionStorage();
