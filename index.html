@@ -525,6 +525,15 @@ tbody tr:focus-within .name-link{color:#11234D}
 .profile-training{grid-column:1/-1;padding-top:8px;border-top:1px solid var(--line)}
 @media(max-width:760px){.profile-head{grid-template-columns:84px minmax(0,1fr);gap:12px}.profile-head>.profile-avatar{width:84px;height:104px;grid-row:1}.profile-head>.profile-title{align-self:center;align-items:flex-start}.profile-head>.profile-title h2{font-size:20px}.profile-summary{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}}
 @media(max-width:360px){.profile-summary{grid-template-columns:minmax(0,1fr)}}
+
+/* Tentang Sistem */
+#page-about-system .about-system-brand h2{font-size:clamp(21px,3vw,30px);font-weight:700;line-height:1.2;margin:0;color:#11234d}
+#page-about-system .about-system-tagline{font-size:17px;font-weight:500;color:#346d85;margin:8px 0 0}
+#page-about-system .about-system-copy{white-space:normal;max-width:1000px;margin:0 auto;padding:24px 32px;line-height:1.7}
+#page-about-system .about-system-copy p{margin:0 0 16px}
+#page-about-system .about-system-credit{border-top:1px solid var(--line);margin-top:22px;padding-top:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 18px;color:#11234d;font-size:14px}
+#page-about-system .about-system-credit span{color:#52677e;font-weight:600}
+@media(max-width:760px){#page-about-system .about-system-copy{padding:18px 16px}#page-about-system .about-system-tagline{font-size:15px}}
 </style>
 </head>
 <body>
@@ -716,13 +725,22 @@ tbody tr:focus-within .name-link{color:#11234D}
       </section>
       <section id="page-about-system" class="page">
         <div class="page-heading"><div><h1>Tentang Sistem</h1></div></div>
-        <article class="panel about-panel"><div class="about-system-brand"><span class="ias-logo-image" role="img" aria-label="IAS Support"></span><h2>DATABASE SCREENING SECURITY</h2><p>V 1.0.3</p></div><div class="about-copy"><p><strong>Integrated Personnel Monitoring System</p>
-
-Database Screening Security merupakan sistem informasi digital terintegrasi yang dikembangkan oleh QC HSE Licensed IAS Support untuk mendukung pengelolaan, pemantauan, dan pengendalian data personel Screening Security secara efektif, akurat, dan terstruktur.
-
-Sistem ini dirancang untuk mempermudah pengelolaan administrasi personel, pemantauan masa berlaku dokumen lisensi (SKP) dan PAS Bandara, distribusi penempatan, serta pencatatan riwayat personel dalam satu platform terpusat.
-
-Dengan menerapkan digitalisasi dan pengendalian hak akses, sistem ini mendukung efisiensi operasional, keamanan informasi, serta peningkatan kualitas pengawasan dan kepatuhan terhadap standar keamanan penerbangan.</p><strong>Developed by QC HSE Licensed – IAS Support</strong></div></article>
+        <article class="panel about-panel">
+          <div class="about-system-brand">
+            <span class="ias-logo-image" role="img" aria-label="IAS Support"></span>
+            <h2>DATABASE SCREENING SECURITY</h2>
+            <p class="about-system-tagline">Integrated Personnel Monitoring System</p>
+          </div>
+          <div class="about-copy about-system-copy">
+            <p>Database Screening Security merupakan sistem informasi digital terintegrasi yang dikembangkan oleh QC HSE Licensed IAS Support untuk mendukung pengelolaan, pemantauan, dan pengendalian data personel Screening Security secara efektif, akurat, dan terstruktur.</p>
+            <p>Sistem ini dirancang untuk mempermudah pengelolaan administrasi personel, pemantauan masa berlaku dokumen lisensi (SKP) dan PAS Bandara, distribusi penempatan, serta pencatatan riwayat personel dalam satu platform terpusat.</p>
+            <p>Dengan menerapkan digitalisasi dan pengendalian hak akses, sistem ini mendukung efisiensi operasional, keamanan informasi, serta peningkatan kualitas pengawasan dan kepatuhan terhadap standar keamanan penerbangan.</p>
+            <footer class="about-system-credit">
+              <strong>Developed by QC HSE Licensed – IAS Support</strong>
+              <span>V 1.0.3</span>
+            </footer>
+          </div>
+        </article>
       </section>
       <section id="page-exit-history" class="page">
         <div class="page-heading"><div><h1>Riwayat Personel</h1><p>Riwayat personel keluar karena Resign dan BKK.</p></div><button id="exitRefresh" type="button" class="btn primary">↺ Perbarui</button></div>
@@ -856,7 +874,7 @@ Dengan menerapkan digitalisasi dan pengendalian hak akses, sistem ini mendukung 
           <label>Nama ibu kandung *<input id="personMotherName" maxlength="120" required></label>
           <label>Nama ayah kandung *<input id="personFatherName" maxlength="120" required></label>
 
-          <div class="section-label">PENDIDIKAN</div>
+          <div class="section-label">Pendidikan dan Diklat</div>
           <label>Pendidikan terakhir *<input id="personEducation" required list="educationOptions" maxlength="80" placeholder="Contoh: SMA/SMK, D3, S1">
             <datalist id="educationOptions">
               <option value="SD"><option value="SMP"><option value="SMA/SMK">
@@ -2581,7 +2599,7 @@ function openProfile(id){
         </div>
       </section>
       <section class="profile-personal-card">
-        <h4>PENDIDIKAN</h4>
+        <h4>PENDIDIKAN DAN DIKLAT</h4>
         <div class="profile-personal-grid">
           <div class="meta-item"><small>Pendidikan terakhir</small><strong>${esc(p.education||"—")}</strong></div>
           <div class="meta-item"><small>Nama sekolah terakhir</small><strong>${esc(p.schoolName||"—")}</strong></div>
